@@ -1,34 +1,25 @@
-import Button from "@/components/ui/Button";
+import { Link } from "react-router";
+import { ArrowRight } from "lucide-react";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+import { SITE } from "@/data/site";
 
+/** The closing print before the title block: one heading, one action, WhatsApp beside it. */
 export default function CtaBanner({
   title,
-  label = "Next step",
-  description = "Share the goal, the audience and any deadline. We reply with clear questions, not a sales script.",
-  primaryLabel = "Send a project brief",
-  primaryHref = "/contact/",
-  secondaryLabel,
-  secondaryHref,
+  description = "Share the goal, the people who will use it and any deadline. We reply with questions and a written scope, then a quotation.",
+  primaryLabel = "Get a free estimate",
+  primaryHref = "/contact/?type=business",
 }) {
   return (
-    <section className="z-section relative isolate overflow-hidden border-t border-line">
-      <div aria-hidden="true" className="z-ambient absolute inset-0 -z-20" />
-      <div className="z-container">
-        <div className="z-glass rounded-[1.75rem] !bg-[#050505] !border-[#050505] p-8 sm:p-12 lg:p-16">
-          <div className="grid gap-10 lg:grid-cols-[1.4fr_0.6fr] lg:items-end">
-            <div>
-              <p className="z-label z-eyebrow !text-[#26b4ff]">{label}</p>
-              <h2 className="z-display-md mt-5 max-w-3xl !text-white">{title}</h2>
-              {description && <p className="mt-5 max-w-xl !text-white/70">{description}</p>}
-            </div>
-            <div className="flex flex-wrap gap-3 lg:justify-end">
-              <Button to={primaryHref}>{primaryLabel}</Button>
-              {secondaryLabel && secondaryHref && (
-                <Button to={secondaryHref} variant="secondary" arrow={null} className="!text-white !border-white/40 hover:!bg-white/10">
-                  {secondaryLabel}
-                </Button>
-              )}
-            </div>
-          </div>
+    <section className="close on-print">
+      <div className="wrap close__inner">
+        <div>
+          <h2>{title}</h2>
+          {description && <p className="lede">{description}</p>}
+        </div>
+        <div className="actions">
+          <Link to={primaryHref} className="btn btn--red">{primaryLabel} <ArrowRight size={18} aria-hidden="true" /></Link>
+          <a className="btn btn--ghost-light" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} /> WhatsApp</a>
         </div>
       </div>
     </section>

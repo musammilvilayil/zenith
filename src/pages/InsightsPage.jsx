@@ -1,44 +1,49 @@
 import { Link } from "react-router";
+import { ArrowUpRight } from "lucide-react";
 import PageHead from "@/components/layout/PageHead";
 import PageHero from "@/components/ui/PageHero";
+import CtaBanner from "@/components/ui/CtaBanner";
 import { INSIGHTS } from "@/data/insights";
+import { sheetFor } from "@/lib/sheet";
+
+const STUDENT_IDS = ["8", "9", "10", "11"];
+
+const GROUPS = [
+  { id: "business", title: "Guides for business owners", items: INSIGHTS.filter((a) => !STUDENT_IDS.includes(a.id)) },
+  { id: "students", title: "Guides for students", items: INSIGHTS.filter((a) => STUDENT_IDS.includes(a.id)) },
+];
 
 export default function InsightsPage() {
   return (
     <>
       <PageHead />
       <PageHero
-        eyebrow="Insights"
-        title="Clear thinking for digital product decisions."
-        description="Practical writing on software, AI, product architecture and responsible delivery."
+        title="Guides for planning websites, software and student projects"
+        description="Practical writing on costs, timelines, scope, technology choices and final-year projects, from the team that builds them."
+        meta={`${INSIGHTS.length} guides · Written by Zenith Softworks, Kollam`}
       />
 
-      <section className="z-section">
-        <div className="z-container">
-          <div className="grid gap-6 md:grid-cols-3">
-            {INSIGHTS.map((article) => (
-              <article
-                key={article.id}
-                className="flex flex-col justify-between z-card p-7 backdrop-blur transition hover:-translate-y-1 hover:border-ice/45"
-              >
-                <div>
-                  <span className="z-label z-label-accent">
-                    Insight
-                  </span>
-                  <h2 className="mt-3 font-display text-2xl font-bold text-ink">{article.title}</h2>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{article.summary}</p>
-                </div>
-                <Link
-                  to={`/resources/${article.slug}/`}
-                  className="mt-6 inline-flex text-xs font-bold text-ice hover:underline"
-                >
-                  Read article →
+      {GROUPS.map((group, gi) => (
+        <section className={"section" + (gi ? " section--deep" : "")} key={group.id} aria-labelledby={`${group.id}-title`}>
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id={`${group.id}-title`} className="h2">{group.title}</h2>
+            </div>
+            <div className="register">
+              {group.items.map((article) => (
+                <Link key={article.id} to={`/resources/${article.slug}/`} className="register__row">
+                  <span className="tag">{sheetFor(`/resources/${article.slug}/`).number}</span>
+                  <h3>{article.title}</h3>
+                  <p>{article.summary}</p>
+                  <ArrowUpRight size={20} aria-hidden="true" />
                 </Link>
-              </article>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
+
+      <CtaBanner title="Have a question these guides do not answer?" description="Tell us about your website, software or project. We reply with plain answers and, when you are ready, a written scope." primaryLabel="Get a free estimate" />
     </>
   );
 }

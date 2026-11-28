@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
-import VoxelArc from "@/components/fx/VoxelArc";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import PageHead from "@/components/layout/PageHead";
 import CtaBanner from "@/components/ui/CtaBanner";
 import PageHero from "@/components/ui/PageHero";
-import { BRAND_IMAGES } from "@/data/site";
 import {
   DIFFICULTY_RANK,
   DURATION_RANK,
@@ -33,8 +32,6 @@ export default function StudentProjectsPage({ sustainabilityMode = false }) {
   const [duration, setDuration] = useState("all");
   const [sortBy, setSortBy] = useState("featured");
   const [limit, setLimit] = useState(sustainabilityMode ? 70 : 24);
-  const [selectedIdea, setSelectedIdea] = useState(null);
-
   useEffect(() => {
     setQuery(sustainabilityMode ? "sustainability" : "");
     setCategory("all");
@@ -44,17 +41,7 @@ export default function StudentProjectsPage({ sustainabilityMode = false }) {
     setDuration("all");
     setSortBy("featured");
     setLimit(sustainabilityMode ? 70 : 24);
-    setSelectedIdea(null);
   }, [sustainabilityMode]);
-
-  useEffect(() => {
-    if (!selectedIdea) return undefined;
-    const onKeyDown = (e) => {
-      if (e.key === "Escape") setSelectedIdea(null);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [selectedIdea]);
 
   const courses = useMemo(
     () => [...new Set(GENERAL_IDEAS.map((item) => item.course))].sort(),
@@ -135,123 +122,46 @@ export default function StudentProjectsPage({ sustainabilityMode = false }) {
     setLimit(sustainabilityMode ? 70 : 24);
   };
 
-  const selectClass =
-    "z-field mt-1 min-h-[44px] px-3 py-2.5 text-sm";
+  const abstractHref = (name) => `/contact/?type=student&service=Academic%20project&project=${encodeURIComponent(name)}`;
 
   return (
     <>
       <PageHead />
       <PageHero
-        eyebrow={
-          sustainabilityMode ? "Student Project Lab · Green Technology" : "Student project lab"
-        }
-        title={
-          sustainabilityMode
-            ? "Sustainability & Green Tech project ideas."
-            : "Build a project you can explain, demonstrate and extend."
-        }
-        description={
-          sustainabilityMode
-            ? "70 concise project directions across smart energy, water conservation, circular economy, sustainable agriculture, climate intelligence, electric mobility and green buildings."
-            : "500 structured final-year project directions across software, AI, analytics, IoT, cloud engineering, cybersecurity, mobile systems and green technology."
-        }
-        actions={
-          <>
-            <a
-              href="#idea-library"
-              className="z-btn z-btn-primary"
-            >
-              {sustainabilityMode ? "Browse 70 ideas" : "Browse project ideas"}
-            </a>
-            <Link
-              to={
-                sustainabilityMode
-                  ? "/contact/?type=student&service=Academic%20project"
-                  : "/contact/?type=student"
-              }
-              className="z-btn z-btn-secondary"
-            >
-              {sustainabilityMode ? "Request a full abstract" : "Discuss your project"}
-            </Link>
-            {!sustainabilityMode && (
-              <Link
-                to="/student-project-ideas/sustainability/"
-                className="z-btn z-btn-secondary"
-              >
-                70 Sustainability ideas ↗
-              </Link>
-            )}
-          </>
-        }
-        aside={
-          <div className="space-y-4">
-            <div className="z-glass overflow-hidden rounded-[1.5rem] p-2">
-              <img
-                src={BRAND_IMAGES.studentLabImg}
-                alt="Zenith Student Project Lab engineering blueprint visual"
-                className="aspect-[16/10] w-full rounded-2xl object-cover"
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-3 text-center">
-              <div className="rounded-2xl border border-line bg-navy/50 p-4">
-                <strong className="block font-display text-2xl text-ice">
-                  {sustainabilityMode ? "70" : "500+"}
-                </strong>
-                <span className="text-xs text-muted">
-                  {sustainabilityMode ? "Green-tech ideas" : "Project directions"}
-                </span>
-              </div>
-              <div className="rounded-2xl border border-line bg-navy/50 p-4">
-                <strong className="block font-display text-2xl text-ice">
-                  {sustainabilityMode ? "7" : "70"}
-                </strong>
-                <span className="text-xs text-muted">
-                  {sustainabilityMode ? "Sustainability themes" : "Sustainability concepts"}
-                </span>
-              </div>
-            </div>
-          </div>
-        }
+        crumb={sustainabilityMode ? "Sustainability" : undefined}
+        title={sustainabilityMode ? "Sustainability and green tech project ideas" : "Build a project you can explain, demonstrate and extend"}
+        description={sustainabilityMode
+          ? "70 concise project directions across smart energy, water conservation, circular economy, sustainable agriculture, climate intelligence, electric mobility and green buildings."
+          : "500 structured final-year project directions across software, AI, analytics, IoT, cloud engineering, cybersecurity, mobile systems and green technology."}
+        actions={<>
+          <a href="#idea-library" className="btn btn--red">{sustainabilityMode ? "Browse 70 ideas" : "Browse project ideas"} <ArrowRight size={18} aria-hidden="true" /></a>
+          {sustainabilityMode
+            ? <Link to="/student-project-ideas/" className="tlink">All 500 project ideas <ArrowUpRight size={17} aria-hidden="true" /></Link>
+            : <Link to="/student-project-ideas/sustainability/" className="tlink">70 sustainability ideas <ArrowUpRight size={17} aria-hidden="true" /></Link>}
+        </>}
+        meta={sustainabilityMode ? "70 green-tech ideas · 7 themes" : "500 project directions · 70 sustainability concepts"}
       />
 
       {!sustainabilityMode && (
-        <section className="relative isolate overflow-hidden border-b border-line bg-deep py-16">
-          <VoxelArc
-            crestColor="#26b4ff"
-            midColor="#1f6bff"
-            deepColor="#cfe6fb"
-            horizonY={0.5}
-            opacity={0.4}
-          />
-          <div className="relative z-10 z-container">
-            <span className="z-label z-label-accent z-eyebrow">
-              Featured ideas
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-bold text-ink">
-              Strong starting points for different student profiles.
-            </h2>
-            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <section className="section section--deep" aria-labelledby="featured-title">
+          <div className="wrap">
+            <div className="section-head section-head--split">
+              <h2 id="featured-title" className="h2">Strong starting points for different student profiles</h2>
+              <p className="lede">Each idea can be scoped down or extended to match your course, team size and deadline.</p>
+            </div>
+            <div className="schedule">
               {featuredIdeas.map((idea) => (
-                <article
-                  key={idea.id}
-                  className="flex flex-col justify-between z-card p-6"
-                >
-                  <div>
-                    <span className="z-label z-label-accent">
-                      {idea.id} · {idea.category}
-                    </span>
-                    <h3 className="mt-2 font-display text-xl font-bold text-ink">{idea.name}</h3>
-                    <p className="mt-2 text-sm text-muted">{idea.problem}</p>
-                    <p className="mt-3 text-xs text-soft-blue">
-                      <strong className="text-ink">Stack:</strong> {idea.stack}
-                    </p>
+                <article key={idea.id} className="schedule__row">
+                  <div className="schedule__mark"><span className="tag">{idea.id}</span></div>
+                  <div className="schedule__title">
+                    <h3>{idea.name}</h3>
+                    <p>{idea.problem}</p>
                   </div>
-                  <Link
-                    to={`/contact/?type=student&service=Academic%20project&project=${encodeURIComponent(idea.name)}`}
-                    className="mt-5 inline-flex text-xs font-bold text-ice hover:underline"
-                  >
-                    Request full abstract →
-                  </Link>
+                  <dl className="spec" style={{ marginTop: 0 }}>
+                    <div><dt>Track</dt><dd>{idea.category}</dd></div>
+                    <div><dt>Stack</dt><dd style={{ fontWeight: 500 }}>{idea.stack}</dd></div>
+                  </dl>
+                  <Link to={abstractHref(idea.name)} className="tlink schedule__link">Request the full abstract <ArrowUpRight size={17} aria-hidden="true" /></Link>
                 </article>
               ))}
             </div>
@@ -259,318 +169,129 @@ export default function StudentProjectsPage({ sustainabilityMode = false }) {
         </section>
       )}
 
-      <section id="idea-library" className="z-section">
-        <div className="z-container">
-          <div className="max-w-3xl">
-            <span className="z-label z-label-accent z-eyebrow">
-              {sustainabilityMode ? "Sustainability catalogue" : "Idea library"}
-            </span>
-            <h2 className="z-display-md mt-5 text-ink">
-              {sustainabilityMode
-                ? "Search an exact title or explore by green-tech theme."
-                : "Search, sort and filter project ideas."}
-            </h2>
-            <p className="mt-2 text-sm text-muted">
-              Search an exact project title or keywords such as sustainability, green tech,
-              climate, water, waste, solar, EV or carbon.
-            </p>
+      <section id="idea-library" className="section" aria-labelledby="library-title">
+        <div className="wrap">
+          <div className="section-head section-head--split">
+            <h2 id="library-title" className="h2">{sustainabilityMode ? "Search by title or green-tech theme" : "Search, sort and filter project ideas"}</h2>
+            <p className="lede">Search an exact project title or keywords such as sustainability, green tech, climate, water, waste, solar, EV or carbon.</p>
           </div>
 
-          <div className="mt-8 grid gap-4 z-card p-6 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="flex flex-col gap-2 text-sm font-medium text-muted sm:col-span-2">
-              Search ideas
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  if (!sustainabilityMode) setLimit(24);
-                }}
-                placeholder="Project name, sustainability, climate, water, AI, IoT..."
-                className={selectClass}
-              />
+          <div className="filters" role="search">
+            <label className="field span-2">
+              <span>Search ideas</span>
+              <input className="input" type="search" value={query} onChange={(e) => { setQuery(e.target.value); if (!sustainabilityMode) setLimit(24); }} placeholder="Project name, climate, water, AI, IoT…" />
             </label>
-
-            <label className="flex flex-col gap-2 text-sm font-medium text-muted">
-              Technology track
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className={selectClass}
-              >
+            <label className="field">
+              <span>Technology track</span>
+              <select className="input" value={category} onChange={(e) => setCategory(e.target.value)}>
                 <option value="all">All tracks</option>
-                {TRACK_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
+                {TRACK_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
               </select>
             </label>
-
-            <label className="flex flex-col gap-2 text-sm font-medium text-muted">
-              Difficulty
-              <select
-                value={difficulty}
-                onChange={(e) => setDifficulty(e.target.value)}
-                className={selectClass}
-              >
+            <label className="field">
+              <span>Difficulty</span>
+              <select className="input" value={difficulty} onChange={(e) => setDifficulty(e.target.value)}>
                 <option value="all">All levels</option>
-                {DIFFICULTY_OPTIONS.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
+                {DIFFICULTY_OPTIONS.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
               </select>
             </label>
-
             {!sustainabilityMode && (
               <>
-                <label className="flex flex-col gap-2 text-sm font-medium text-muted">
-                  Course focus
-                  <select
-                    value={course}
-                    onChange={(e) => setCourse(e.target.value)}
-                    className={selectClass}
-                  >
+                <label className="field">
+                  <span>Course focus</span>
+                  <select className="input" value={course} onChange={(e) => setCourse(e.target.value)}>
                     <option value="all">All course tracks</option>
-                    {courses.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
+                    {courses.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
                   </select>
                 </label>
-
-                <label className="flex flex-col gap-2 text-sm font-medium text-muted">
-                  Primary technology
-                  <select
-                    value={technology}
-                    onChange={(e) => setTechnology(e.target.value)}
-                    className={selectClass}
-                  >
+                <label className="field">
+                  <span>Primary technology</span>
+                  <select className="input" value={technology} onChange={(e) => setTechnology(e.target.value)}>
                     <option value="all">All technologies</option>
-                    {technologies.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
+                    {technologies.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
                   </select>
                 </label>
-
-                <label className="flex flex-col gap-2 text-sm font-medium text-muted">
-                  Duration
-                  <select
-                    value={duration}
-                    onChange={(e) => setDuration(e.target.value)}
-                    className={selectClass}
-                  >
+                <label className="field">
+                  <span>Duration</span>
+                  <select className="input" value={duration} onChange={(e) => setDuration(e.target.value)}>
                     <option value="all">Any duration</option>
-                    {durations.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
+                    {durations.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
                   </select>
                 </label>
               </>
             )}
-
-            <label className="flex flex-col gap-2 text-sm font-medium text-muted">
-              Sort by
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                className={selectClass}
-              >
-                <option value="featured">Featured / recommended</option>
+            <label className="field">
+              <span>Sort by</span>
+              <select className="input" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+                <option value="featured">Featured first</option>
                 <option value="name-asc">Name A–Z</option>
                 <option value="name-desc">Name Z–A</option>
                 <option value="difficulty-asc">Difficulty: low to high</option>
                 <option value="difficulty-desc">Difficulty: high to low</option>
                 <option value="duration-asc">Duration: shortest first</option>
                 <option value="duration-desc">Duration: longest first</option>
-                <option value="newest">Project ID: newest first</option>
+                <option value="newest">Project number: newest first</option>
               </select>
             </label>
-
-            <div className="flex flex-wrap items-end gap-2 sm:col-span-2 lg:col-span-4">
-              <button
-                type="button"
-                onClick={resetAll}
-                className="z-btn z-btn-secondary z-btn-sm"
-              >
-                {sustainabilityMode ? "Show all sustainability ideas" : "Clear filters"}
-              </button>
+            <div className="actions span-2" style={{ alignSelf: "end" }}>
+              <button type="button" onClick={resetAll} className="btn btn--line btn--sm">{sustainabilityMode ? "Show all sustainability ideas" : "Clear filters"}</button>
               {!sustainabilityMode && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setQuery("sustainability");
-                    setLimit(70);
-                  }}
-                  className="z-btn z-btn-sm border-ice/40 bg-ice/10 text-ice hover:bg-ice/20"
-                >
-                  Sustainability & Green Tech
-                </button>
+                <button type="button" onClick={() => { setQuery("sustainability"); setLimit(70); }} className="btn btn--line btn--sm">Show sustainability ideas</button>
               )}
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
-            <span>
-              <strong className="text-ice">{filteredIdeas.length}</strong> matching ideas
-            </span>
-            <span>
-              <strong className="text-ice">{visibleIdeas.length}</strong> currently displayed
-            </span>
-          </div>
+          <p className="label" role="status" aria-live="polite" style={{ margin: "24px 0 12px" }}>
+            {filteredIdeas.length} matching ideas · {visibleIdeas.length} shown
+          </p>
 
           {visibleIdeas.length === 0 ? (
-            <div className="z-card mt-8 p-10 text-center text-muted">
-              No matching ideas. Clear a filter or use a broader search.
+            <div className="sheet" style={{ padding: "40px 24px", textAlign: "center" }}>
+              <p className="lede" style={{ marginInline: "auto" }}>No ideas match these filters. Clear a filter or try a broader word such as AI, web or water.</p>
+              <button type="button" onClick={resetAll} className="btn btn--line btn--sm" style={{ marginTop: 20 }}>Clear filters</button>
             </div>
           ) : (
-            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="ideas">
               {visibleIdeas.map((idea) => (
-                <article
-                  key={idea.id}
-                  className="flex flex-col justify-between z-card p-6 transition hover:-translate-y-0.5 hover:border-ice/45"
-                >
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-bold">
-                      <span className="text-ice">{idea.id}</span>
-                      <span className="rounded-full border border-ice/25 px-2.5 py-0.5 text-[11px] text-soft-blue">
-                        {idea.difficulty}
-                      </span>
-                    </div>
-                    <p className="z-label mt-3">
-                      {idea.isSustainability
-                        ? `Sustainability & Green Tech · ${idea.domain}`
-                        : `${idea.category} · ${idea.domain}`}
-                    </p>
-                    <h3 className="mt-1.5 font-display text-xl font-bold text-ink">{idea.name}</h3>
-                    <p className="text-xs text-ice/80">{idea.type}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{idea.summary}</p>
+                <details className="idea" key={idea.id}>
+                  <summary>
+                    <span className="tag">{idea.id}</span>
+                    <span>
+                      <h3>{idea.name}</h3>
+                      <p>{idea.isSustainability ? `Sustainability and green tech · ${idea.domain}` : `${idea.category} · ${idea.domain}`}</p>
+                    </span>
+                    <p className="hide-sm">{idea.type}</p>
+                    <p className="hide-sm label">{idea.difficulty} · {idea.duration}</p>
+                    <Plus size={22} aria-hidden="true" />
+                  </summary>
+                  <div className="idea__body">
+                    <div><h4>Problem and direction</h4><p>{idea.problem}</p>{!idea.isSustainability && <p style={{ marginTop: 8 }}>{idea.summary}</p>}</div>
+                    <div><h4>Suggested first version</h4><p>{idea.mvp}</p></div>
+                    <div><h4>Suggested technology</h4><p>{idea.stack}</p></div>
+                    <div><h4>Expected outcome</h4><p>{idea.outcome}</p></div>
+                    <dl className="spec" style={{ marginTop: 0 }}>
+                      <div><dt>Course</dt><dd>{idea.course}</dd></div>
+                      <div><dt>Technology</dt><dd>{idea.technology}</dd></div>
+                    </dl>
+                    <div style={{ alignSelf: "end" }}><Link to={abstractHref(idea.name)} className="btn btn--red btn--sm">Request the full abstract <ArrowRight size={16} aria-hidden="true" /></Link></div>
                   </div>
-
-                  <div className="mt-5 border-t border-line pt-4">
-                    <div className="flex flex-wrap gap-2 text-[11px] text-soft-blue">
-                      <span>{idea.duration}</span>
-                      <span>·</span>
-                      <span>{idea.course}</span>
-                      <span>·</span>
-                      <span>{idea.technology}</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedIdea(idea)}
-                      className="mt-4 inline-flex text-xs font-bold text-ice hover:underline"
-                    >
-                      View idea details →
-                    </button>
-                  </div>
-                </article>
+                </details>
               ))}
             </div>
           )}
 
           {!sustainabilityMode && visibleIdeas.length < filteredIdeas.length && (
-            <div className="mt-10 text-center">
-              <button
-                type="button"
-                onClick={() => setLimit((prev) => prev + 24)}
-                className="z-btn z-btn-secondary"
-              >
-                Load 24 more ideas
-              </button>
+            <div style={{ marginTop: 40, textAlign: "center" }}>
+              <button type="button" onClick={() => setLimit((prev) => prev + 24)} className="btn btn--line">Show 24 more ideas</button>
             </div>
           )}
         </div>
       </section>
 
-      {selectedIdea && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="idea-dialog-title"
-          className="fixed inset-0 z-[65] grid place-items-center bg-midnight/80 p-4 backdrop-blur-sm"
-          onClick={() => setSelectedIdea(null)}
-        >
-          <div
-            className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-[1.5rem] border border-line bg-navy p-7 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              aria-label="Close project details"
-              onClick={() => setSelectedIdea(null)}
-              className="absolute top-5 right-5 grid h-11 w-11 place-items-center rounded-full border border-line text-lg text-ink hover:bg-surface"
-            >
-              ×
-            </button>
-            <span className="z-label z-label-accent">
-              Project {selectedIdea.id} · {selectedIdea.category}
-            </span>
-            <h2 id="idea-dialog-title" className="mt-2 font-display text-3xl font-bold text-ink">
-              {selectedIdea.name}
-            </h2>
-            <p className="text-sm text-soft-blue">{selectedIdea.type}</p>
-            <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-ice">
-              <span className="rounded-full border border-ice/25 px-3 py-1">
-                {selectedIdea.difficulty}
-              </span>
-              <span className="rounded-full border border-ice/25 px-3 py-1">
-                {selectedIdea.duration}
-              </span>
-              <span className="rounded-full border border-ice/25 px-3 py-1">
-                {selectedIdea.course}
-              </span>
-            </div>
-
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted">
-              <div>
-                <h3 className="font-display text-base font-bold text-ink">Problem & direction</h3>
-                <p className="mt-1">{selectedIdea.problem}</p>
-                {!selectedIdea.isSustainability && (
-                  <p className="mt-1">{selectedIdea.summary}</p>
-                )}
-              </div>
-              <div>
-                <h3 className="font-display text-base font-bold text-ink">Suggested MVP</h3>
-                <p className="mt-1">{selectedIdea.mvp}</p>
-              </div>
-              <div>
-                <h3 className="font-display text-base font-bold text-ink">Suggested technology</h3>
-                <p className="mt-1">{selectedIdea.stack}</p>
-              </div>
-              <div>
-                <h3 className="font-display text-base font-bold text-ink">Expected outcome</h3>
-                <p className="mt-1">{selectedIdea.outcome}</p>
-              </div>
-            </div>
-
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                to={`/contact/?type=student&service=Academic%20project&project=${encodeURIComponent(selectedIdea.name)}`}
-                className="z-btn z-btn-primary"
-              >
-                Request full abstract
-              </Link>
-              <button
-                type="button"
-                onClick={() => setSelectedIdea(null)}
-                className="z-btn z-btn-secondary"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
       <CtaBanner
         title="Found an idea worth building?"
-        primaryLabel="Request a detailed project brief"
+        description="Send the idea, your course and your deadline. We check feasibility and reply with a scope you can take to your guide."
+        primaryLabel="Discuss your project"
         primaryHref="/contact/?type=student"
       />
     </>

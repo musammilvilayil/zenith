@@ -1,20 +1,26 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { ArrowUpRight, Menu, X, MessageCircle } from "lucide-react";
-import { BRAND_IMAGES, SITE } from "@/data/site";
+import { ArrowRight, Menu, X } from "lucide-react";
+import Logo, { LogoLockup } from "@/components/ui/Logo";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+import { FOOTER_COLUMNS, NAV_LINKS, SITE } from "@/data/site";
+import { sheetFor } from "@/lib/sheet";
 
-const links = [
-  { href: "/business/", label: "Business" },
-  { href: "/student-projects/", label: "Student projects" },
-  { href: "/projects/", label: "Work" },
-  { href: "/resources/", label: "Insights" },
-  { href: "/about/", label: "About" },
-];
+const HEADER_LINKS = NAV_LINKS.filter((link) => link.href !== "/contact/");
+
+function primaryAction(pathname) {
+  if (pathname.startsWith("/student-project")) {
+    return { href: "/contact/?type=student", label: "Discuss your project" };
+  }
+  return { href: "/contact/?type=business", label: "Get a free estimate" };
+}
 
 export default function SiteLayout({ children }) {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  const action = primaryAction(pathname);
+  const sheet = sheetFor(pathname);
+  const year = new Date().getFullYear();
 
   useEffect(() => {
     setOpen(false);
@@ -22,103 +28,112 @@ export default function SiteLayout({ children }) {
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => {
-      if (e.key === "Escape") setOpen(false);
-    };
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.documentElement.style.overflow = "";
+    };
   }, [open]);
 
   return (
-    <div className="zn-site">
-      <a className="zn-skip" href="#main-content">Skip to content</a>
-      <header className={"zn-header " + (scrolled ? "is-scrolled" : "")}>
-        <div className="zn-nav-wrap">
-          <Link to="/" className="zn-brand">
-            <img src={BRAND_IMAGES.markLogo} alt="Zenith Softworks logo" width="46" height="46" />
-            <span className="zn-brand-text"><b>ZENITH</b> <i>SOFTWORKS</i></span>
+    <>
+      <a className="skip" href="#main-content">Skip to content</a>
+      <header className="site-header">
+        <div className="wrap site-header__inner">
+          <Link to="/" className="brand" aria-label="Zenith Softworks home">
+            <Logo size={44} />
           </Link>
-          <nav className="zn-desktop-nav" aria-label="Main navigation">
-            {links.map((link) => (
-              <NavLink key={link.href} to={link.href} className={({ isActive }) => (isActive ? "active" : "")}>{link.label}</NavLink>
+          <nav className="nav" aria-label="Main navigation">
+            {HEADER_LINKS.map((link) => (
+              <NavLink key={link.href} to={link.href} className={({ isActive }) => (isActive ? "active" : undefined)}>{link.label}</NavLink>
             ))}
           </nav>
-          <div className="zn-nav-actions">
-            <Link to="/contact/" className="zn-nav-cta">Start a project <ArrowUpRight size={16} /></Link>
-            <button className="zn-menu-button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="zn-mobile-nav" onClick={() => setOpen((v) => !v)}>
-              {open ? <X /> : <Menu />}
+          <div className="header-actions">
+            <a className="btn btn--sm header-wa" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer" style={{ border: 0 }}>
+              <WhatsAppIcon size={18} /> WhatsApp
+            </a>
+            <Link to={action.href} className="btn btn--red btn--sm header-cta">{action.label}</Link>
+            <button
+              type="button"
+              className="menu-button"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
-        {open && (
-          <nav id="zn-mobile-nav" className="zn-mobile-nav" aria-label="Mobile navigation">
-            {links.map((link, i) => (
-              <Link key={link.href} to={link.href}><span>0{i + 1}</span>{link.label}<ArrowUpRight size={17} /></Link>
-            ))}
-            <Link to="/contact/" className="zn-mobile-cta">Start a project <ArrowUpRight size={17} /></Link>
-          </nav>
-        )}
       </header>
+
+      {open && (
+        <nav id="mobile-nav" className="mobile-nav grid-paper" aria-label="Mobile navigation">
+          <ul>
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link className="mobile-nav__link" to={link.href} aria-current={pathname.startsWith(link.href) ? "page" : undefined}>
+                  {link.label}
+                  <ArrowRight size={22} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mobile-nav__foot">
+            <Link to={action.href} className="btn btn--red">{action.label}</Link>
+            <a className="btn btn--line" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18} /> Chat on WhatsApp</a>
+          </div>
+        </nav>
+      )}
 
       <main id="main-content" tabIndex="-1">{children}</main>
 
-      <footer className="zn-footer">
-        <div className="zn-footer-wave" aria-hidden="true" />
-        <div className="zn-wrap">
-          <div className="zn-footer-brand">
-            <img src={BRAND_IMAGES.markLogo} alt="Zenith Softworks logo mark" width="56" height="50" loading="lazy" />
-            <p>An independent digital development studio building websites, e-commerce stores, custom software and student projects from Kollam, Kerala.</p>
+      <footer className="site-footer">
+        <div className="wrap">
+          <div className="tblock">
+            <div className="tblock__id">
+              <Link to="/" className="brand" aria-label="Zenith Softworks home">
+                <LogoLockup size={132} />
+              </Link>
+              <p>A digital development studio in Kollam, Kerala. Business websites, online stores, custom software and student projects, scoped in writing before work begins.</p>
+              <p className="label">{SITE.locality} · Remote across India</p>
+            </div>
+            <div className="tblock__cells">
+              {FOOTER_COLUMNS.map((column) => (
+                <div className="tblock__cell" key={column.title}>
+                  <h2>{column.title}</h2>
+                  <ul>
+                    {column.links.map((link) => (
+                      <li key={link.href}><Link to={link.href}>{link.label}</Link></li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <dl className="tblock__meta">
+              <div><dt>Drawing</dt><dd>{sheet.title}</dd></div>
+              <div><dt>Drawing no.</dt><dd>{sheet.number}{sheet.sheet ? ` · Sheet ${sheet.sheet} of ${sheet.total}` : ""}</dd></div>
+              <div><dt>Email</dt><dd><a className="inline-link" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+              <div><dt>WhatsApp</dt><dd><a className="inline-link" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">{SITE.whatsappDisplay}</a></dd></div>
+            </dl>
           </div>
-          <nav className="zn-footer-nav" aria-label="Footer">
-            <Link to="/">Home page</Link><Link to="/about/">About Zenith</Link><Link to="/business/">Business solutions</Link><Link to="/student-projects/">Student project help</Link><Link to="/projects/">Selected work</Link><Link to="/resources/">Guides and insights</Link><Link to="/contact/">Contact us</Link>
-          </nav>
-          <div className="zn-footer-columns">
-            <div>
-              <h3>Business</h3>
-              <Link to="/business/website-development/">Website development</Link>
-              <Link to="/business/ecommerce-development/">E-commerce</Link>
-              <Link to="/business/custom-software-development/">Custom software</Link>
-              <Link to="/business/website-redesign/">Website redesign</Link>
-            </div>
-            <div>
-              <h3>Students</h3>
-              <Link to="/student-projects/bca-project-development/">BCA projects</Link>
-              <Link to="/student-projects/btech-project-development/">BTech projects</Link>
-              <Link to="/student-projects/mca-project-development/">MCA projects</Link>
-            </div>
-            <div>
-              <h3>Locations</h3>
-              <Link to="/website-development-company-kollam/">Kollam web services</Link>
-              <Link to="/software-development-company-kochi/">Kochi software services</Link>
-              <Link to="/software-development-company-trivandrum/">Trivandrum software services</Link>
-              <Link to="/website-development-company-calicut/">Calicut web services</Link>
-            </div>
-            <div>
-              <h3>Contact</h3>
-              <a href={"mailto:" + SITE.email}>{SITE.email}</a>
-              <a href={SITE.whatsappHref} target="_blank" rel="noreferrer">{SITE.whatsappDisplay}</a>
-              <span>Kerala, India · Remote across India</span>
-            </div>
-          </div>
-          <p className="zn-footer-strip" aria-hidden="true">ZENITH<span>SOFTWORKS</span></p>
-          <div className="zn-footer-bottom">
-            <span>© {new Date().getFullYear()} Zenith Softworks. All rights reserved.</span>
-            <div><Link to="/privacy/">Privacy Policy</Link><Link to="/terms/">Terms</Link></div>
+          <div className="legal">
+            <span>© {year} Zenith Softworks. All rights reserved.</span>
+            <nav aria-label="Legal">
+              <Link to="/privacy/">Privacy Policy</Link>
+              <Link to="/terms/">Terms of Use</Link>
+            </nav>
           </div>
         </div>
       </footer>
 
-      <a className="zn-whatsapp" href={SITE.whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp us to chat with Zenith Softworks">
-        <MessageCircle size={19} /><span>WhatsApp us</span>
-      </a>
-    </div>
+      <nav className="actionbar" aria-label="Quick contact">
+        <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={20} /> WhatsApp</a>
+        <Link to={action.href}>{action.label}</Link>
+      </nav>
+    </>
   );
 }

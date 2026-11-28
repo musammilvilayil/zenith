@@ -1,51 +1,35 @@
+import { useLocation } from "react-router";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
-import { cn } from "@/lib/utils";
+import { sheetFor } from "@/lib/sheet";
+
+const ZONES = ["A", "B", "C", "D", "E", "F"];
 
 /**
- * Shared hero for every inner page: breadcrumb trail, mono eyebrow, editorial
- * headline, lede, actions and an optional aside (image, card, metadata).
+ * Inner-page hero: one drawing sheet with a zone ruler, the breadcrumb trail
+ * and drawing number on its top bar, the heading block, and an optional aside.
  */
-export default function PageHero({
-  eyebrow,
-  title,
-  description,
-  actions,
-  aside,
-  className,
-  crumb,
-  meta,
-  filaments = true,
-}) {
+export default function PageHero({ title, description, actions, aside, crumb, meta, children }) {
+  const { pathname } = useLocation();
+  const sheet = sheetFor(pathname);
   return (
-    <section
-      className={cn(
-        "relative isolate -mt-[calc(var(--z-nav-h)+var(--z-nav-gap)*2)] overflow-hidden border-b border-line pt-[calc(var(--z-nav-h)+var(--z-nav-gap)*2)]",
-        className,
-      )}
-    >
-      <div aria-hidden="true" className="z-ambient absolute inset-0 -z-20" />
-      <div aria-hidden="true" className="z-grid-bg absolute inset-0 -z-10 opacity-70" />
-      <div className="z-container relative pt-10 pb-16 sm:pt-14 sm:pb-24">
-        <div className="z-rise flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
-          <Breadcrumbs current={crumb} />
-          {meta && <span className="z-label hidden sm:inline">{meta}</span>}
-        </div>
-
-        <div
-          className={cn(
-            "grid gap-12 pt-12 sm:pt-16",
-            aside && "lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-16",
-          )}
-        >
-          <div className="max-w-4xl">
-            {eyebrow && <p className="z-label z-label-accent z-eyebrow z-rise z-delay-1">{eyebrow}</p>}
-            <h1 className="z-display-lg z-rise z-delay-2 mt-6 text-ink">{title}</h1>
-            {description && <p className="z-lede z-rise z-delay-3 mt-6">{description}</p>}
-            {actions && (
-              <div className="z-rise z-delay-4 mt-9 flex flex-wrap items-center gap-3">{actions}</div>
-            )}
+    <section className="page-hero">
+      <div className="wrap">
+        <div className="sheet grid-paper">
+          <div className="zones" aria-hidden="true">{ZONES.map((z) => <span key={z}>{z}</span>)}</div>
+          <div className="sheet-bar">
+            <Breadcrumbs current={crumb} />
+            <span className="sheet-no">{sheet.number}</span>
           </div>
-          {aside && <div className="z-fade z-delay-3 relative">{aside}</div>}
+          <div className={"page-hero__body" + (aside ? " page-hero__body--aside" : "")}>
+            <div>
+              <h1 className="h1">{title}</h1>
+              {description && <p className="lede">{description}</p>}
+              {actions && <div className="actions">{actions}</div>}
+              {children}
+            </div>
+            {aside && <div>{aside}</div>}
+          </div>
+          {meta && <div className="sheet-foot"><span className="label">{meta}</span></div>}
         </div>
       </div>
     </section>

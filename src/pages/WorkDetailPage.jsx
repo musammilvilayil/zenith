@@ -1,9 +1,8 @@
 import { Link, useParams } from "react-router";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import PageHead from "@/components/layout/PageHead";
-import Button from "@/components/ui/Button";
 import CtaBanner from "@/components/ui/CtaBanner";
 import PageHero from "@/components/ui/PageHero";
-import SectionHeading from "@/components/ui/SectionHeading";
 import { CASE_STUDIES, CASE_STUDY_PILLARS } from "@/data/work";
 import NotFoundPage from "./NotFoundPage";
 
@@ -11,7 +10,6 @@ export default function WorkDetailPage() {
   const { slug } = useParams();
   const index = CASE_STUDIES.findIndex((item) => item.slug === slug);
   const project = CASE_STUDIES[index];
-
   if (!project) return <NotFoundPage />;
 
   const prev = CASE_STUDIES[(index - 1 + CASE_STUDIES.length) % CASE_STUDIES.length];
@@ -22,92 +20,60 @@ export default function WorkDetailPage() {
       <PageHead />
       <PageHero
         crumb={project.title}
-        eyebrow={`Case study · ${project.category}`}
         title={project.title}
         description={project.summary}
-        meta={`${project.index} / ${String(CASE_STUDIES.length).padStart(2, "0")}`}
-        actions={
-          <>
-            <Button to="/contact/">Discuss a similar project</Button>
-            <Button to="/projects/" variant="secondary" arrow={null}>
-              All work
-            </Button>
-          </>
-        }
+        actions={<><Link to="/contact/?type=business" className="btn btn--red">Discuss a similar project <ArrowRight size={18} aria-hidden="true" /></Link><Link to="/projects/" className="tlink">All client projects</Link></>}
+        meta={`Client project ${project.index} of ${String(CASE_STUDIES.length).padStart(2, "0")} · ${project.category}`}
       />
 
-      <section className="z-section pt-0">
-        <div className="z-container">
-          <figure className="z-glass -mt-6 overflow-hidden rounded-[1.75rem] p-2 sm:-mt-10">
-            <img
-              src={project.image}
-              alt={project.imageAlt}
-              width="1376"
-              height="768"
-              fetchPriority="high"
-              className="aspect-[4/3] w-full rounded-[1.35rem] object-cover sm:aspect-video"
-            />
-          </figure>
-
-          <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-            {[
-              ["Industry", project.category],
-              ["Scope", project.heroLabel],
-              ["Focus", project.tags.join(" · ")],
-            ].map(([term, value]) => (
-              <div key={term} className="bg-midnight p-6">
-                <dt className="z-label">{term}</dt>
-                <dd className="mt-2 font-display text-lg font-semibold text-ink">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="z-section border-t border-line">
-        <div className="z-container">
-          <SectionHeading
-            index="Project narrative"
-            meta={project.title}
-            title="From problem to product foundation."
-            size="md"
-            description={project.homeSummary}
-          />
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
-            {CASE_STUDY_PILLARS.map((pillar) => (
-              <article key={pillar.num} className="z-card z-card-pad">
-                <span className="z-num">{pillar.num}</span>
-                <h2 className="mt-8 font-display text-2xl font-bold text-ink">{pillar.title}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{pillar.description}</p>
-              </article>
-            ))}
+      <section className="section on-print" aria-labelledby="overview-title">
+        <div className="wrap cols cols--7-5">
+          <div className="cyan" style={{ aspectRatio: "16 / 10" }}>
+            <img src={project.image} alt={project.imageAlt} width="1376" height="768" fetchPriority="high" />
+          </div>
+          <div>
+            <h2 id="overview-title" className="h2">{project.title} at a glance</h2>
+            <dl className="spec" style={{ marginTop: 24 }}>
+              <div><dt>Industry</dt><dd>{project.category}</dd></div>
+              <div><dt>Scope</dt><dd>{project.scope}</dd></div>
+              <div><dt>Focus</dt><dd>{project.focus}</dd></div>
+            </dl>
+            <p className="lede" style={{ marginTop: 24 }}>{project.homeSummary}</p>
           </div>
         </div>
       </section>
 
-      <nav aria-label="More projects" className="border-t border-line">
-        <div className="z-container grid sm:grid-cols-2">
-          {[
-            ["Previous project", prev, "←"],
-            ["Next project", next, "→"],
-          ].map(([label, item, arrow], idx) => (
-            <Link
-              key={label}
-              to={`/projects/${item.slug}/`}
-              className={`group py-10 transition-colors hover:bg-navy/40 sm:px-6 ${idx === 1 ? "border-t border-line text-right sm:border-t-0 sm:border-l" : ""}`}
-            >
-              <span className="z-label">{label}</span>
-              <span className="mt-3 block font-display text-2xl font-bold text-ink transition-colors group-hover:text-ice sm:text-3xl">
-                {idx === 0 && <span aria-hidden="true">{arrow} </span>}
-                {item.title}
-                {idx === 1 && <span aria-hidden="true"> {arrow}</span>}
-              </span>
-            </Link>
-          ))}
+      <section className="section" aria-labelledby="narrative-title">
+        <div className="wrap">
+          <div className="section-head section-head--split">
+            <h2 id="narrative-title" className="h2">From problem to product foundation</h2>
+            <p className="lede">How the work moved from a client's operational problem to a system people use. Details are simplified to protect client confidentiality.</p>
+          </div>
+          <ol className="notes notes--2">
+            {CASE_STUDY_PILLARS.map((pillar, i) => (
+              <li key={pillar.num}>
+                <span className="balloon" aria-hidden="true">{i + 1}</span>
+                <div><h3>{pillar.title}</h3><p>{pillar.description}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <nav aria-label="More projects" className="section--deep section--rule">
+        <div className="wrap" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+          <Link to={`/projects/${prev.slug}/`} className="register__row" style={{ gridTemplateColumns: "none", padding: "36px 0" }}>
+            <span className="label"><ArrowLeft size={14} aria-hidden="true" style={{ display: "inline", verticalAlign: "-2px" }} /> Previous project</span>
+            <span className="h3">{prev.title}</span>
+          </Link>
+          <Link to={`/projects/${next.slug}/`} className="register__row" style={{ gridTemplateColumns: "none", padding: "36px 0", textAlign: "right" }}>
+            <span className="label">Next project <ArrowRight size={14} aria-hidden="true" style={{ display: "inline", verticalAlign: "-2px" }} /></span>
+            <span className="h3">{next.title}</span>
+          </Link>
         </div>
       </nav>
 
-      <CtaBanner title="Have a similar challenge?" primaryLabel="Start a conversation" />
+      <CtaBanner title="Have a similar challenge?" />
     </>
   );
 }

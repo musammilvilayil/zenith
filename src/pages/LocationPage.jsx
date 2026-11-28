@@ -1,8 +1,14 @@
 import { Link } from "react-router";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import PageHead from "@/components/layout/PageHead";
 import PageHero from "@/components/ui/PageHero";
 import CtaBanner from "@/components/ui/CtaBanner";
+import Faq from "@/components/ui/Faq";
+import ServiceGlyph from "@/components/ui/ServiceGlyph";
 import LOCATIONS from "@/data/locations";
+import { BUSINESS_OVERVIEW } from "@/data/business";
+
+const CITY = { kollam: "Kollam", kochi: "Kochi", trivandrum: "Trivandrum", calicut: "Calicut" };
 
 export default function LocationPage({ location }) {
   const page = LOCATIONS[location];
@@ -10,41 +16,80 @@ export default function LocationPage({ location }) {
   return (
     <>
       <PageHead />
-      <PageHero eyebrow={page.eyebrow} title={page.title} description={page.intro}
-        actions={<><Link to="/contact/?type=business" className="z-btn z-btn-primary">Discuss Your Project</Link><Link to="/projects/" className="z-btn z-btn-secondary">Explore Our Work</Link></>}
+      <PageHero
+        crumb={CITY[location]}
+        title={page.title}
+        description={page.intro}
+        actions={<><Link to="/contact/?type=business" className="btn btn--red">Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link><Link to="/projects/" className="tlink">See our client work <ArrowUpRight size={17} aria-hidden="true" /></Link></>}
         meta="Based in Kollam, Kerala · Remote delivery across India"
       />
-      <section className="z-section">
-        <div className="z-container grid gap-10 lg:grid-cols-2">
-          <div><span className="z-label z-label-accent">Local business requirements</span><h2 className="z-display-md mt-4">{page.heading}</h2><p className="mt-4 leading-relaxed text-muted">{page.body}</p><p className="mt-4 text-sm leading-relaxed text-muted">{page.note}</p></div>
-          <ul className="z-card grid gap-4 p-7">{page.points.map((point) => <li key={point} className="flex gap-3"><span className="text-ice">✦</span>{point}</li>)}</ul>
+
+      <section className="section" aria-labelledby="local-title">
+        <div className="wrap cols cols--5-7">
+          <div>
+            <h2 id="local-title" className="h2">{page.heading}</h2>
+            <p className="lede" style={{ marginTop: 18 }}>{page.body}</p>
+            <p className="muted" style={{ marginTop: 14 }}>{page.note}</p>
+          </div>
+          <ul className="list-grid list-grid--2">
+            {page.points.map((point) => <li key={point}>{point}</li>)}
+          </ul>
         </div>
       </section>
-      <section className="z-section border-t border-line">
-        <div className="z-container">
-          <h2 className="z-display-md">{page.projectsHeading}</h2>
-          <div className="mt-7 grid gap-4 md:grid-cols-3">
-            {page.projects.map(([title, text]) => <article key={title} className="z-card p-6"><h3 className="font-display text-xl font-bold text-ink">{title}</h3><p className="mt-3 text-sm leading-relaxed text-muted">{text}</p></article>)}
+
+      <section className="section section--deep" aria-labelledby="projects-title">
+        <div className="wrap">
+          <div className="section-head"><h2 id="projects-title" className="h2">{page.projectsHeading}</h2></div>
+          <ol className="notes notes--2">
+            {page.projects.map(([title, text], i) => (
+              <li key={title}>
+                <span className="balloon" aria-hidden="true">{i + 1}</span>
+                <div><h3>{title}</h3><p>{text}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="process-title">
+        <div className="wrap cols cols--2">
+          <div>
+            <h2 id="process-title" className="h2">{page.processHeading}</h2>
+            <ol className="notes" style={{ marginTop: 28 }}>
+              {page.process.map((step, i) => (
+                <li key={step}>
+                  <span className="balloon" aria-hidden="true">{i + 1}</span>
+                  <p style={{ marginTop: 3, color: "var(--ink)" }}>{step}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <h2 className="h2">Questions we hear in {CITY[location]}</h2>
+            <div style={{ marginTop: 28 }}><Faq items={page.faqs} /></div>
           </div>
         </div>
       </section>
-      <section className="z-section border-t border-line">
-        <div className="z-container grid gap-10 lg:grid-cols-2">
-          <div><h2 className="z-display-md">{page.processHeading}</h2><ol className="mt-6 grid gap-4">{page.process.map((step, i) => <li key={step} className="z-card flex gap-4 p-5"><span className="z-num">0{i + 1}</span><span className="text-muted">{step}</span></li>)}</ol></div>
-          <div><h2 className="z-display-md">Questions we hear</h2><div className="mt-6 grid gap-4">{page.faqs.map(([q, a]) => <div key={q} className="z-card p-5"><h3 className="font-display text-lg font-bold text-ink">{q}</h3><p className="mt-2 text-sm leading-relaxed text-muted">{a}</p></div>)}</div></div>
+
+      <section className="section section--deep section--rule" aria-labelledby="services-title">
+        <div className="wrap">
+          <div className="section-head"><h2 id="services-title" className="h2">Development services</h2></div>
+          <div className="schedule">
+            {BUSINESS_OVERVIEW.map((item) => (
+              <article className="schedule__row schedule__row--3" key={item.slug}>
+                <div className="schedule__mark"><ServiceGlyph name={item.slug} /></div>
+                <div className="schedule__title">
+                  <h3><Link to={`/business/${item.slug}/`}>{item.title}</Link></h3>
+                  <p>{item.desc}</p>
+                </div>
+                <Link to={`/business/${item.slug}/`} className="tlink schedule__link">See {item.short} <ArrowUpRight size={17} aria-hidden="true" /></Link>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
-      <section className="z-section border-y border-line bg-navy/40">
-        <div className="z-container"><h2 className="z-display-md">Explore development services</h2><div className="mt-7 grid gap-4 sm:grid-cols-2">
-          {[
-            ["Website Development","/business/website-development/"],
-            ["E-commerce Development","/business/ecommerce-development/"],
-            ["Custom Software Development","/business/custom-software-development/"],
-            ["Website Redesign","/business/website-redesign/"]
-          ].map(([label, href]) => <Link key={href} to={href} className="z-card p-5 font-semibold hover:border-ice/50">{label} ↗</Link>)}
-        </div></div>
-      </section>
-      <CtaBanner title="Planning a website or software project?" primaryLabel="Discuss your requirements" primaryHref="/contact/?type=business" />
+
+      <CtaBanner title="Planning a website or software project?" />
     </>
   );
 }
