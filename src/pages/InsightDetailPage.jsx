@@ -1,6 +1,8 @@
 import { Link, Navigate, useParams } from "react-router";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import PageHead from "@/components/layout/PageHead";
 import CtaBanner from "@/components/ui/CtaBanner";
+import Faq from "@/components/ui/Faq";
 import PageHero from "@/components/ui/PageHero";
 import { INSIGHTS } from "@/data/insights";
 import NotFoundPage from "./NotFoundPage";
@@ -20,73 +22,80 @@ const RELATED_LINKS = {
   "12": [["Custom software development", "/business/custom-software-development/"], ["Discuss business requirements", "/contact/?type=business"]],
   "13": [["Custom software development", "/business/custom-software-development/"], ["Contact Zenith Softworks", "/contact/"]],
   "14": [["Website development", "/business/website-development/"], ["Website redesign", "/business/website-redesign/"]],
-  "15": [["Website development services", "/business/website-development/"], ["Website redesign services", "/business/website-redesign/"]]
+  "15": [["Website development services", "/business/website-development/"], ["Website redesign services", "/business/website-redesign/"]],
 };
+
+const STUDENT_IDS = ["8", "9", "10", "11"];
+
+function anchor(text) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
 
 export default function InsightDetailPage() {
   const { id: param } = useParams();
   const article = INSIGHTS.find((item) => item.slug === param);
   const legacy = !article && INSIGHTS.find((item) => item.id === param);
-
   if (legacy) return <Navigate to={`/resources/${legacy.slug}/`} replace />;
   if (!article) return <NotFoundPage />;
-  const id = article.id;
+
+  const isStudent = STUDENT_IDS.includes(article.id);
+  const related = RELATED_LINKS[article.id] || [["Explore all services", "/business/"], ["Contact Zenith Softworks", "/contact/"]];
 
   return (
     <>
       <PageHead />
       <PageHero
-        eyebrow="Zenith insight"
+        crumb="Guide"
         title={article.title}
         description={article.summary}
-        actions={
-          <Link
-            to="/resources/"
-            className="z-btn z-btn-secondary z-btn-sm"
-          >
-            ← All insights
-          </Link>
-        }
+        actions={<Link to="/resources/" className="tlink"><ArrowLeft size={17} aria-hidden="true" /> All guides</Link>}
+        meta={`${isStudent ? "Guide for students" : "Guide for business owners"} · ${article.sections.length} sections${article.faq ? " · Questions answered" : ""}`}
       />
 
-      <article className="z-section">
-        <div className="mx-auto max-w-3xl space-y-10 px-5 sm:px-8">
-          {article.sections.map((section) => (
-            <section key={section.heading} className="space-y-3">
-              <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
-                {section.heading}
-              </h2>
-              <p className="text-base leading-relaxed text-muted">{section.body}</p>
-              {section.items && (
-                <ul className="list-disc space-y-2 pl-6 text-base leading-relaxed text-muted marker:text-ice">
-                  {section.items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              )}
-            </section>
-          ))}
-          {article.faq && (
-            <section className="space-y-4">
-              <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">Frequently asked questions</h2>
-              {article.faq.map(([question, answer]) => (
-                <div key={question} className="z-card p-5">
-                  <h3 className="font-display text-lg font-bold text-ink">{question}</h3>
-                  <p className="mt-2 text-base leading-relaxed text-muted">{answer}</p>
-                </div>
+      <section className="section" style={{ paddingTop: "clamp(24px, 3vw, 40px)" }}>
+        <div className="wrap wrap--read article">
+          <article className="article__body">
+            {article.sections.map((section) => (
+              <section key={section.heading} aria-labelledby={anchor(section.heading)}>
+                <h2 id={anchor(section.heading)}>{section.heading}</h2>
+                <p>{section.body}</p>
+                {section.items && (
+                  <ul>
+                    {section.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                )}
+              </section>
+            ))}
+            {article.faq && (
+              <section aria-labelledby="questions" style={{ marginTop: 56 }}>
+                <h2 id="questions">Frequently asked questions</h2>
+                <Faq items={article.faq} />
+              </section>
+            )}
+          </article>
+          <aside className="article__aside" aria-label="On this page">
+            <nav className="toc" aria-label="Contents">
+              <p className="label" style={{ padding: "12px 0 6px" }}>Contents</p>
+              {article.sections.map((section, i) => (
+                <a key={section.heading} href={`#${anchor(section.heading)}`}><span className="fig">{i + 1}</span><span>{section.heading}</span></a>
               ))}
-            </section>
-          )}
-          <section className="border-t border-line pt-8">
-            <h2 className="font-display text-2xl font-bold text-ink">Related services and resources</h2>
-            <div className="mt-5 flex flex-wrap gap-3">
-              {(RELATED_LINKS[id] || [["Explore all services", "/business/"], ["Contact Zenith Softworks", "/contact/"]]).map(([label, href]) => (
-                <Link key={href} to={href} className="z-btn z-btn-secondary z-btn-sm">{label} ↗</Link>
+              {article.faq && <a href="#questions"><span className="fig">{article.sections.length + 1}</span><span>Frequently asked questions</span></a>}
+            </nav>
+            <div className="toc">
+              <p className="label" style={{ padding: "12px 0 6px" }}>Related services</p>
+              {related.map(([label, href]) => (
+                <Link key={href + label} to={href}><ArrowUpRight size={16} aria-hidden="true" /><span>{label}</span></Link>
               ))}
             </div>
-          </section>
+          </aside>
         </div>
-      </article>
+      </section>
 
-      <CtaBanner title="Applying these principles to a new system?" />
+      <CtaBanner
+        title={isStudent ? "Planning a final-year project?" : "Applying this to your own project?"}
+        primaryLabel={isStudent ? "Discuss your project" : "Get a free estimate"}
+        primaryHref={isStudent ? "/contact/?type=student" : "/contact/?type=business"}
+      />
     </>
   );
 }

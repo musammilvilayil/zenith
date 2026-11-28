@@ -7,10 +7,12 @@ import { ROUTES_META } from "../src/data/routesMeta.js";
 import { INSIGHTS } from "../src/data/insights.js";
 import LOCATIONS from "../src/data/locations.js";
 import { HOME_FAQ } from "../src/data/homeFaq.js";
+import { BUSINESS_SERVICES } from "../src/data/business.js";
+import { STUDENT_FAQS } from "../src/data/students.js";
 
 const dist = resolve(process.cwd(), "dist");
 const baseHtml = await readFile(join(dist, "index.html"), "utf8");
-const fontFiles = (await readdir(join(dist, "assets"))).filter((f) => /^(archivo|inter-tight)-latin-wght-normal-.*\.woff2$/.test(f));
+const fontFiles = (await readdir(join(dist, "assets"))).filter((f) => /^(saira-latin|atkinson-hyperlegible-next-latin)-(?!ext-)[^.]+\.woff2$/.test(f));
 const fontPreloads = fontFiles.map((f) => `<link rel="preload" as="font" type="font/woff2" href="/assets/${f}" crossorigin />`).join("");
 const manifest = JSON.parse(await readFile(join(dist, ".vite", "manifest.json"), "utf8"));
 
@@ -128,36 +130,7 @@ for (const [route, meta] of Object.entries(ROUTES_META)) {
     });
   }
 
-  const faqByRoute = {
-    "/business/website-development/": [
-      ["How much does a business website cost?", "Pricing is custom and depends on the number of pages, design requirements, content, integrations and functionality. We provide a quotation after discussing the scope."],
-      ["Can you redesign an existing website?", "Yes. We can review an existing website and discuss improvements to its structure, design, responsiveness and performance."],
-      ["Do you work outside Kerala?", "Yes. Projects can be delivered remotely across India. In-person discussions can be arranged within Kerala where feasible."],
-      ["Will the website be mobile-friendly?", "Responsive layouts are included so the website can adapt to common mobile, tablet and desktop screen sizes."],
-      ["Will you help with domain and hosting?", "Domain, hosting and deployment requirements can be reviewed and included in the agreed project scope."]
-    ],
-    "/business/ecommerce-development/": [
-      ["Can you integrate online payments?", "Payment gateway integration can be included after confirming the provider, account requirements and checkout workflow."],
-      ["Can I manage products myself?", "An admin interface for managing products and orders can be included in the agreed scope."],
-      ["How is e-commerce pricing decided?", "Pricing depends on catalogue size, integrations, design, checkout requirements and operational features."],
-      ["Can you add delivery and order tracking?", "Shipping workflows and order status features can be included after confirming the courier or logistics provider and required integrations."],
-      ["Can the store be managed through an admin panel?", "Product, inventory and order management features can be included based on the agreed administrative requirements."]
-    ],
-    "/business/custom-software-development/": [
-      ["Can you build software based on our existing process?", "Yes. We begin by understanding the current workflow, users and business rules before proposing a scope."],
-      ["Can the application be expanded later?", "The architecture and delivery plan can account for expected future requirements, subject to scope and budget."],
-      ["Do you provide maintenance?", "Post-launch support and maintenance can be discussed and included as a separate agreed arrangement."],
-      ["Can you integrate third-party APIs?", "API integrations can be included after reviewing the provider documentation, authentication requirements and intended data flow."],
-      ["Will the software work on mobile devices?", "Web applications can be designed responsively where the user workflows require mobile and tablet access."]
-    ],
-    "/business/website-redesign/": [
-      ["Can you redesign my existing website without losing content?", "We first review the current site and identify content and functionality to preserve, improve or retire."],
-      ["Will redesign improve SEO?", "A redesign can improve technical foundations and usability, but rankings are not guaranteed. Existing URLs, content and redirects must be handled carefully."],
-      ["Can you work with my current platform?", "The available options depend on the current platform, access and technical condition of the website."],
-      ["Will my existing Google rankings be preserved?", "We review existing URLs, metadata and content, and plan redirects where needed. Search rankings cannot be guaranteed, but avoidable migration issues can be reduced."],
-      ["Can you improve website speed during redesign?", "Image optimisation, layout improvements and removal of unnecessary assets can be considered as part of the redesign scope."]
-    ]
-  };
+  const faqByRoute = Object.fromEntries(Object.entries(BUSINESS_SERVICES).map(([slug, service]) => [`/business/${slug}/`, service.faqs]));
   if (faqByRoute[route]) {
     schemaGraph.push({
       "@type": "FAQPage",
@@ -174,13 +147,7 @@ for (const [route, meta] of Object.entries(ROUTES_META)) {
     schemaGraph.push({
       "@type": "FAQPage",
       "@id": `${meta.canonical}#faq`,
-      "mainEntity": [
-        ["Do you support BCA final-year projects?", "Yes. We discuss BCA project requirements involving web applications, Python, databases and other suitable software topics. The scope is agreed after reviewing your course requirements."],
-        ["Can you help with BTech and MCA projects?", "Yes. We review relevant computer science and IT project briefs, technical depth, available data and timelines before confirming feasibility."],
-        ["Which technologies can be used?", "Depending on the project, options may include React, Node.js, Express, Python, REST APIs, PostgreSQL, MySQL and suitable AI or machine-learning libraries."],
-        ["Will I understand the source code?", "The agreed handover can include code walkthroughs and explanations of the architecture, modules and implementation. Students are expected to participate and understand their work."],
-        ["Do you work with students outside Kollam?", "Yes. Project discussions and delivery can be handled remotely across Kerala and India. In-person discussions within Kerala may be arranged where feasible."]
-      ].map(([question, answer]) => ({
+      "mainEntity": STUDENT_FAQS.map(([question, answer]) => ({
         "@type": "Question",
         "name": question,
         "acceptedAnswer": { "@type": "Answer", "text": answer }

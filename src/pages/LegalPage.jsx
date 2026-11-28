@@ -20,8 +20,16 @@ export default function LegalPage({ type = "privacy" }) {
   return (
     <>
       <PageHead />
-      <PageHero eyebrow="Legal" title={doc.title} description={doc.updated} />
-      <section className="z-section"><div className="mx-auto max-w-3xl space-y-8 px-5 sm:px-8"><p className="text-lg leading-relaxed text-ink/95">{doc.body}</p><div className="border-t border-line pt-6"><h2 className="font-display text-2xl font-bold text-ink">Contact</h2><p className="mt-2 text-sm text-muted">Questions may be sent to <a href={`mailto:${SITE.helloEmail}`} className="text-ice underline-offset-4 hover:underline">{SITE.helloEmail}</a>.</p></div></div></section>
+      <PageHero title={doc.title} description={doc.updated} />
+      <section className="section" style={{ paddingTop: "clamp(16px, 2vw, 24px)" }}>
+        <div className="wrap wrap--read">
+          <div className="article__body">
+            <p>{doc.body}</p>
+            <h2>Contact</h2>
+            <p>Questions may be sent to <a className="inline-link" href={`mailto:${SITE.helloEmail}`}>{SITE.helloEmail}</a>.</p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

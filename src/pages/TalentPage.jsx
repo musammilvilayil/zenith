@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import PageHead from "@/components/layout/PageHead";
 import EnquiryForm from "@/components/ui/EnquiryForm";
 import PageHero from "@/components/ui/PageHero";
@@ -70,143 +71,66 @@ export default function TalentPage() {
     <>
       <PageHead />
       <PageHero
-        eyebrow="Zenith Talent Network"
         title="Learn by building. Earn by delivering. Grow with Zenith."
         description="A supervised talent network for emerging developers, designers, creators and technology specialists who want real responsibilities, honest feedback and demonstrable project experience."
-        actions={
-          <>
-            <a
-              href="#apply"
-              className="z-btn z-btn-primary"
-            >
-              Apply to join
-            </a>
-            <Link
-              to="/work/"
-              className="z-btn z-btn-secondary"
-            >
-              See the standard of work
-            </Link>
-          </>
-        }
+        actions={<><a href="#apply" className="btn btn--red">Apply to join <ArrowRight size={18} aria-hidden="true" /></a><Link to="/projects/" className="tlink">See the standard of work <ArrowUpRight size={17} aria-hidden="true" /></Link></>}
+        meta="Zenith Talent Network · Remote across India"
       />
 
-      <section className="z-section">
-        <div className="z-container">
-          <div className="max-w-3xl">
-            <span className="z-label z-label-accent z-eyebrow">
-              Who this is for
-            </span>
-            <h2 className="z-display-md mt-5 text-ink">
-              People who want responsibility—not only a certificate.
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              Experience level matters less than consistency, learning speed, communication and the
-              willingness to improve work after review.
-            </p>
+      <section className="section" aria-labelledby="who-title">
+        <div className="wrap">
+          <div className="section-head section-head--split">
+            <h2 id="who-title" className="h2">Roles for people who want responsibility, not only a certificate</h2>
+            <p className="lede">Experience level matters less than consistency, learning speed, communication and the willingness to improve work after review.</p>
           </div>
-
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="schedule">
             {ROLES.map((role) => (
-              <article
-                key={role.title}
-                className="z-card z-card-pad"
-              >
-                <span className="z-label z-label-accent">
-                  {role.area}
-                </span>
-                <h3 className="mt-2 font-display text-xl font-bold text-ink">{role.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{role.desc}</p>
+              <article className="schedule__row schedule__row--3" key={role.title}>
+                <div className="schedule__mark"><span className="tag">{role.area}</span></div>
+                <div className="schedule__title"><h3>{role.title}</h3></div>
+                <p className="muted">{role.desc}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="z-section border-y border-line bg-navy/40">
-        <div className="z-container">
-          <div className="max-w-3xl">
-            <span className="z-label z-label-accent z-eyebrow">
-              How participation works
-            </span>
-            <h2 className="z-display-md mt-5 text-ink">
-              Contribution grows with demonstrated reliability.
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              Applying does not guarantee immediate paid work. Opportunities depend on project
-              needs, skill fit, availability and the quality of completed review tasks.
-            </p>
+      <section className="section section--deep" aria-labelledby="how-title">
+        <div className="wrap">
+          <div className="section-head section-head--split">
+            <h2 id="how-title" className="h2">Contribution grows with demonstrated reliability</h2>
+            <p className="lede">Applying does not guarantee immediate paid work. Opportunities depend on project needs, skill fit, availability and the quality of completed review tasks.</p>
           </div>
-
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {PROCESS_STEPS.map((step) => (
-              <div
-                key={step.num}
-                className="z-card p-6"
-              >
-                <span className="z-num">{step.num}</span>
-                <h3 className="mt-2 font-display text-lg font-bold text-ink">{step.title}</h3>
-                <p className="mt-1.5 text-sm text-muted">{step.desc}</p>
-              </div>
+          <ol className="notes notes--2">
+            {PROCESS_STEPS.map((step, i) => (
+              <li key={step.num}>
+                <span className="balloon" aria-hidden="true">{i + 1}</span>
+                <div><h3>{step.title}</h3><p>{step.desc}</p></div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section className="z-section">
-        <div className="z-container">
-          <span className="z-label z-label-accent z-eyebrow">
-            What you gain
-          </span>
-          <h2 className="z-display-md mt-5 text-ink">
-            Evidence of capability that is stronger than a generic internship line.
-          </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="section" aria-labelledby="gain-title">
+        <div className="wrap cols cols--5-7">
+          <h2 id="gain-title" className="h2">Evidence of capability, stronger than a generic internship line</h2>
+          <dl className="spec" style={{ marginTop: 0 }}>
             {GAINS.map((gain) => (
-              <div
-                key={gain.title}
-                className="z-card p-6"
-              >
-                <strong className="block font-display text-lg text-ink">{gain.title}</strong>
-                <span className="mt-2 block text-sm leading-relaxed text-muted">{gain.desc}</span>
-              </div>
+              <div key={gain.title}><dt>{gain.title}</dt><dd style={{ fontWeight: 500 }}>{gain.desc}</dd></div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      <section id="apply" className="border-t border-line bg-deep/90 py-20">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-          <aside className="space-y-6">
-            <span className="z-label z-label-accent z-eyebrow">
-              Application
-            </span>
-            <h2 className="font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
-              Show what you can do today—and what you are ready to learn next.
-            </h2>
-            <p className="text-base leading-relaxed text-muted">
-              Be honest. A small project you understand is more valuable than a long list of tools
-              you cannot explain.
-            </p>
-            <div className="rounded-2xl border border-line bg-midnight/70 p-6 text-sm leading-relaxed text-muted">
-              <strong className="block font-display text-base text-ink">Before applying</strong>
-              Prepare one portfolio, GitHub, design, writing or project link when available.
-              Explain your actual contribution clearly.
-            </div>
-            <p className="text-sm text-muted">
-              Questions about the network can be sent through WhatsApp:{" "}
-              <a
-                href={SITE.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-ice underline-offset-4 hover:underline"
-              >
-                {SITE.whatsappDisplay}
-              </a>
-              .
-            </p>
+      <section id="apply" className="section section--deep section--rule" aria-labelledby="apply-title">
+        <div className="wrap cols cols--4-8" style={{ alignItems: "start" }}>
+          <aside>
+            <h2 id="apply-title" className="h2">Show what you can do today, and what you are ready to learn next</h2>
+            <p className="lede" style={{ marginTop: 18 }}>Be honest. A small project you understand is more valuable than a long list of tools you cannot explain.</p>
+            <p className="muted" style={{ marginTop: 18 }}><strong style={{ color: "var(--ink)" }}>Before applying:</strong> prepare one portfolio, GitHub, design, writing or project link when available, and explain your actual contribution clearly.</p>
+            <p className="muted" style={{ marginTop: 18 }}>Questions about the network can be sent on WhatsApp: <a className="inline-link" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">{SITE.whatsappDisplay}</a>.</p>
           </aside>
-
           <EnquiryForm mode="talent" />
         </div>
       </section>
