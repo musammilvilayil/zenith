@@ -162,6 +162,11 @@ export default function HomePage() {
             <p className="lede">Zenith Softworks is a software and website development company in Kollam, Kerala. Every project starts with your requirement: who the users are, what they need to do and how success will be measured. Only then do we choose the technology.</p>
           </div>
           <ProcessChain steps={STEPS} gate={1} />
+          <dl className="commit" aria-label="Included in every project">
+            {NOTES.map(([title, text]) => (
+              <div key={title}><dt>{title}</dt><dd>{text}</dd></div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -174,38 +179,25 @@ export default function HomePage() {
               <Link to="/projects/" className="tlink" style={{ marginTop: 16 }}>See all projects <ArrowUpRight size={17} aria-hidden="true" /></Link>
             </div>
           </div>
-          <div className="work-rows">
-            {CASE_STUDIES.map((project) => (
-              <article className="work-row" key={project.slug}>
-                <div className="cyan">
-                  <img src={project.image} alt={project.imageAlt} width="1376" height="768" loading="lazy" decoding="async" />
-                </div>
-                <div>
-                  <span className="label">{project.category}</span>
-                  <h3 style={{ marginTop: 6 }}><Link to={`/projects/${project.slug}/`}>{project.title}</Link></h3>
-                </div>
-                <p>{project.homeSummary}</p>
-                <ArrowUpRight className="work-row__arrow" size={26} aria-hidden="true" />
-              </article>
-            ))}
+          <div className="details">
+            {CASE_STUDIES.map((project, i) => {
+              const letter = String.fromCharCode(65 + i);
+              return (
+                <article className="detail" key={project.slug}>
+                  <div className="cyan">
+                    <img src={project.image} alt={project.imageAlt} width="1376" height="768" loading="lazy" decoding="async" />
+                  </div>
+                  <div className="detail__bar">
+                    <span className="balloon" aria-hidden="true">{letter}</span>
+                    <h3><Link to={`/projects/${project.slug}/`}>{project.title}</Link></h3>
+                    <span className="detail__ref">{sheetFor(`/projects/${project.slug}/`).number}</span>
+                  </div>
+                  <p className="label">Detail {letter} · {project.category} · Illustrative render, not to scale</p>
+                  <p>{project.homeSummary}</p>
+                </article>
+              );
+            })}
           </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="notes-title">
-        <div className="wrap">
-          <div className="section-head section-head--split">
-            <h2 id="notes-title" className="h2">Four commitments on every project</h2>
-            <p className="lede">If you are planning a new website, an online store or an internal tool, tell us what you need and we will suggest a sensible next step.</p>
-          </div>
-          <ol className="notes notes--2">
-            {NOTES.map(([title, text], i) => (
-              <li key={title}>
-                <span className="balloon" aria-hidden="true">{i + 1}</span>
-                <div><h3>{title}</h3><p>{text}</p></div>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 

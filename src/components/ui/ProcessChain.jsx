@@ -27,7 +27,7 @@ export default function ProcessChain({ steps, gate = 1, stamp = "Approved in wri
       if (cancelled) return;
       ctx = gsap.context(() => {
         const line = el.querySelector(".chain__line path");
-        gsap.set(line, { strokeDasharray: 1, strokeDashoffset: 1 });
+        gsap.set(line, { strokeDasharray: "2 2", strokeDashoffset: 2 });
         gsap.set(".chain__step", { autoAlpha: 0, y: 16 });
         gsap.set(".stamp", { autoAlpha: 0, scale: 1.25 });
       }, el);
@@ -56,7 +56,7 @@ export default function ProcessChain({ steps, gate = 1, stamp = "Approved in wri
     <div className="chain" ref={root}>
       <div className="chain__line" aria-hidden="true">
         <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
-          <path d="M0 15H1000" pathLength="1" fill="none" stroke="var(--red)" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
+          <path d="M0 15H1000" pathLength="1" fill="none" stroke="var(--red)" strokeWidth="1.25" />
           {[0, 250, 500, 750, 1000].map((x) => (
             <path key={x} d={`M${x} 4V26`} fill="none" stroke="var(--red)" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
           ))}
