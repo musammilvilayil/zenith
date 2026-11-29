@@ -56,14 +56,11 @@ function ServiceDetail({ slug, detail }) {
             <h2 id="features-title" className="h2">Features and delivery considerations</h2>
             <p className="lede">Each item is listed in the written scope, so you know what is included before development begins.</p>
           </div>
-          <ol className="notes notes--2">
-            {detail.features.map((feature, i) => (
-              <li key={feature}>
-                <span className="balloon" aria-hidden="true">{i + 1}</span>
-                <div><h3>{feature}</h3></div>
-              </li>
+          <ul className="notes notes--2 notes--plain">
+            {detail.features.map((feature) => (
+              <li key={feature}><h3>{feature}</h3></li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 

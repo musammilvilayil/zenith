@@ -28,8 +28,15 @@ export default function WorkDetailPage() {
 
       <section className="section on-print" aria-labelledby="overview-title">
         <div className="wrap cols cols--7-5">
-          <div className="cyan" style={{ aspectRatio: "16 / 10" }}>
-            <img src={project.image} alt={project.imageAlt} width="1376" height="768" fetchPriority="high" />
+          <div>
+            <div className="cyan" style={{ aspectRatio: "16 / 10" }}>
+              <img src={project.image} alt={project.imageAlt} width="1376" height="768" fetchPriority="high" />
+            </div>
+            <div className="detail__bar" style={{ marginTop: 14, borderBottom: 0, paddingBottom: 0 }}>
+              <span className="balloon" aria-hidden="true">A</span>
+              <span className="label">Detail A · Illustrative render, not to scale</span>
+              <span className="detail__ref">{project.title}</span>
+            </div>
           </div>
           <div>
             <h2 id="overview-title" className="h2">{project.title} at a glance</h2>
@@ -60,7 +67,7 @@ export default function WorkDetailPage() {
         </div>
       </section>
 
-      <nav aria-label="More projects" className="section--deep section--rule">
+      <nav aria-label="More projects" className="section section--deep section--rule" style={{ paddingBlock: 0 }}>
         <div className="wrap" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
           <Link to={`/projects/${prev.slug}/`} className="register__row" style={{ gridTemplateColumns: "none", padding: "36px 0" }}>
             <span className="label"><ArrowLeft size={14} aria-hidden="true" style={{ display: "inline", verticalAlign: "-2px" }} /> Previous project</span>

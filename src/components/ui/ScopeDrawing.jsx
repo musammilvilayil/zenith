@@ -48,7 +48,6 @@ export default function ScopeDrawing({ modules = ["website"], focus = null, labe
   const on = (id) => modules.includes(id);
   const cls = (id) => `dwg-mod${on(id) ? " is-on" : ""}${focus === id ? " is-focus" : ""}`;
   const count = modules.length;
-  const revision = count ? String.fromCharCode(64 + count) : "None";
 
   return (
     <figure className={`drawing ${className}`} data-focus={focus || undefined} style={{ margin: 0 }}>
@@ -159,9 +158,21 @@ export default function ScopeDrawing({ modules = ["website"], focus = null, labe
       </svg>
       <dl className="drawing__block">
         <div><dt>Drawing</dt><dd>{label}</dd></div>
-        <div><dt>Revision</dt><dd>{revision}</dd></div>
+        <div><dt>Studio</dt><dd>Kollam</dd></div>
         <div><dt>Scale</dt><dd>Not to scale</dd></div>
       </dl>
+      <table className="revs">
+        <thead>
+          <tr><th scope="col">Rev</th><th scope="col">Item</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          {count ? SCOPE_MODULES.filter((m) => on(m.id)).map((m, i) => (
+            <tr key={m.id}><td>{String.fromCharCode(65 + i)}</td><td>{m.name}</td><td>To scope in writing</td></tr>
+          )) : (
+            <tr><td>–</td><td>Nothing ticked yet</td><td>Open</td></tr>
+          )}
+        </tbody>
+      </table>
     </figure>
   );
 }

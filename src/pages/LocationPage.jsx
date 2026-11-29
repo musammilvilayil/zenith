@@ -40,14 +40,11 @@ export default function LocationPage({ location }) {
       <section className="section section--deep" aria-labelledby="projects-title">
         <div className="wrap">
           <div className="section-head"><h2 id="projects-title" className="h2">{page.projectsHeading}</h2></div>
-          <ol className="notes notes--2">
-            {page.projects.map(([title, text], i) => (
-              <li key={title}>
-                <span className="balloon" aria-hidden="true">{i + 1}</span>
-                <div><h3>{title}</h3><p>{text}</p></div>
-              </li>
+          <ul className="notes notes--2 notes--plain">
+            {page.projects.map(([title, text]) => (
+              <li key={title}><div><h3>{title}</h3><p>{text}</p></div></li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 

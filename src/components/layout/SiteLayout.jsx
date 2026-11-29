@@ -17,6 +17,7 @@ function primaryAction(pathname) {
 
 export default function SiteLayout({ children }) {
   const [open, setOpen] = useState(false);
+  const [barHeld, setBarHeld] = useState(false);
   const { pathname } = useLocation();
   const action = primaryAction(pathname);
   const sheet = sheetFor(pathname);
@@ -25,6 +26,15 @@ export default function SiteLayout({ children }) {
   useEffect(() => {
     setOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
+
+  // On phones, hold the quick-contact bar back while the page's own primary button is on screen.
+  useEffect(() => {
+    const target = document.querySelector("main .hero .btn--red, main .page-hero .btn--red");
+    if (!target || typeof IntersectionObserver === "undefined") { setBarHeld(false); return undefined; }
+    const observer = new IntersectionObserver(([entry]) => setBarHeld(entry.isIntersecting), { threshold: 0.5 });
+    observer.observe(target);
+    return () => observer.disconnect();
   }, [pathname]);
 
   useEffect(() => {
@@ -116,6 +126,7 @@ export default function SiteLayout({ children }) {
             <dl className="tblock__meta">
               <div><dt>Drawing</dt><dd>{sheet.title}</dd></div>
               <div><dt>Drawing no.</dt><dd>{sheet.number}{sheet.sheet ? ` · Sheet ${sheet.sheet} of ${sheet.total}` : ""}</dd></div>
+              <div><dt>Revision</dt><dd>A · November 2026</dd></div>
               <div><dt>Email</dt><dd><a className="inline-link" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
               <div><dt>WhatsApp</dt><dd><a className="inline-link" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">{SITE.whatsappDisplay}</a></dd></div>
             </dl>
@@ -130,7 +141,7 @@ export default function SiteLayout({ children }) {
         </div>
       </footer>
 
-      <nav className="actionbar" aria-label="Quick contact">
+      <nav className="actionbar" aria-label="Quick contact" data-held={barHeld || undefined} inert={barHeld || undefined}>
         <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={20} /> WhatsApp</a>
         <Link to={action.href}>{action.label}</Link>
       </nav>

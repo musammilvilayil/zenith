@@ -39,14 +39,11 @@ export default function AboutPage() {
             <h2 id="how-title" className="h2">A clear approach from first discussion to handover</h2>
             <p className="lede">The same four principles run through every website, store, software system and student project we take on.</p>
           </div>
-          <ol className="notes notes--2">
-            {PRINCIPLES.map(([title, text], i) => (
-              <li key={title}>
-                <span className="balloon" aria-hidden="true">{i + 1}</span>
-                <div><h3>{title}</h3><p>{text}</p></div>
-              </li>
+          <ul className="notes notes--2 notes--plain">
+            {PRINCIPLES.map(([title, text]) => (
+              <li key={title}><div><h3>{title}</h3><p>{text}</p></div></li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 

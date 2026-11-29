@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "hyperlegible next",
+        "createdAt": "2026-11-28T23:02:13.331Z",
+        "reason": "Claude (agent) decided: DESIGN.md typography documents Atkinson Hyperlegible Next, the exact family .taste-skill/brand/og.html uses; the detector splits the multi-word name."
+      }
+    ]
+  }
+}

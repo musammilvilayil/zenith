@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T23:03:44.128Z",
+  "title": "Design System: Zenith Softworks",
+  "extensions": {
+    "colorMeta": {
+      "redline": {
+        "role": "primary",
+        "displayName": "Redline",
+        "canonical": "#c73519",
+        "tonalRamp": [
+          "#3d0f06",
+          "#6a1a0b",
+          "#94240f",
+          "#b02e15",
+          "#c73519",
+          "#e0664c",
+          "#f2a898",
+          "#fbe3dd"
+        ]
+      },
+      "redline-ink": {
+        "role": "primary",
+        "displayName": "Redline Ink",
+        "canonical": "#b02e15",
+        "tonalRamp": [
+          "#360d05",
+          "#5e170a",
+          "#86200e",
+          "#b02e15",
+          "#cf4a2f",
+          "#e57f69",
+          "#f3b8ab",
+          "#fbe6e1"
+        ]
+      },
+      "print": {
+        "role": "secondary",
+        "displayName": "Blueprint Navy",
+        "canonical": "#123a63",
+        "tonalRamp": [
+          "#06121f",
+          "#0d2d4f",
+          "#123a63",
+          "#1d5189",
+          "#3a6fa6",
+          "#7298c2",
+          "#b2c8df",
+          "#e5edf5"
+        ]
+      },
+      "print-deep": {
+        "role": "secondary",
+        "displayName": "Blueprint Deep",
+        "canonical": "#0d2d4f"
+      },
+      "print-ink-2": {
+        "role": "secondary",
+        "displayName": "Print Ink 2",
+        "canonical": "#c6d6e6"
+      },
+      "print-red": {
+        "role": "secondary",
+        "displayName": "Print Redline",
+        "canonical": "#ff8a6b"
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Drafting White",
+        "canonical": "#f5f7f9"
+      },
+      "sheet-deep": {
+        "role": "neutral",
+        "displayName": "Sheet Deep",
+        "canonical": "#e9eff4"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy Ink",
+        "canonical": "#0e2742",
+        "tonalRamp": [
+          "#050e18",
+          "#0e2742",
+          "#1f3d5e",
+          "#475b70",
+          "#6a7d90",
+          "#94a5b6",
+          "#b6c4d2",
+          "#e9eff4"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#475b70"
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#b6c4d2"
+      },
+      "brand-blue": {
+        "role": "brand",
+        "displayName": "Brand Blue (logo only)",
+        "canonical": "#1160f2"
+      },
+      "brand-tile": {
+        "role": "brand",
+        "displayName": "Brand Tile (logo only)",
+        "canonical": "#04060b"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero H1 only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads, max 24ch, balanced."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Schedule rows, chain stations, notes."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Section and hero ledes in Ink 2, max 54ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text; articles at 1.125rem/1.7 within 70ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sheet bars, title-block cells, spec terms, drawing numbers. Sentence case."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Plotting, link sweeps, hover lifts and arrow nudges."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Symmetric state transitions."
+      },
+      {
+        "name": "plot-load",
+        "value": "stroke-dashoffset 2 to 0, 1.4s ease-out, 40ms stagger from 0.15s",
+        "purpose": "Base drawing linework plots once on load (no-preference only)."
+      },
+      {
+        "name": "plot-module",
+        "value": "stroke-dashoffset 2 to 0, 0.9s ease-out, 45ms stagger",
+        "purpose": "A ticked scope module plots into the drawing."
+      },
+      {
+        "name": "lift",
+        "value": "translateY(-2px), 0.18s ease-out",
+        "purpose": "Button and chip hover; active presses 1px down."
+      },
+      {
+        "name": "actionbar-hold",
+        "value": "translateY(105%), 0.3s ease-out",
+        "purpose": "Phone action bar stays held off-screen while the hero estimate button is visible."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "schedule",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "nav",
+        "value": "1100px"
+      }
+    ],
+    "layoutMeta": {
+      "frame": "Sections and the close paint their band in ::after between left/right var(--frame-x), with border-inline 2px var(--frame-line, ink); --band (default paper), --band-grid, --band-top. Blueprint bands set --band print, --band-grid white 16% grid, --frame-line print.",
+      "sheetPad": "clamp(18px, 3.2vw, 48px) inline padding on .section > .wrap and .close > .wrap.",
+      "heroes": "Home and inner heroes have no bottom padding; they sit flush on the first band."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Redline action, one per view.",
+      "html": "<button class=\"ds-btn ds-btn-red\">Get a free estimate <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M2 8h11M9 4l4 4-4 4\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.65em; min-height: 52px; padding: 0 24px; font-family: Saira, 'Arial Narrow', sans-serif; font-size: 1.0625rem; font-weight: 600; border: 2px solid #0e2742; border-radius: 0; background: transparent; color: #0e2742; cursor: pointer; transition: transform 0.18s cubic-bezier(0.16,1,0.3,1), background-color 0.2s, color 0.2s, border-color 0.2s; } .ds-btn svg { transition: transform 0.25s cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover { transform: translateY(-2px); } .ds-btn:hover svg { transform: translateX(3px); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid #c73519; outline-offset: 3px; } .ds-btn-red { background: #c73519; border-color: #c73519; color: #fff; } .ds-btn-red:hover { background: #b02e15; border-color: #b02e15; }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action; inverts to navy on hover.",
+      "html": "<button class=\"ds-btn-line\">See student project development</button>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; font-family: Saira, 'Arial Narrow', sans-serif; font-size: 1.0625rem; font-weight: 600; border: 2px solid #0e2742; border-radius: 0; background: transparent; color: #0e2742; cursor: pointer; transition: transform 0.18s cubic-bezier(0.16,1,0.3,1), background-color 0.2s, color 0.2s; } .ds-btn-line:hover { background: #0e2742; color: #f5f7f9; transform: translateY(-2px); } .ds-btn-line:focus-visible { outline: 2px solid #c73519; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "description": "Saira link with a redline sweep on hover.",
+      "html": "<a class=\"ds-tlink\" href=\"#\">See our client work &#8599;</a>",
+      "css": ".ds-tlink { display: inline-flex; align-items: center; min-height: 44px; font-family: Saira, 'Arial Narrow', sans-serif; font-weight: 600; text-decoration: none; color: #0e2742; background-image: linear-gradient(#c73519, #c73519), linear-gradient(currentColor, currentColor); background-size: 0% 2px, 100% 1px; background-position: 0 calc(100% - 9px), 0 calc(100% - 9px); background-repeat: no-repeat; transition: background-size 0.35s cubic-bezier(0.16,1,0.3,1), color 0.2s; } .ds-tlink:hover { background-size: 100% 2px, 100% 1px; color: #b02e15; } .ds-tlink:focus-visible { outline: 2px solid #c73519; outline-offset: 3px; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square RFQ field on paper.",
+      "html": "<label class=\"ds-field\"><span>Your name</span><input class=\"ds-input\" placeholder=\"Full name\"></label>",
+      "css": ".ds-field { display: grid; gap: 8px; } .ds-field > span { font-family: Saira, 'Arial Narrow', sans-serif; font-weight: 600; font-size: 0.9375rem; color: #0e2742; } .ds-input { min-height: 52px; padding: 12px 14px; border: 1.5px solid #0e2742; border-radius: 0; background: #fff; color: #0e2742; font: inherit; font-size: 1rem; transition: border-color 0.2s, box-shadow 0.2s; } .ds-input::placeholder { color: #6a7d90; } .ds-input:hover { border-color: #b02e15; } .ds-input:focus { outline: none; border-color: #c73519; box-shadow: inset 0 0 0 1px #c73519; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Header links with a redline rule that scales in.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"active\">Business</a><a href=\"#\">Student projects</a><a href=\"#\">Projects</a></nav>",
+      "css": ".ds-nav { display: flex; border-bottom: 2px solid #0e2742; background: #f5f7f9; } .ds-nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-family: Saira, 'Arial Narrow', sans-serif; font-weight: 500; text-decoration: none; color: #0e2742; } .ds-nav a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; background: #c73519; transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-nav a:hover::after, .ds-nav a.active::after { transform: scaleX(1); } .ds-nav a.active { font-weight: 600; } .ds-nav a:focus-visible { outline: 2px solid #c73519; outline-offset: 3px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Course and city filter chip; inverts to navy.",
+      "html": "<div class=\"ds-chips\"><a class=\"ds-chip\" href=\"#\">BCA</a><a class=\"ds-chip\" aria-pressed=\"true\" href=\"#\">BTech</a></div>",
+      "css": ".ds-chips { display: flex; gap: 10px; } .ds-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid #0e2742; background: #fff; color: #0e2742; font-family: Saira, 'Arial Narrow', sans-serif; font-weight: 600; text-decoration: none; transition: background-color 0.2s, color 0.2s, transform 0.18s cubic-bezier(0.16,1,0.3,1); } .ds-chip:hover, .ds-chip[aria-pressed='true'] { background: #0e2742; color: #f5f7f9; } .ds-chip:hover { transform: translateY(-2px); } .ds-chip:focus-visible { outline: 2px solid #c73519; outline-offset: 3px; }"
+    },
+    {
+      "name": "Sheet",
+      "kind": "card",
+      "description": "The only container: paper sheet with 2px frame, A-F zone ruler and sheet bar.",
+      "html": "<div class=\"ds-sheet\"><div class=\"ds-zones\"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div><div class=\"ds-sheet-bar\"><span>Studio in Kollam, Kerala</span><span>ZS-G-01</span></div><div class=\"ds-sheet-body\">Drawing area</div></div>",
+      "css": ".ds-sheet { border: 2px solid #0e2742; background-color: #fff; background-image: linear-gradient(rgba(14,39,66,0.065) 1px, transparent 1px), linear-gradient(90deg, rgba(14,39,66,0.065) 1px, transparent 1px); background-size: 24px 24px; color: #0e2742; } .ds-zones { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px solid #0e2742; font-family: Saira, 'Arial Narrow', sans-serif; font-size: 0.75rem; font-weight: 600; line-height: 22px; text-align: center; color: #475b70; } .ds-zones span + span { border-left: 1px solid #b6c4d2; } .ds-sheet-bar { display: flex; justify-content: space-between; padding: 12px 24px; border-bottom: 1px solid #b6c4d2; font-family: Saira, 'Arial Narrow', sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; color: #475b70; } .ds-sheet-body { padding: 32px 24px; font-family: Saira, sans-serif; font-weight: 700; font-size: 1.5rem; }"
+    },
+    {
+      "name": "Schedule Row with Balloon",
+      "kind": "custom",
+      "description": "Ruled schedule entry with a numbered callout balloon; siblings dim on hover.",
+      "html": "<ol class=\"ds-schedule\"><li><span class=\"ds-balloon\">1</span><div><h3>Website development</h3><p>Fast, responsive business websites.</p></div></li><li><span class=\"ds-balloon\">2</span><div><h3>E-commerce development</h3><p>Catalogues, checkout and payments.</p></div></li></ol>",
+      "css": ".ds-schedule { list-style: none; margin: 0; padding: 0; border-top: 2px solid #0e2742; color: #0e2742; } .ds-schedule li { display: grid; grid-template-columns: 30px 1fr; gap: 18px; padding: 24px 0; border-bottom: 1px solid #b6c4d2; transition: opacity 0.25s; } .ds-schedule:hover li:not(:hover) { opacity: 0.5; } .ds-schedule h3 { margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 1.25rem; } .ds-schedule p { margin: 6px 0 0; color: #475b70; } .ds-balloon { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1.5px solid currentColor; border-radius: 50%; font-family: Saira, sans-serif; font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Approval Stamp",
+      "kind": "custom",
+      "description": "Double-ruled redline sign-off stamp on the process chain's scope station.",
+      "html": "<span class=\"ds-stamp\">Approved in writing</span>",
+      "css": ".ds-stamp { display: inline-flex; align-items: center; padding: 6px 12px; border: 2px solid #c73519; outline: 1px solid #c73519; outline-offset: 3px; color: #b02e15; font-family: Saira, sans-serif; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.04em; }"
+    },
+    {
+      "name": "Ticked List",
+      "kind": "custom",
+      "description": "Feature list marked with a 12px navy rule; redline is never a plain list mark.",
+      "html": "<ul class=\"ds-ticks\"><li>Product and category management</li><li>Shopping cart and checkout</li><li>Payment gateway integration</li></ul>",
+      "css": ".ds-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 0.9375rem; color: #0e2742; } .ds-ticks li { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: start; } .ds-ticks li::before { content: ''; width: 12px; height: 0; border-top: 2px solid currentColor; margin-top: 0.74em; }"
+    },
+    {
+      "name": "Revision Table",
+      "kind": "custom",
+      "description": "Rev / Item / Status table under the scope drawing's title block.",
+      "html": "<table class=\"ds-revs\"><tr><th>Rev</th><th>Item</th><th>Status</th></tr><tr><td>A</td><td>Business website</td><td>To scope in writing</td></tr></table>",
+      "css": ".ds-revs { border: 1.5px solid #0e2742; border-collapse: collapse; width: 100%; font-family: Saira, 'Arial Narrow', sans-serif; font-size: 0.875rem; color: #0e2742; background: #fff; } .ds-revs th, .ds-revs td { padding: 5px 12px; text-align: left; border-top: 1px solid #b6c4d2; font-variant-numeric: tabular-nums; } .ds-revs th { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: #475b70; border-top: 1px solid #0e2742; } .ds-revs td { font-weight: 600; } .ds-revs td:first-child, .ds-revs th:first-child { width: 48px; border-right: 1px solid #b6c4d2; } .ds-revs td:last-child { color: #475b70; font-weight: 500; }"
+    },
+    {
+      "name": "Detail Plate",
+      "kind": "card",
+      "description": "Client work as a blueprint detail: print-treated image, lettered balloon, title, sheet reference and render note.",
+      "html": "<div class=\"ds-print\"><article class=\"ds-detail\"><div class=\"ds-cyan\"></div><div class=\"ds-detail-bar\"><span class=\"ds-dballoon\">A</span><h3>MEGHAM</h3><span class=\"ds-ref\">ZS-P-02</span></div><p class=\"ds-ref\">Detail A · Cloud file management · Illustrative render, not to scale</p><p>A cloud workspace for organising, sharing and managing access to files.</p></article></div>",
+      "css": ".ds-print { background-color: #123a63; background-image: linear-gradient(rgba(255,255,255,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.16) 1px, transparent 1px); background-size: 24px 24px; padding: 32px; color: #fff; } .ds-detail { display: grid; gap: 14px; } .ds-cyan { aspect-ratio: 16 / 10; background: #0d2d4f; border: 1px solid rgba(255,255,255,0.45); background-image: linear-gradient(rgba(255,255,255,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.09) 1px, transparent 1px); background-size: 24px 24px; } .ds-detail-bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.16); } .ds-detail-bar h3 { margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 1.8rem; } .ds-detail-bar h3:hover { color: #ff8a6b; } .ds-dballoon { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid currentColor; border-radius: 50%; font-family: Saira, sans-serif; font-weight: 600; font-size: 0.9375rem; } .ds-ref { font-family: Saira, sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; color: #c6d6e6; margin: 0; } .ds-detail > p:last-child { margin: 0; color: #c6d6e6; max-width: 52ch; }"
+    },
+    {
+      "name": "Title Block Footer",
+      "kind": "custom",
+      "refersTo": "title-block",
+      "description": "Blueprint title block closing the sheet; cells ruled by 1px gaps at 30% white.",
+      "html": "<dl class=\"ds-tblock\"><div><dt>Drawing</dt><dd>Software &amp; Website Development</dd></div><div><dt>Drawing no.</dt><dd>ZS-G-01 · Sheet 1 of 46</dd></div><div><dt>Revision</dt><dd>A · November 2026</dd></div><div><dt>Email</dt><dd>info@zenithsoftworks.in</dd></div><div><dt>WhatsApp</dt><dd>+91 94976 65504</dd></div></dl>",
+      "css": ".ds-tblock { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; margin: 0; background: rgba(255,255,255,0.3); border: 2px solid #123a63; border-top: 1px solid rgba(255,255,255,0.3); color: #fff; } .ds-tblock > div { padding: 12px 20px; background: #123a63; min-width: 0; } .ds-tblock dt { font-family: Saira, sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: #c6d6e6; } .ds-tblock dd { margin: 2px 0 0; font-family: Saira, sans-serif; font-weight: 600; font-size: 0.9375rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Drawing Set",
+    "overview": "Every Zenith project is a numbered drawing signed off in its title block before anything is built, and the site is that drawing set. Each route is one continuous sheet laid on a desk-grey ground: two 2px side rules run the full height of the page, every section is a band drawn between them, and the page closes on a blueprint title block. Each sheet carries its own drawing number (ZS-G-01, ZS-B-02...), an A–F zone ruler on the hero, dimension lines, callout balloons, schedules and a revision table. Navy line ink states facts; one redline orange marks actions, markup and sign-off; Prussian blueprint navy bands hold the client work, the closing call and the title block.\n\nThe density is a working drawing's: ruled schedules instead of cards, hairline dividers between rows and a 2px ink rule opening every list. Ornament is limited to the drafting vocabulary itself; the sheet frame is the only frame. Motion is a plotter's: lines plot in once with an exponential ease-out, never loop, and everything stays put under reduced motion.\n\nThe world explicitly refuses the dark glowing-tech agency page and the cream editorial page that preceded it.",
+    "keyCharacteristics": [
+      "One full-height sheet per page, framed by 2px side rules on a desk-grey ground.",
+      "Navy ink for all text and linework; redline only for actions, markup and approval.",
+      "Blueprint navy bands (with a white 24px grid) for work, the close and the title block.",
+      "Square corners everywhere; the only circle is the callout balloon.",
+      "Flat: depth comes from rules, tone and the blueprint field, never shadow.",
+      "Saira for lettering and figures, Atkinson Hyperlegible Next for reading."
+    ],
+    "rules": [
+      {
+        "name": "The Colour Is Law Rule",
+        "body": "Navy states facts; redline marks actions and sign-off. A red element is something to press, something approved, or a measured dimension. Redline is never a plain list mark, decoration or body emphasis.",
+        "section": "colors"
+      },
+      {
+        "name": "The Logo Stays On Black Rule",
+        "body": "The logo is never placed on a light ground with its glow cut out; it lives on its black tile, at every size.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lettering And Reading Rule",
+        "body": "Saira for anything that is lettered on a drawing (headings, labels, controls, figures); Atkinson for anything read as a sentence. Figures use tabular lining numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Sheet Rule",
+        "body": "A page is one continuous sheet: sections are bands inside the frame's two side rules, never full-bleed slabs. The desk grey only shows outside the frame.",
+        "section": "layout"
+      },
+      {
+        "name": "The Schedule Not Cards Rule",
+        "body": "Collections are ruled schedules: a 2px ink rule on top, 1px hairline between rows. Hovering a row dims its siblings to 50% rather than lifting the row.",
+        "section": "layout"
+      },
+      {
+        "name": "The No Lift Rule",
+        "body": "Surfaces never cast shadows. State is shown by fill inversion, a 2px translate on buttons and chips, or a redline rule, never by shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** draw every section as a band between the sheet's two side rules, with sheet padding inside.",
+      "**Do** give every route a sheet: hero frame, zone ruler, breadcrumbs and its drawing number from the sheet register.",
+      "**Do** keep redline for actions, approval and dimensions; set red text in Redline Ink (#b02e15).",
+      "**Do** open every list with a 2px ink rule, divide rows with 1px hairline, and mark list items with a 12px navy rule.",
+      "**Do** use balloons only where order or reference is real; use plain notes otherwise.",
+      "**Do** plot lines in once with the ease-out curve and show everything static under reduced motion.",
+      "**Do** keep the logo on its black tile."
+    ],
+    "donts": [
+      "**Don't** paint full-bleed bands across the desk; the desk grey shows only outside the frame.",
+      "**Don't** add border-radius anywhere except the balloon circle.",
+      "**Don't** use box-shadows, glows or gradients on the sheet; the build has none.",
+      "**Don't** use card grids for collections; use schedules or detail plates.",
+      "**Don't** use redline as a bullet or square list mark.",
+      "**Don't** bring back the dark glowing-tech or cream editorial looks.",
+      "**Don't** use Brand Blue outside the logo lockup.",
+      "**Don't** set uppercase tracked labels; labels are sentence case at +0.04em (the uppercase SOFTWORKS line belongs to the logo lockup only).",
+      "**Don't** set a small label above a heading as a kicker; labels annotate sheet bars, cells, references and specs."
+    ]
+  }
+}

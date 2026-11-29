@@ -113,14 +113,11 @@ export default function StudentProjectLandingPage() {
                   ))}
                 </div>
               </div>
-              <ol className="notes notes--2">
-                {STUDENT_AREAS.map(([title, text], i) => (
-                  <li key={title}>
-                    <span className="balloon" aria-hidden="true">{i + 1}</span>
-                    <div><h3>{title}</h3><p>{text}</p></div>
-                  </li>
+              <ul className="notes notes--2 notes--plain">
+                {STUDENT_AREAS.map(([title, text]) => (
+                  <li key={title}><div><h3>{title}</h3><p>{text}</p></div></li>
                 ))}
-              </ol>
+              </ul>
             </div>
           </section>
         </>
