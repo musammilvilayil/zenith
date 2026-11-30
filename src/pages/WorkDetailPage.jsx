@@ -22,7 +22,7 @@ export default function WorkDetailPage() {
         crumb={project.title}
         title={project.title}
         description={project.summary}
-        actions={<><Link to="/contact/?type=business" className="btn btn--red">Discuss a similar project <ArrowRight size={18} aria-hidden="true" /></Link><Link to="/projects/" className="tlink">All client projects</Link></>}
+        actions={<><Link to="/contact/" className="btn btn--red">Discuss a similar project <ArrowRight size={18} aria-hidden="true" /></Link><Link to="/projects/" className="tlink">All client projects</Link></>}
         meta={`Client project ${project.index} of ${String(CASE_STUDIES.length).padStart(2, "0")} · ${project.category}`}
       />
 

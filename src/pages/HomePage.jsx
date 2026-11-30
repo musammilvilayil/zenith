@@ -59,7 +59,7 @@ function HomeHero() {
   const chosen = SCOPE_MODULES.filter((m) => picked.includes(m.id));
   const href = chosen.length
     ? `/contact/?type=business&service=${encodeURIComponent(chosen[0].service)}&scope=${chosen.map((m) => m.id).join(",")}`
-    : "/contact/?type=business";
+    : "/contact/";
 
   return (
     <section className="hero" aria-labelledby="home-title">

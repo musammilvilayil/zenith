@@ -9,7 +9,7 @@ export default function Logo({ size = 44 }) {
   return (
     <>
       <span className="brand__tile" style={{ width: size, height: size }}>
-        <img src={zMark} alt="" width={size} height={size} decoding="async" />
+        <img src={zMark} alt="Zenith Softworks logo" width={size} height={size} decoding="async" />
       </span>
       <span className="brand__word" translate="no">
         <b>Z<span>E</span>NITH</b>
