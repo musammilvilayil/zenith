@@ -16,7 +16,7 @@ const requiredRoutes = [
   "/projects/", "/projects/megham/", "/projects/carematrix/",
   "/projects/she-shield/", "/projects/projexify/",
   "/resources/", "/resources/scope-custom-software-project/", "/resources/when-ai-automation-is-useful/", "/resources/mvp-does-not-mean-disposable/",
-  "/website-development-company-kollam/", "/software-development-company-kochi/",
+  "/website-development-company-kollam/", "/web-design-company-karunagappally/", "/software-development-company-kochi/",
   "/software-development-company-trivandrum/", "/website-development-company-calicut/",
   "/resources/website-development-cost-kerala-2026/", "/resources/how-to-choose-website-development-company-kerala/", "/resources/custom-website-vs-wordpress/", "/resources/ecommerce-website-cost-india/",
   "/resources/bca-final-year-project-ideas/", "/resources/full-stack-project-ideas-bca-btech/", "/resources/python-final-year-project-ideas/", "/resources/how-to-choose-final-year-project-topic/",

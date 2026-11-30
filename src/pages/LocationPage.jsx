@@ -8,7 +8,7 @@ import ServiceGlyph from "@/components/ui/ServiceGlyph";
 import LOCATIONS from "@/data/locations";
 import { BUSINESS_OVERVIEW } from "@/data/business";
 
-const CITY = { kollam: "Kollam", kochi: "Kochi", trivandrum: "Trivandrum", calicut: "Calicut" };
+const CITY = { kollam: "Kollam", karunagappally: "Karunagappally", kochi: "Kochi", trivandrum: "Trivandrum", calicut: "Calicut" };
 
 export default function LocationPage({ location }) {
   const page = LOCATIONS[location];

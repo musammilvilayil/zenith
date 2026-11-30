@@ -2,9 +2,9 @@
 export const LOCATIONS = {
   kollam: {
     eyebrow: "Local development studio · Kollam, Kerala",
-    title: "Website Development Company in Kollam, Kerala",
-    intro: "Zenith Softworks is an independent software and web development studio based in Kollam, Kerala. We help local businesses, startups and professionals build responsive websites, online stores and custom web applications. Every project begins with a discussion about your goals, users and required features.",
-    heading: "Digital development for Kollam businesses",
+    title: "Web Design and Website Development Company in Kollam, Kerala",
+    intro: "Zenith Softworks is an independent web design and software development studio based in Kollam, Kerala. We help local businesses, startups and professionals build responsive websites, online stores and custom web applications. Every project begins with a discussion about your goals, users and required features.",
+    heading: "Web design and development for Kollam businesses",
     body: "From a clear business website to an online store or a custom workflow application, we plan the solution around how your organisation works. We can discuss requirements locally where feasible and also deliver projects remotely.",
     points: ["Business and company websites", "E-commerce websites and online stores", "Custom web applications and dashboards", "Website redesign and technical improvements"],
     note: "Zenith is based in Kollam and serves clients across Kerala and remotely throughout India."
@@ -26,6 +26,15 @@ export const LOCATIONS = {
     body: "Professional firms and growing teams may need a clearer service website, a customer-facing portal or a tailored internal system. We focus on useful functionality, responsive interfaces, maintainable implementation and a clear handover.",
     points: ["Professional and service-business websites", "Custom portals and management dashboards", "Database-driven web applications", "Redesign, responsive improvements and technical SEO foundations"],
     note: "Zenith Softworks is based in Kollam, Kerala and serves Trivandrum clients remotely."
+  },
+  karunagappally: {
+    eyebrow: "Local web design studio · Karunagappally, Kollam",
+    title: "Web Design Company in Karunagappally, Kollam",
+    intro: "Zenith Softworks is a web design and software development studio in Kadappa, Mynagappally, in Karunagappally taluk. We design and build responsive websites, online stores and custom web applications for shops, clinics, institutions and growing businesses in and around Karunagappally.",
+    heading: "Websites for Karunagappally businesses, designed nearby",
+    body: "Because the studio is in Mynagappally, meeting in person in Karunagappally is usually easy to arrange. We start with what your customers need to find and do, agree the scope in writing, then design and build the site with you reviewing each stage.",
+    points: ["Business websites for shops, clinics and institutions", "Online stores with WhatsApp ordering", "Booking, enquiry and management web applications", "Redesign of an existing website"],
+    note: "The studio is in Kadappa, Mynagappally, Karunagappally taluk, Kollam district. We also work remotely across Kerala and India."
   },
   calicut: {
     eyebrow: "Remote development for Kozhikode",
@@ -82,6 +91,21 @@ const EXTRAS = {
       ["Do you serve Thiruvananthapuram from Kollam?", "Yes. Zenith Softworks is based in Kollam and delivers projects to Trivandrum clients remotely, with meetings by video or in person where feasible."],
       ["Can you provide technical documentation?", "Yes. Documentation and a code walkthrough can be included in the agreed scope."],
       ["Do you also support students in Trivandrum?", "Yes. BCA, BTech and MCA students can use our guided project support remotely."],
+    ],
+  },
+  karunagappally: {
+    projectsHeading: "Websites we typically discuss with Karunagappally businesses",
+    projects: [
+      ["Websites for shops, clinics and coaching centres", "Services, timings, a location map and a WhatsApp or call button, so nearby customers can find you and get in touch from their phone."],
+      ["Online ordering for local sellers", "A product catalogue with WhatsApp ordering or a full checkout, so orders stop arriving as scattered messages and calls."],
+      ["Sites for schools, institutions and organisations", "Clear pages for courses, events and notices that staff can update themselves, in English and Malayalam where needed."],
+    ],
+    processHeading: "Working with a studio a few minutes away",
+    process: ["Meet in person in Karunagappally or Mynagappally, or talk on a call.", "Receive a written scope, timeline and quotation.", "Review the design and the working site at agreed milestones.", "Launch, handover and optional support after go-live."],
+    faqs: [
+      ["Is Zenith Softworks in Karunagappally?", "The studio is in Kadappa, Mynagappally, which is in Karunagappally taluk, Kollam district. In-person meetings in Karunagappally can usually be arranged."],
+      ["How much does a website cost in Karunagappally?", "It depends on the pages, features and content. We send a written quotation after understanding your requirement, before any work starts."],
+      ["Can you build a Malayalam and English website?", "Yes. Content structure and fonts can be planned for both languages, with the content supplied or reviewed by you."],
     ],
   },
   calicut: {

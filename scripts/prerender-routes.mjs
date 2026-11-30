@@ -118,7 +118,7 @@ for (const [route, meta] of Object.entries(ROUTES_META)) {
       }))
     });
   }
-  if ((route.startsWith("/business/") && route.split("/").filter(Boolean).length > 1) || route.startsWith("/website-development-company-") || route.startsWith("/software-development-company-")) {
+  if ((route.startsWith("/business/") && route.split("/").filter(Boolean).length > 1) || route.startsWith("/website-development-company-") || route.startsWith("/web-design-company-") || route.startsWith("/software-development-company-")) {
     schemaGraph.push({
       "@type": "Service",
       "@id": `${meta.canonical}#service`,
@@ -154,7 +154,7 @@ for (const [route, meta] of Object.entries(ROUTES_META)) {
       }))
     });
   }
-  const locationKey = { "/website-development-company-kollam/": "kollam", "/software-development-company-kochi/": "kochi", "/software-development-company-trivandrum/": "trivandrum", "/website-development-company-calicut/": "calicut" }[route];
+  const locationKey = { "/website-development-company-kollam/": "kollam", "/web-design-company-karunagappally/": "karunagappally", "/software-development-company-kochi/": "kochi", "/software-development-company-trivandrum/": "trivandrum", "/website-development-company-calicut/": "calicut" }[route];
   const pageFaqs = route === "/" ? HOME_FAQ : locationKey ? LOCATIONS[locationKey].faqs : null;
   if (pageFaqs) {
     schemaGraph.push({

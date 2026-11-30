@@ -46,6 +46,7 @@ const COURSES = [
 
 const CITIES = [
   ["Kollam", "/website-development-company-kollam/"],
+  ["Karunagappally", "/web-design-company-karunagappally/"],
   ["Kochi", "/software-development-company-kochi/"],
   ["Trivandrum", "/software-development-company-trivandrum/"],
   ["Calicut", "/website-development-company-calicut/"],
@@ -229,7 +230,7 @@ export default function HomePage() {
         <div className="wrap cols cols--5-7">
           <div>
             <h2 id="faq-title" className="h2">Questions businesses ask first</h2>
-            <p className="lede" style={{ marginTop: 18 }}>Working from Kollam and serving Kochi, Trivandrum, Calicut and the rest of India.</p>
+            <p className="lede" style={{ marginTop: 18 }}>Working from Karunagappally in Kollam district, and serving Kochi, Trivandrum, Calicut and the rest of India.</p>
             <nav aria-label="Cities we serve" style={{ marginTop: 28 }}>
               <ul className="chips">
                 {CITIES.map(([name, href]) => <li key={href}><Link className="chip" to={href}>{name}</Link></li>)}
