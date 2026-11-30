@@ -8,7 +8,7 @@ import ServiceGlyph from "@/components/ui/ServiceGlyph";
 import LOCATIONS from "@/data/locations";
 import { BUSINESS_OVERVIEW } from "@/data/business";
 
-const CITY = { kollam: "Kollam", kochi: "Kochi", trivandrum: "Trivandrum", calicut: "Calicut" };
+const CITY = { kollam: "Kollam", karunagappally: "Karunagappally", kochi: "Kochi", trivandrum: "Trivandrum", calicut: "Calicut" };
 
 export default function LocationPage({ location }) {
   const page = LOCATIONS[location];
@@ -20,7 +20,7 @@ export default function LocationPage({ location }) {
         crumb={CITY[location]}
         title={page.title}
         description={page.intro}
-        actions={<><Link to="/contact/?type=business" className="btn btn--red">Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link><Link to="/projects/" className="tlink">See our client work <ArrowUpRight size={17} aria-hidden="true" /></Link></>}
+        actions={<><Link to="/contact/" className="btn btn--red">Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link><Link to="/projects/" className="tlink">See our client work <ArrowUpRight size={17} aria-hidden="true" /></Link></>}
         meta="Based in Kollam, Kerala · Remote delivery across India"
       />
 

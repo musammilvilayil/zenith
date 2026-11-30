@@ -12,7 +12,7 @@ function primaryAction(pathname) {
   if (pathname.startsWith("/student-project")) {
     return { href: "/contact/?type=student", label: "Discuss your project" };
   }
-  return { href: "/contact/?type=business", label: "Get a free estimate" };
+  return { href: "/contact/", label: "Get a free estimate" };
 }
 
 export default function SiteLayout({ children }) {

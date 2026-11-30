@@ -10,6 +10,7 @@ export default function App({ pages }) {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/website-development-company-kollam/" element={<LocationPage location="kollam" />} />
+        <Route path="/web-design-company-karunagappally/" element={<LocationPage location="karunagappally" />} />
         <Route path="/software-development-company-kochi/" element={<LocationPage location="kochi" />} />
         <Route path="/software-development-company-trivandrum/" element={<LocationPage location="trivandrum" />} />
         <Route path="/website-development-company-calicut/" element={<LocationPage location="calicut" />} />

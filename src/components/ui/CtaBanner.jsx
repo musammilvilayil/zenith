@@ -8,7 +8,7 @@ export default function CtaBanner({
   title,
   description = "Share the goal, the people who will use it and any deadline. We reply with questions and a written scope, then a quotation.",
   primaryLabel = "Get a free estimate",
-  primaryHref = "/contact/?type=business",
+  primaryHref = "/contact/",
 }) {
   return (
     <section className="close on-print">

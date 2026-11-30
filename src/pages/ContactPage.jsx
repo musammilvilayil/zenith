@@ -30,7 +30,7 @@ export default function ContactPage() {
         meta="Based in Kerala · Remote delivery across India"
       >
         <nav className="segmented" aria-label="Enquiry type" style={{ marginTop: 28 }}>
-          <a href="/contact/?type=business" aria-current={!isStudent ? "true" : undefined}>Business project</a>
+          <a href="/contact/" aria-current={!isStudent ? "true" : undefined}>Business project</a>
           <a href="/contact/?type=student" aria-current={isStudent ? "true" : undefined}>Student project</a>
         </nav>
       </PageHero>

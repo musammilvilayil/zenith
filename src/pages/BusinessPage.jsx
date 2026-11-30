@@ -92,7 +92,7 @@ export default function BusinessPage() {
           <PageHero
             title="Digital Development Solutions for Growing Businesses"
             description="Your digital presence should do more than look good. Zenith Softworks develops business websites, e-commerce platforms and custom software based on your goals, requirements and workflow. Based in Kerala, we work remotely with businesses across India."
-            actions={<><Link className="btn btn--red" to="/contact/?type=business">Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link><Link className="tlink" to="/projects/">See our client work <ArrowUpRight size={17} aria-hidden="true" /></Link></>}
+            actions={<><Link className="btn btn--red" to="/contact/">Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link><Link className="tlink" to="/projects/">See our client work <ArrowUpRight size={17} aria-hidden="true" /></Link></>}
             aside={<ScopeDrawing modules={["website", "store", "software"]} label="Business services" />}
             meta="Remote delivery across India · Based in Kollam, Kerala"
           />
@@ -144,7 +144,7 @@ export default function BusinessPage() {
                 <div className="sheet-bar"><span className="label">Working across India</span></div>
                 <div style={{ padding: "20px clamp(18px, 2.4vw, 28px) 28px" }}>
                   <p className="muted">Zenith Softworks is based in Kerala. Projects can be delivered remotely across India, with in-person discussions within Kerala where feasible.</p>
-                  <Link to="/contact/?type=business" className="btn btn--line" style={{ marginTop: 22 }}>Request a custom quote <ArrowRight size={18} aria-hidden="true" /></Link>
+                  <Link to="/contact/" className="btn btn--line" style={{ marginTop: 22 }}>Request a custom quote <ArrowRight size={18} aria-hidden="true" /></Link>
                 </div>
               </div>
             </div>

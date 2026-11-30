@@ -44,6 +44,7 @@ export const FOOTER_COLUMNS = [
   ]},
   { title: "Locations", links: [
     { href: "/website-development-company-kollam/", label: "Kollam" },
+    { href: "/web-design-company-karunagappally/", label: "Karunagappally" },
     { href: "/software-development-company-kochi/", label: "Kochi" },
     { href: "/software-development-company-trivandrum/", label: "Trivandrum" },
     { href: "/website-development-company-calicut/", label: "Calicut" },
