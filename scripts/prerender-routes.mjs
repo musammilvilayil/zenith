@@ -8,7 +8,7 @@ import { INSIGHTS } from "../src/data/insights.js";
 import LOCATIONS from "../src/data/locations.js";
 import { HOME_FAQ } from "../src/data/homeFaq.js";
 import { BUSINESS_SERVICES } from "../src/data/business.js";
-import { STUDENT_FAQS } from "../src/data/students.js";
+import { STUDENT_FAQS, STUDENT_TRACKS } from "../src/data/students.js";
 
 const dist = resolve(process.cwd(), "dist");
 const baseHtml = await readFile(join(dist, "index.html"), "utf8");
@@ -143,6 +143,28 @@ for (const [route, meta] of Object.entries(ROUTES_META)) {
     });
   }
 
+  // Student course pages: their own FAQ (course question first) and a Service entry.
+  const studentSlug = route.startsWith("/student-projects/") ? route.split("/")[2] : null;
+  const studentTrack = studentSlug ? STUDENT_TRACKS[studentSlug] : null;
+  if (route.startsWith("/student-projects/")) {
+    schemaGraph.push({
+      "@type": "Service",
+      "@id": `${meta.canonical}#service`,
+      "name": meta.ogTitle || meta.title,
+      "description": meta.description,
+      "url": meta.canonical,
+      "serviceType": "Academic software project development",
+      "provider": { "@id": "https://zenithsoftworks.in/#organization" },
+      "areaServed": { "@type": "Country", "name": "India" }
+    });
+  }
+  if (studentTrack) {
+    schemaGraph.push({
+      "@type": "FAQPage",
+      "@id": `${meta.canonical}#faq`,
+      "mainEntity": [[`How do you scope a ${studentTrack.label} project?`, studentTrack.faq], ...STUDENT_FAQS].map(([question, answer]) => ({ "@type": "Question", "name": question, "acceptedAnswer": { "@type": "Answer", "text": answer } }))
+    });
+  }
   if (route === "/student-projects/") {
     schemaGraph.push({
       "@type": "FAQPage",

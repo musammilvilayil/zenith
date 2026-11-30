@@ -4,6 +4,7 @@ import PageHead from "@/components/layout/PageHead";
 import PageHero from "@/components/ui/PageHero";
 import CtaBanner from "@/components/ui/CtaBanner";
 import Faq from "@/components/ui/Faq";
+import RelatedGuides, { GUIDES_FOR } from "@/components/ui/RelatedGuides";
 import ServiceGlyph from "@/components/ui/ServiceGlyph";
 import LOCATIONS from "@/data/locations";
 import { BUSINESS_OVERVIEW } from "@/data/business";
@@ -85,6 +86,8 @@ export default function LocationPage({ location }) {
           </div>
         </div>
       </section>
+
+      <RelatedGuides slugs={GUIDES_FOR.location} title="Guides before you start" />
 
       <CtaBanner title="Planning a website or software project?" />
     </>

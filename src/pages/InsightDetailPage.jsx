@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import PageHead from "@/components/layout/PageHead";
 import CtaBanner from "@/components/ui/CtaBanner";
 import Faq from "@/components/ui/Faq";
+import RelatedGuides, { guidesLike } from "@/components/ui/RelatedGuides";
 import PageHero from "@/components/ui/PageHero";
 import { INSIGHTS } from "@/data/insights";
 import NotFoundPage from "./NotFoundPage";
@@ -90,6 +91,8 @@ export default function InsightDetailPage() {
           </aside>
         </div>
       </section>
+
+      <RelatedGuides slugs={guidesLike(article.slug)} title="More guides" deep />
 
       <CtaBanner
         title={isStudent ? "Planning a final-year project?" : "Applying this to your own project?"}

@@ -53,6 +53,11 @@
   ],
   "redirects": [
     {
+      "source": "/student-projects/sustainability/",
+      "destination": "/student-project-ideas/sustainability/",
+      "permanent": true
+    },
+    {
       "source": "/resources/1/",
       "destination": "/resources/scope-custom-software-project/",
       "permanent": true

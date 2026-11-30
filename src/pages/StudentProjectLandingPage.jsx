@@ -4,6 +4,7 @@ import PageHead from "@/components/layout/PageHead";
 import PageHero from "@/components/ui/PageHero";
 import CtaBanner from "@/components/ui/CtaBanner";
 import Faq from "@/components/ui/Faq";
+import RelatedGuides, { GUIDES_FOR } from "@/components/ui/RelatedGuides";
 import ProcessChain from "@/components/ui/ProcessChain";
 import ServiceGlyph from "@/components/ui/ServiceGlyph";
 import { STUDENT_AREAS, STUDENT_DELIVERABLES, STUDENT_FAQS, STUDENT_PROCESS, STUDENT_TRACKS } from "@/data/students";
@@ -142,6 +143,8 @@ export default function StudentProjectLandingPage() {
           <Faq items={detail ? [[`How do you scope a ${detail.label} project?`, detail.faq], ...STUDENT_FAQS] : STUDENT_FAQS} />
         </div>
       </section>
+
+      <RelatedGuides slugs={detail ? GUIDES_FOR[slug] : GUIDES_FOR.students} title="Guides for your project" />
 
       <CtaBanner
         title="Have a final-year project requirement?"

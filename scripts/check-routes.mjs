@@ -21,6 +21,7 @@ const requiredRoutes = [
   "/resources/website-development-cost-kerala-2026/", "/resources/how-to-choose-website-development-company-kerala/", "/resources/custom-website-vs-wordpress/", "/resources/ecommerce-website-cost-india/",
   "/resources/bca-final-year-project-ideas/", "/resources/full-stack-project-ideas-bca-btech/", "/resources/python-final-year-project-ideas/", "/resources/how-to-choose-final-year-project-topic/",
   "/resources/custom-software-vs-ready-made-software/", "/resources/custom-software-development-cost-india/", "/resources/how-long-does-website-development-take/", "/resources/essential-features-business-website/",
+  "/student-project-ideas/", "/student-project-ideas/sustainability/",
   "/privacy/", "/terms/",
 ];
 

@@ -4,6 +4,7 @@ import PageHead from "@/components/layout/PageHead";
 import PageHero from "@/components/ui/PageHero";
 import CtaBanner from "@/components/ui/CtaBanner";
 import Faq from "@/components/ui/Faq";
+import RelatedGuides, { GUIDES_FOR } from "@/components/ui/RelatedGuides";
 import ScopeDrawing from "@/components/ui/ScopeDrawing";
 import ServiceGlyph from "@/components/ui/ServiceGlyph";
 import ProcessChain from "@/components/ui/ProcessChain";
@@ -73,6 +74,8 @@ function ServiceDetail({ slug, detail }) {
           <Faq items={detail.faqs} />
         </div>
       </section>
+
+      <RelatedGuides slugs={GUIDES_FOR[slug]} />
 
       <CtaBanner title="Let's discuss your requirements." primaryHref={enquire} />
     </>
@@ -149,6 +152,8 @@ export default function BusinessPage() {
               </div>
             </div>
           </section>
+
+          <RelatedGuides slugs={GUIDES_FOR.business} />
 
           <CtaBanner title="Have a business project in mind?" />
         </>
