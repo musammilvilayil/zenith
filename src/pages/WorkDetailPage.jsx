@@ -22,8 +22,8 @@ export default function WorkDetailPage() {
         crumb={project.title}
         title={project.title}
         description={project.summary}
-        actions={<><Link to="/contact/" className="btn btn--red">Discuss a similar project <ArrowRight size={18} aria-hidden="true" /></Link><Link to="/projects/" className="tlink">All client projects</Link></>}
-        meta={`Client project ${project.index} of ${String(CASE_STUDIES.length).padStart(2, "0")} · ${project.category}`}
+        actions={<><Link to="/contact/?type=student" className="btn btn--red">Discuss a similar project <ArrowRight size={18} aria-hidden="true" /></Link><Link to="/projects/" className="tlink">All projects</Link></>}
+        meta={`Student project ${project.index} of ${String(CASE_STUDIES.length).padStart(2, "0")} · ${project.category}`}
       />
 
       <section className="section on-print" aria-labelledby="overview-title">
@@ -54,7 +54,7 @@ export default function WorkDetailPage() {
         <div className="wrap">
           <div className="section-head section-head--split">
             <h2 id="narrative-title" className="h2">From problem to product foundation</h2>
-            <p className="lede">How the work moved from a client's operational problem to a system people use. Details are simplified to protect client confidentiality.</p>
+            <p className="lede">How the project moved from a problem statement to a working system the student could demonstrate and explain.</p>
           </div>
           <ol className="notes notes--2">
             {CASE_STUDY_PILLARS.map((pillar, i) => (
@@ -80,7 +80,7 @@ export default function WorkDetailPage() {
         </div>
       </nav>
 
-      <CtaBanner title="Have a similar challenge?" />
+      <CtaBanner title="Planning a final-year project like this?" description="Send your course, topic and deadline. We check feasibility and reply with a scope you can take to your guide." primaryLabel="Discuss your project" primaryHref="/contact/?type=student" />
     </>
   );
 }

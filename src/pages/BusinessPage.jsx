@@ -34,7 +34,7 @@ function ServiceDetail({ slug, detail }) {
         crumb={detail.label}
         title={detail.title}
         description={detail.intro}
-        actions={<><Link className="btn btn--red" to={enquire}>Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link><Link className="tlink" to="/projects/">See our client work <ArrowUpRight size={17} aria-hidden="true" /></Link></>}
+        actions={<><Link className="btn btn--red" to={enquire}>Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link><Link className="tlink" to="/projects/">See projects we built <ArrowUpRight size={17} aria-hidden="true" /></Link></>}
         aside={<ScopeDrawing modules={DRAWING_MODULES[slug]} label={detail.label} />}
         meta="Remote delivery across India · Based in Kollam, Kerala"
       />
@@ -95,7 +95,7 @@ export default function BusinessPage() {
           <PageHero
             title="Digital Development Solutions for Growing Businesses"
             description="Your digital presence should do more than look good. Zenith Softworks develops business websites, e-commerce platforms and custom software based on your goals, requirements and workflow. Based in Kerala, we work remotely with businesses across India."
-            actions={<><Link className="btn btn--red" to="/contact/">Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link><Link className="tlink" to="/projects/">See our client work <ArrowUpRight size={17} aria-hidden="true" /></Link></>}
+            actions={<><Link className="btn btn--red" to="/contact/">Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link><Link className="tlink" to="/projects/">See projects we built <ArrowUpRight size={17} aria-hidden="true" /></Link></>}
             aside={<ScopeDrawing modules={["website", "store", "software"]} label="Business services" />}
             meta="Remote delivery across India · Based in Kollam, Kerala"
           />

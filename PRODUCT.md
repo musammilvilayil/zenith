@@ -42,7 +42,7 @@ Requirement first, not template first: every project starts with the client's us
 
 ## Evidence on Hand
 
-- Four real client projects (confirmed): MEGHAM (cloud file management), CareMatrix (hospital intelligence), She Shield (mobile + IoT safety), Projexify (project collaboration). Images in `src/assets/images/work-*.webp` are illustrative renders, not product screenshots.
+- Four projects, confirmed by the user on 2026-11-30 as BCA and BTech final-year projects Zenith developed for students (not paid business-client work; an earlier answer called them client projects): MEGHAM (cloud file management), CareMatrix (hospital intelligence), She Shield (mobile + IoT safety), Projexify (project collaboration). Never present them as business client work. Images in `src/assets/images/work-*.webp` are illustrative renders, not product screenshots.
 - Business address: Kadappa, Mynagappally, Kollam, Kerala 690519.
 - Long-form content: 18 resource articles (`src/data/insights.js`, `insightsExtra.js`), four location pages (`src/data/locations.js`), FAQs per service.
 - Absent, never fabricate: testimonials, client names or logos beyond the four projects, ratings, project counts, years in business, team size, team photos, prices, guarantees of rankings or grades.

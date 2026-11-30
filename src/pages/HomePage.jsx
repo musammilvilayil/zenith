@@ -112,7 +112,7 @@ function HomeHero() {
 
               <div className="actions hero__actions">
                 <Link to={href} className="btn btn--red">Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link>
-                <Link to="/projects/" className="tlink">See our client work <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                <Link to="/projects/" className="tlink">See projects we built <ArrowUpRight size={17} aria-hidden="true" /></Link>
               </div>
             </div>
             <ScopeDrawing modules={picked} focus={picked.includes(focus) ? focus : null} />
@@ -174,9 +174,9 @@ export default function HomePage() {
       <section className="section on-print" aria-labelledby="work-title">
         <div className="wrap">
           <div className="section-head section-head--split">
-            <h2 id="work-title" className="h2">Selected client projects</h2>
+            <h2 id="work-title" className="h2">Final-year projects we built</h2>
             <div>
-              <p className="lede">Systems built for real clients: cloud file management, hospital operations, personal safety and project delivery.</p>
+              <p className="lede">Projects we developed for BCA and BTech students: cloud file management, hospital analytics, personal safety and project delivery.</p>
               <Link to="/projects/" className="tlink" style={{ marginTop: 16 }}>See all projects <ArrowUpRight size={17} aria-hidden="true" /></Link>
             </div>
           </div>

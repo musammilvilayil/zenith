@@ -11,9 +11,9 @@ export default function WorkPage() {
     <>
       <PageHead />
       <PageHero
-        title="Client projects built around real constraints"
-        description="Each project starts with a specific operational problem and becomes a product that people can understand, use and maintain."
-        meta={`${CASE_STUDIES.length} client projects · Cloud, healthcare, safety and collaboration`}
+        title="BCA and BTech final-year projects we built"
+        description="Final-year software projects we developed for BCA and BTech students, each built around a real-world problem and a working system the student can explain."
+        meta={`${CASE_STUDIES.length} student projects · Cloud, healthcare, safety and collaboration`}
       />
 
       <section className="section on-print" aria-label="Projects">
@@ -49,7 +49,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <CtaBanner title="Have a similar challenge?" />
+      <CtaBanner title="Planning a final-year project like these?" description="Send your course, topic and deadline. We check feasibility and reply with a scope you can take to your guide." primaryLabel="Discuss your project" primaryHref="/contact/?type=student" />
     </>
   );
 }
