@@ -55,23 +55,35 @@ export default function WorkPage() {
           <div className="section-head section-head--split">
             <div>
               <p className="label">Selected websites</p>
-              <h2 id="live-work-title" className="h2">Live work, made for real brands</h2>
+              <h2 id="live-work-title" className="h2">Homepage previews</h2>
             </div>
-            <p className="lede">A selection of websites I have worked on across freelance, personal and company projects. Open each live site to explore the finished experience.</p>
+            <p className="lede">Explore the actual homepage of each website. Select a preview to open the live project.</p>
           </div>
-          <div>
+          <div className="plates">
             {LIVE_WEBSITE_WORK.map((project, i) => (
-              <article className="register__row" key={project.name} style={{ gridTemplateColumns: "64px minmax(0, 1fr) auto", gap: 20, alignItems: "center" }}>
-                <span className="label">{String(i + 1).padStart(2, "0")}</span>
-                <div>
+              <article className="plate" key={project.name}>
+                <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} homepage`} style={{ display: "block", overflow: "hidden", border: "1px solid var(--line, #333)", borderRadius: 8, background: "#111" }}>
+                  <div style={{ position: "relative", aspectRatio: "16 / 10", overflow: "hidden" }}>
+                    <iframe
+                      src={project.liveUrl}
+                      title={`${project.name} homepage preview`}
+                      loading="lazy"
+                      sandbox="allow-scripts allow-same-origin"
+                      tabIndex={-1}
+                      style={{ width: "1280px", height: "800px", border: 0, transform: "scale(0.32)", transformOrigin: "top left", pointerEvents: "none" }}
+                    />
+                    <span className="label" style={{ position: "absolute", left: 12, bottom: 12, padding: "6px 9px", background: "rgba(0,0,0,.8)", borderRadius: 4 }}>Homepage · {String(i + 1).padStart(2, "0")}</span>
+                  </div>
+                </a>
+                <div style={{ paddingTop: 16 }}>
                   <h3 className="h3">{project.name}</h3>
                   <p className="label" style={{ marginTop: 6 }}>{project.category} · {project.credit}</p>
-                  <p style={{ marginTop: 8, maxWidth: 640 }}>{project.description}</p>
-                  {project.repositoryUrl && (
-                    <a className="tlink" href={project.repositoryUrl} target="_blank" rel="noreferrer" style={{ marginTop: 10 }}>Repository <ArrowUpRight size={15} aria-hidden="true" /></a>
-                  )}
+                  <p style={{ marginTop: 8 }}>{project.description}</p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 14 }}>
+                    <a className="tlink" href={project.liveUrl} target="_blank" rel="noreferrer">Open live website <ExternalLink size={15} aria-hidden="true" /></a>
+                    {project.repositoryUrl && <a className="tlink" href={project.repositoryUrl} target="_blank" rel="noreferrer">GitHub repository <ArrowUpRight size={15} aria-hidden="true" /></a>}
+                  </div>
                 </div>
-                <a className="tlink" href={project.liveUrl} target="_blank" rel="noreferrer">Visit live site <ExternalLink size={16} aria-hidden="true" /></a>
               </article>
             ))}
           </div>
