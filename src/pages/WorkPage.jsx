@@ -30,14 +30,14 @@ export default function WorkPage() {
             {LIVE_WEBSITE_WORK.map((project, i) => (
               <article className="plate" key={project.name}>
                 <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label={`Open ${project.name} homepage`} style={{ display: "block", overflow: "hidden", border: "1px solid var(--line, #333)", borderRadius: 8, background: "#111" }}>
-                  <div style={{ position: "relative", aspectRatio: "16 / 10", overflow: "hidden" }}>
+                  <div className="live-preview__viewport">
                     <iframe
+                      className="live-preview__frame"
                       src={project.liveUrl}
                       title={`${project.name} homepage preview`}
                       loading="lazy"
                       sandbox="allow-scripts allow-same-origin"
                       tabIndex={-1}
-                      style={{ width: "1280px", height: "800px", border: 0, transform: "scale(0.32)", transformOrigin: "top left", pointerEvents: "none" }}
                     />
                     <span className="label" style={{ position: "absolute", left: 12, bottom: 12, padding: "6px 9px", background: "rgba(0,0,0,.8)", borderRadius: 4 }}>Homepage · {String(i + 1).padStart(2, "0")}</span>
                   </div>
