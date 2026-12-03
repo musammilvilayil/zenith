@@ -1197,3 +1197,25 @@ textarea.input { min-height: 140px; resize: vertical; line-height: 1.5; }
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Selected live-site homepage previews scale to the card width on all screens. */
+.live-preview__viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #111;
+}
+.live-preview__frame {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  width: 1280px;
+  height: 800px;
+  max-width: none;
+  border: 0;
+  transform: scale(calc(100cqw / 1280));
+  transform-origin: top left;
+  pointer-events: none;
+}
