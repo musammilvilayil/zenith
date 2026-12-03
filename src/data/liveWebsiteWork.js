@@ -1,0 +1,41 @@
+export const LIVE_WEBSITE_WORK = [
+  {
+    name: "Mama Coco",
+    category: "Food brand website",
+    description: "A branded website experience for Mama Coco.",
+    liveUrl: "https://mama-blue-three.vercel.app/",
+    repositoryUrl: "https://github.com/musammilvilayil/mama",
+    credit: "Freelance / project work",
+  },
+  {
+    name: "Poonkavanam",
+    category: "Plants and garden services",
+    description: "A digital presence for a plant and garden-work business.",
+    liveUrl: "https://poonkavanm.vercel.app/",
+    repositoryUrl: "https://github.com/musammilvilayil/poonkavanm",
+    credit: "Freelance / project work",
+  },
+  {
+    name: "Aishwariyam Jewellery",
+    category: "Jewellery website",
+    description: "A jewellery brand website with a refined visual identity.",
+    liveUrl: "https://jewellery-ten-kappa.vercel.app/",
+    repositoryUrl: "https://github.com/musammilvilayil/jewellery",
+    credit: "Freelance / project work",
+  },
+  {
+    name: "Vilayil Gardens",
+    category: "Nursery and landscaping",
+    description: "A website for plant sales, garden setup and landscaping services.",
+    liveUrl: "https://vilayil-gardens.vercel.app/",
+    repositoryUrl: "https://github.com/musammilvilayil/vilayil",
+    credit: "Personal / business project",
+  },
+  {
+    name: "GrowXpace",
+    category: "Company website",
+    description: "Website development contribution as part of my work with GrowXpace.",
+    liveUrl: "https://www.growxpace.com/",
+    credit: "Company work · GrowXpace",
+  },
+];
