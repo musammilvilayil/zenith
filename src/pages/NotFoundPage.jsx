@@ -9,7 +9,7 @@ export default function NotFoundPage() {
     <>
       <PageHead title="Page not found | Zenith Softworks" description="The requested page could not be found." robots="noindex,follow" />
       <PageHero
-        title="This sheet is not in the drawing set"
+        title="We couldn’t find that page"
         description="The link may be outdated or the page may have moved. These pages are a good place to continue."
         actions={<Link to="/" className="btn btn--red">Go to the home page <ArrowRight size={18} aria-hidden="true" /></Link>}
       >

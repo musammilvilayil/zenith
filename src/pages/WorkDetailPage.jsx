@@ -34,7 +34,7 @@ export default function WorkDetailPage() {
             </div>
             <div className="detail__bar" style={{ marginTop: 14, borderBottom: 0, paddingBottom: 0 }}>
               <span className="balloon" aria-hidden="true">A</span>
-              <span className="label">Detail A · Illustrative render, not to scale</span>
+              <span className="label">Student collaboration · {project.category}</span>
               <span className="detail__ref">{project.title}</span>
             </div>
           </div>

@@ -4,7 +4,6 @@ import PageHead from "@/components/layout/PageHead";
 import PageHero from "@/components/ui/PageHero";
 import CtaBanner from "@/components/ui/CtaBanner";
 import { INSIGHTS } from "@/data/insights";
-import { sheetFor } from "@/lib/sheet";
 
 const STUDENT_IDS = ["8", "9", "10", "11"];
 
@@ -32,7 +31,7 @@ export default function InsightsPage() {
             <div className="register">
               {group.items.map((article) => (
                 <Link key={article.id} to={`/resources/${article.slug}/`} className="register__row">
-                  <span className="tag">{sheetFor(`/resources/${article.slug}/`).number}</span>
+                  <span className="tag">{group.id === "students" ? "Student guide" : "Business guide"}</span>
                   <h3>{article.title}</h3>
                   <p>{article.summary}</p>
                   <ArrowUpRight size={20} aria-hidden="true" />

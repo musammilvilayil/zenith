@@ -5,9 +5,7 @@ import PageHero from "@/components/ui/PageHero";
 import CtaBanner from "@/components/ui/CtaBanner";
 import Faq from "@/components/ui/Faq";
 import ProcessChain from "@/components/ui/ProcessChain";
-import ServiceGlyph from "@/components/ui/ServiceGlyph";
 import { STUDENT_AREAS, STUDENT_DELIVERABLES, STUDENT_FAQS, STUDENT_PROCESS, STUDENT_TRACKS } from "@/data/students";
-import { sheetFor } from "@/lib/sheet";
 import NotFoundPage from "./NotFoundPage";
 
 const PROGRAMMES = [
@@ -26,7 +24,7 @@ const STEPS = [
 function StudentAside({ deliverables }) {
   return (
     <div className="sheet" style={{ background: "var(--paper)" }}>
-      <div className="sheet-bar"><span className="label">What you receive</span><ServiceGlyph name="student" /></div>
+      <div className="sheet-bar"><span className="label">What you receive</span><span aria-hidden="true">↗</span></div>
       <ul className="list-grid" style={{ borderTop: 0, padding: "4px clamp(18px, 2.4vw, 28px) 8px" }}>
         {deliverables.map((item) => <li key={item}>{item}</li>)}
       </ul>
@@ -92,7 +90,7 @@ export default function StudentProjectLandingPage() {
               <div className="schedule">
                 {PROGRAMMES.map(([name, path, text]) => (
                   <article className="schedule__row schedule__row--3" key={path} style={{ gridTemplateColumns: undefined }}>
-                    <div className="schedule__mark"><span className="tag">{sheetFor(`/student-projects/${path}/`).number}</span></div>
+                    <div className="schedule__mark"><span className="service-index" aria-hidden="true">↗</span></div>
                     <div className="schedule__title">
                       <h3><Link to={`/student-projects/${path}/`}>{name} projects</Link></h3>
                       <p>{text}</p>

@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { ArrowRight, Menu, X } from "lucide-react";
 import Logo, { LogoLockup } from "@/components/ui/Logo";
+import ScrollStory from "@/components/layout/ScrollStory";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { FOOTER_COLUMNS, NAV_LINKS, SITE } from "@/data/site";
-import { sheetFor } from "@/lib/sheet";
 
 const HEADER_LINKS = NAV_LINKS.filter((link) => link.href !== "/contact/");
 
@@ -20,7 +20,6 @@ export default function SiteLayout({ children }) {
   const [barHeld, setBarHeld] = useState(false);
   const { pathname } = useLocation();
   const action = primaryAction(pathname);
-  const sheet = sheetFor(pathname);
   const year = new Date().getFullYear();
 
   useEffect(() => {
@@ -52,20 +51,21 @@ export default function SiteLayout({ children }) {
     <>
       <a className="skip" href="#main-content">Skip to content</a>
       <header className="site-header">
-        <div className="wrap site-header__inner">
+          <div className="wrap site-header__inner">
           <Link to="/" className="brand" aria-label="Zenith Softworks home">
             <Logo size={44} />
           </Link>
+            <span className="header-note">Independent digital studio <i /> Kerala, India</span>
           <nav className="nav" aria-label="Main navigation">
             {HEADER_LINKS.map((link) => (
               <NavLink key={link.href} to={link.href} className={({ isActive }) => (isActive ? "active" : undefined)}>{link.label}</NavLink>
             ))}
           </nav>
           <div className="header-actions">
-            <a className="btn btn--sm header-wa" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer" style={{ border: 0 }}>
-              <WhatsAppIcon size={18} /> WhatsApp
+            <a className="header-whatsapp" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon size={17} /> <span>WhatsApp</span>
             </a>
-            <Link to={action.href} className="btn btn--red btn--sm header-cta">{action.label}</Link>
+            <Link to={action.href} className="btn btn--lime btn--sm header-cta">Let’s talk <ArrowRight size={16} aria-hidden="true" /></Link>
             <button
               type="button"
               className="menu-button"
@@ -81,7 +81,7 @@ export default function SiteLayout({ children }) {
       </header>
 
       {open && (
-        <nav id="mobile-nav" className="mobile-nav grid-paper" aria-label="Mobile navigation">
+        <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation">
           <ul>
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
@@ -100,6 +100,7 @@ export default function SiteLayout({ children }) {
       )}
 
       <main id="main-content" tabIndex="-1">{children}</main>
+      <ScrollStory />
 
       <footer className="site-footer">
         <div className="wrap">
@@ -108,8 +109,8 @@ export default function SiteLayout({ children }) {
               <Link to="/" className="brand" aria-label="Zenith Softworks home">
                 <LogoLockup size={132} />
               </Link>
-              <p>A digital development studio in Kollam, Kerala. Business websites, online stores, custom software and student projects, scoped in writing before work begins.</p>
-              <p className="label">{SITE.locality} · Remote across India</p>
+              <p>Useful digital products, made with care and a clear plan. Built from Kerala for people working everywhere.</p>
+              <p className="footer-location"><span /> {SITE.locality} · Working across India</p>
             </div>
             <div className="tblock__cells">
               {FOOTER_COLUMNS.map((column) => (
@@ -123,13 +124,11 @@ export default function SiteLayout({ children }) {
                 </div>
               ))}
             </div>
-            <dl className="tblock__meta">
-              <div><dt>Drawing</dt><dd>{sheet.title}</dd></div>
-              <div><dt>Drawing no.</dt><dd>{sheet.number}{sheet.sheet ? ` · Sheet ${sheet.sheet} of ${sheet.total}` : ""}</dd></div>
-              <div><dt>Revision</dt><dd>A · November 2026</dd></div>
-              <div><dt>Email</dt><dd><a className="inline-link" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
-              <div><dt>WhatsApp</dt><dd><a className="inline-link" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">{SITE.whatsappDisplay}</a></dd></div>
-            </dl>
+            <div className="tblock__contact">
+              <span>Have a good project in mind?</span>
+              <a href={`mailto:${SITE.email}`}>{SITE.email} <ArrowRight size={18} aria-hidden="true" /></a>
+              <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={17} /> {SITE.whatsappDisplay}</a>
+            </div>
           </div>
           <div className="legal">
             <span>© {year} Zenith Softworks. All rights reserved.</span>
@@ -143,7 +142,7 @@ export default function SiteLayout({ children }) {
 
       <nav className="actionbar" aria-label="Quick contact" data-held={barHeld || undefined} inert={barHeld || undefined}>
         <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={20} /> WhatsApp</a>
-        <Link to={action.href}>{action.label}</Link>
+        <Link to={action.href}>Start a project <ArrowRight size={17} aria-hidden="true" /></Link>
       </nav>
     </>
   );

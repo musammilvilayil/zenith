@@ -3,8 +3,6 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import PageHead from "@/components/layout/PageHead";
 import CtaBanner from "@/components/ui/CtaBanner";
 import PageHero from "@/components/ui/PageHero";
-import ScopeDrawing from "@/components/ui/ScopeDrawing";
-import ServiceGlyph from "@/components/ui/ServiceGlyph";
 import { SITE } from "@/data/site";
 
 const PRINCIPLES = [
@@ -22,7 +20,6 @@ export default function AboutPage() {
         title="A digital development studio built around practical solutions"
         description="Zenith Softworks is based in Kerala and works with businesses and students across India. We develop business websites, e-commerce platforms, custom software and academic software projects."
         actions={<Link to="/contact/" className="btn btn--red">Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link>}
-        aside={<ScopeDrawing modules={["website", "software"]} label="Studio work" />}
         meta={`${SITE.locality} · Remote delivery across India`}
       />
 
@@ -52,7 +49,7 @@ export default function AboutPage() {
           <h2 id="paths-title" className="sr-only">Who we work with</h2>
           <div className="schedule">
             <article className="schedule__row schedule__row--3">
-              <div className="schedule__mark"><ServiceGlyph name="website-development" /></div>
+              <div className="schedule__mark"><span className="service-index" aria-hidden="true">01</span></div>
               <div className="schedule__title">
                 <h3><Link to="/business/">Build your business's digital presence</Link></h3>
                 <p>Websites, e-commerce platforms, custom software and website redesign for businesses across India.</p>
@@ -60,7 +57,7 @@ export default function AboutPage() {
               <Link to="/business/" className="tlink schedule__link">See business services <ArrowUpRight size={17} aria-hidden="true" /></Link>
             </article>
             <article className="schedule__row schedule__row--3">
-              <div className="schedule__mark"><ServiceGlyph name="student" /></div>
+              <div className="schedule__mark"><span className="service-index" aria-hidden="true">02</span></div>
               <div className="schedule__title">
                 <h3><Link to="/student-projects/">Develop a student project you understand</Link></h3>
                 <p>Academic software project development, implementation scope and technical walkthroughs for BCA, BTech and MCA.</p>

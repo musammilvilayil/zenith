@@ -1,9 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ExternalLink } from "lucide-react";
 import PageHead from "@/components/layout/PageHead";
-import ScopeDrawing, { SCOPE_MODULES } from "@/components/ui/ScopeDrawing";
-import ServiceGlyph from "@/components/ui/ServiceGlyph";
+import { SCOPE_MODULES } from "@/components/ui/ScopeDrawing";
 import ProcessChain from "@/components/ui/ProcessChain";
 import Faq from "@/components/ui/Faq";
 import CtaBanner from "@/components/ui/CtaBanner";
@@ -11,9 +10,7 @@ import { CASE_STUDIES } from "@/data/work";
 import { HOME_FAQ } from "@/data/homeFaq";
 import { BUSINESS_SERVICES } from "@/data/business";
 import { STUDENT_DELIVERABLES } from "@/data/students";
-import { sheetFor } from "@/lib/sheet";
-
-const ZONES = ["A", "B", "C", "D", "E", "F"];
+import { LIVE_WEBSITE_WORK } from "@/data/liveWebsiteWork";
 
 const SERVICE_ROWS = [
   { slug: "website-development", name: "Website development", text: "Fast, responsive business websites with clear navigation, search-friendly structure and an easy way for customers to enquire.", link: "See website development" },
@@ -53,8 +50,66 @@ const CITIES = [
 ];
 
 function HomeHero() {
+  return (
+    <section className="hero" aria-labelledby="home-title">
+      <div className="wrap">
+        <div className="hero__layout">
+          <div className="hero__copy">
+            <p className="hero__eyebrow"><span /> Studio in Kollam, Kerala · Remote delivery across India</p>
+            <h1 id="home-title" className="display">Software &amp; Website Development Company in Kerala</h1>
+            <p className="lede">We turn clear requirements into responsive websites, online stores and custom software for businesses across India, with a written scope from day one.</p>
+            <div className="actions hero__actions">
+              <Link to="/contact/?type=business" className="btn btn--red">Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link to="/projects/" className="tlink">See our client work <ArrowUpRight size={17} aria-hidden="true" /></Link>
+            </div>
+          </div>
+          <div className="hero__visual hero__sculpture" aria-label="Sculpted Zenith Z mark">
+            <div className="sculpture__stage" aria-hidden="true">
+              <div className="sculpture__glow" />
+              <svg className="sculpture__mark" viewBox="0 0 560 560" role="presentation">
+                <defs>
+                  <linearGradient id="zFace" x1=".12" y1=".08" x2=".86" y2=".92"><stop stopColor="#cbd8ff" /><stop offset=".33" stopColor="#7896ff" /><stop offset=".66" stopColor="#4c62f5" /><stop offset="1" stopColor="#1b286f" /></linearGradient>
+                  <linearGradient id="zEdge" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#344ac8" /><stop offset="1" stopColor="#101849" /></linearGradient>
+                </defs>
+                <path className="sculpture__extrusion" d="M174 93h287l-42 78-133 197h150l-45 83H90l45-82 132-198H130z" />
+                <path className="sculpture__face" d="M174 54h287l-42 78-133 197h150l-45 83H90l45-82 132-198H130z" />
+                <path className="sculpture__draw" d="M174 54h287l-42 78-133 197h150l-45 83H90l45-82 132-198H130z" pathLength="1" />
+                <path className="sculpture__shine" d="M174 54h287l-42 78H130z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HomeLiveCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const project = LIVE_WEBSITE_WORK[activeIndex];
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const timer = window.setInterval(() => setActiveIndex((index) => (index + 1) % LIVE_WEBSITE_WORK.length), 6500);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+  return (
+    <section className="live-carousel" aria-label="Live website work" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}>
+      <div className="live-carousel__screen"><iframe key={project.liveUrl} src={project.liveUrl} title={`${project.name} live website preview`} loading="lazy" sandbox="allow-scripts allow-same-origin" /></div>
+      <div className="live-carousel__shade" aria-hidden="true" />
+      <div className="live-carousel__content">
+        <div className="live-carousel__top"><span>Homepage previews <i>·</i> {project.category}</span><span>0{activeIndex + 1} <b>/</b> 0{LIVE_WEBSITE_WORK.length}</span></div>
+        <div className="live-carousel__bottom"><div><h2>{project.name}</h2><p>{project.description}</p><a className="btn btn--lime" href={project.liveUrl} target="_blank" rel="noreferrer">Open live website <ExternalLink size={17} /></a></div>
+          <div className="live-carousel__controls" role="group" aria-label="Choose a live website">{LIVE_WEBSITE_WORK.map((item, index) => <button key={item.name} type="button" aria-pressed={activeIndex === index} onClick={() => setActiveIndex(index)}><span>0{index + 1}</span>{item.name}</button>)}</div>
+        </div>
+        <p className="live-carousel__credit">{project.credit}</p>
+      </div>
+    </section>
+  );
+}
+
+function ScopePicker() {
   const [picked, setPicked] = useState(["website"]);
-  const [focus, setFocus] = useState(null);
   const order = SCOPE_MODULES.map((m) => m.id);
   const toggle = (id) => setPicked((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : order.filter((x) => x === id || prev.includes(x))));
   const chosen = SCOPE_MODULES.filter((m) => picked.includes(m.id));
@@ -63,60 +118,29 @@ function HomeHero() {
     : "/contact/";
 
   return (
-    <section className="hero" aria-labelledby="home-title">
+    <section className="brief-select section section--deep" aria-labelledby="brief-title">
       <div className="wrap">
-        <div className="sheet grid-paper">
-          <div className="zones" aria-hidden="true">{ZONES.map((z) => <span key={z}>{z}</span>)}</div>
-          <div className="sheet-bar">
-            <span className="label">Studio in Kollam, Kerala · Remote delivery across India</span>
-            <span className="sheet-no">{sheetFor("/").number}</span>
+        <div className="brief-select__layout">
+          <div className="brief-select__intro">
+            <p className="label"><span className="brief-dot" /> Tick what your business needs</p>
+            <h2 id="brief-title" className="h2">Get a free estimate</h2>
           </div>
-          <div className="hero__body">
-            <div className="hero__copy">
-              <h1 id="home-title" className="display">Software &amp; Website Development Company in Kerala</h1>
-              <p className="lede">We turn clear requirements into responsive websites, online stores and custom software for businesses across India, with a written scope from day one.</p>
-
-              <fieldset className="scope" style={{ border: 0, borderTop: "2px solid var(--ink)", padding: 0, marginInline: 0, minWidth: 0 }}>
-                <legend className="sr-only">Tick what your business needs</legend>
-                <div className="scope__legend" aria-hidden="true">
-                  <span className="label">Tick what your business needs</span>
-                  <span className="label fig">{chosen.length} of {SCOPE_MODULES.length} ticked</span>
-                </div>
-                <div className="scope__grid">
-                {SCOPE_MODULES.map((m) => (
-                  <label
-                    key={m.id}
-                    className="scope__row"
-                    onMouseEnter={() => setFocus(m.id)}
-                    onMouseLeave={() => setFocus(null)}
-                  >
-                    <input
-                      type="checkbox"
-                      name="scope"
-                      value={m.id}
-                      checked={picked.includes(m.id)}
-                      onChange={() => toggle(m.id)}
-                      onFocus={() => setFocus(m.id)}
-                      onBlur={() => setFocus(null)}
-                    />
-                    <span className="scope__box" aria-hidden="true"><Check size={15} strokeWidth={3} /></span>
-                    <span className="balloon" aria-hidden="true">{m.n}</span>
-                    <span className="scope__text">
-                      <span className="scope__name">{m.name}</span>
-                      <span className="scope__desc">{m.desc}</span>
-                    </span>
-                  </label>
-                ))}
-                </div>
-              </fieldset>
-
-              <div className="actions hero__actions">
-                <Link to={href} className="btn btn--red">Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link>
-                <Link to="/projects/" className="tlink">See our client work <ArrowUpRight size={17} aria-hidden="true" /></Link>
-              </div>
+          <fieldset className="scope-picker">
+            <legend className="sr-only">Choose the work you want to discuss</legend>
+            {SCOPE_MODULES.map((m) => (
+              <label key={m.id} className="scope-picker__item">
+                <input type="checkbox" name="scope" value={m.id} checked={picked.includes(m.id)} onChange={() => toggle(m.id)} />
+                <span className="scope-picker__check" aria-hidden="true"><Check size={16} strokeWidth={2.5} /></span>
+                <span className="scope-picker__text"><b>{m.name}</b><small>{m.desc}</small></span>
+                <span className="scope-picker__number">0{m.n}</span>
+              </label>
+            ))}
+            <div className="scope-picker__summary">
+              <span className="label">Tick what your business needs</span>
+              <p>{chosen.length ? chosen.map((m) => m.name).join(" + ") : "Tick what your business needs"}</p>
+              <Link to={href} className="btn btn--red">Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link>
             </div>
-            <ScopeDrawing modules={picked} focus={picked.includes(focus) ? focus : null} />
-          </div>
+          </fieldset>
         </div>
       </div>
     </section>
@@ -128,19 +152,33 @@ export default function HomePage() {
     <>
       <PageHead />
       <HomeHero />
+      <HomeLiveCarousel />
+      <ScopePicker />
 
-      <section className="section" aria-labelledby="services-title">
+      <section className="section services-story" aria-labelledby="services-title">
         <div className="wrap">
           <div className="section-head section-head--split">
             <h2 id="services-title" className="h2">Websites, online stores and custom software</h2>
             <p className="lede">Four services, each planned around how your business works. Every one starts with a written scope you can check before any work begins.</p>
           </div>
+          <div className="services-orbit" aria-hidden="true">
+            <svg viewBox="0 0 500 500" focusable="false">
+              <defs><radialGradient id="orbit-blue"><stop stopColor="#8293ff" stopOpacity=".58"/><stop offset=".58" stopColor="#4c62f5" stopOpacity=".12"/><stop offset="1" stopColor="#4c62f5" stopOpacity="0"/></radialGradient></defs>
+              <circle cx="250" cy="250" r="235" fill="url(#orbit-blue)"/>
+              <g fill="none" stroke="currentColor" strokeOpacity=".23">
+                <ellipse cx="250" cy="250" rx="186" ry="68" transform="rotate(-36 250 250)"/>
+                <ellipse cx="250" cy="250" rx="186" ry="68" transform="rotate(36 250 250)"/>
+                <ellipse cx="250" cy="250" rx="186" ry="68" transform="rotate(90 250 250)"/>
+                <circle cx="250" cy="250" r="118"/><circle cx="250" cy="250" r="65"/>
+              </g>
+              <circle className="services-orbit__node" cx="392" cy="141" r="7" fill="#4c62f5"/>
+            </svg>
+          </div>
           <div className="schedule">
-            {SERVICE_ROWS.map((row) => (
+            {SERVICE_ROWS.map((row, i) => (
               <article className="schedule__row" key={row.slug}>
                 <div className="schedule__mark">
-                  <ServiceGlyph name={row.slug} />
-                  <span className="tag">{sheetFor(`/business/${row.slug}/`).number}</span>
+                  <span className="service-index">0{i + 1}</span>
                 </div>
                 <div className="schedule__title">
                   <h3><Link to={`/business/${row.slug}/`}>{row.name}</Link></h3>
@@ -191,9 +229,9 @@ export default function HomePage() {
                   <div className="detail__bar">
                     <span className="balloon" aria-hidden="true">{letter}</span>
                     <h3><Link to={`/projects/${project.slug}/`}>{project.title}</Link></h3>
-                    <span className="detail__ref">{sheetFor(`/projects/${project.slug}/`).number}</span>
+                    <span className="detail__ref">{project.category}</span>
                   </div>
-                  <p className="label">Detail {letter} · {project.category} · Illustrative render, not to scale</p>
+                  <p className="label">Student collaboration · {project.category}</p>
                   <p>{project.homeSummary}</p>
                 </article>
               );
@@ -217,7 +255,7 @@ export default function HomePage() {
           <div className="sheet" style={{ alignSelf: "start" }}>
             <div className="sheet-bar">
               <span className="label">What students receive</span>
-              <ServiceGlyph name="student" />
+              <span className="tag">Student-led build</span>
             </div>
             <ul className="list-grid" style={{ borderTop: 0, padding: "4px clamp(18px, 2.4vw, 28px) 8px" }}>
               {STUDENT_DELIVERABLES.map((item) => <li key={item}>{item}</li>)}

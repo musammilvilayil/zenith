@@ -1,8 +1,7 @@
 import zMark from "@/assets/brand/zenith-z.webp";
 import lockup from "@/assets/brand/zenith-lockup.webp";
 
-// The Zenith Softworks logo artwork is drawn for a black ground, so it always sits
-// on its own black tile, like a stamp on the drawing sheet.
+// Keep the Zenith mark on its intended black ground; the surrounding identity is set in CSS.
 
 /** Header and inline use: the Z tile with the wordmark set beside it. */
 export default function Logo({ size = 44 }) {

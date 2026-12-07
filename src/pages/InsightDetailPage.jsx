@@ -1,6 +1,7 @@
-import { Link, Navigate, useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import PageHead from "@/components/layout/PageHead";
+import ClientRedirect from "@/components/layout/ClientRedirect";
 import CtaBanner from "@/components/ui/CtaBanner";
 import Faq from "@/components/ui/Faq";
 import PageHero from "@/components/ui/PageHero";
@@ -35,7 +36,7 @@ export default function InsightDetailPage() {
   const { id: param } = useParams();
   const article = INSIGHTS.find((item) => item.slug === param);
   const legacy = !article && INSIGHTS.find((item) => item.id === param);
-  if (legacy) return <Navigate to={`/resources/${legacy.slug}/`} replace />;
+  if (legacy) return <ClientRedirect to={`/resources/${legacy.slug}/`} />;
   if (!article) return <NotFoundPage />;
 
   const isStudent = STUDENT_IDS.includes(article.id);

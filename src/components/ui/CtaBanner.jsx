@@ -11,10 +11,10 @@ export default function CtaBanner({
   primaryHref = "/contact/",
 }) {
   return (
-    <section className="close on-print">
+    <section className="close on-print" aria-labelledby="close-title">
       <div className="wrap close__inner">
         <div>
-          <h2>{title}</h2>
+          <h2 id="close-title">{title}</h2>
           {description && <p className="lede">{description}</p>}
         </div>
         <div className="actions">
