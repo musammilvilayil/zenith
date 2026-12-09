@@ -18,6 +18,7 @@ import PageHead from "@/components/layout/PageHead";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Faq from "@/components/ui/Faq";
 import {
+  SpotlightCard,
   VaultButton,
   ZenithPixelCluster,
 } from "@/components/ui/VaultPrimitives";
@@ -136,11 +137,16 @@ export default function WorkPage() {
   const [activeType, setActiveType] = useState("all");
   const [filterOpen, setFilterOpen] = useState(false);
   const [corridorIdx, setCorridorIdx] = useState(0);
+  const [corridorProgress, setCorridorProgress] = useState(0);
   const [savedIds, setSavedIds] = useState([]);
   const [drawerId, setDrawerId] = useState(null);
   const [drawerDevice, setDrawerDevice] = useState("desktop");
   const [drawerTab, setDrawerTab] = useState("overview");
   const corridorRef = useRef(null);
+  const corridorStageRef = useRef(null);
+  const gridRef = useRef(null);
+  const targetProgRef = useRef(0);
+  const currentProgRef = useRef(0);
 
   const filteredProjects = useMemo(() => {
     return ALL_PROJECTS.filter((p) => {
@@ -150,12 +156,15 @@ export default function WorkPage() {
     });
   }, [activeType, activeCategory]);
 
-  // Keep corridor index in bounds when filters narrow list
+  // Keep corridor index & progress in bounds when filters narrow list
   useEffect(() => {
     setCorridorIdx(0);
+    setCorridorProgress(0);
+    targetProgRef.current = 0;
+    currentProgRef.current = 0;
   }, [activeCategory, activeType]);
 
-  // Scroll-driven Corridor walk on desktop when Corridor view is active
+  // Smooth damped 60fps floating-point 3D Corridor scrub synced with scroll
   useEffect(() => {
     if (viewMode !== "corridor" || typeof window === "undefined") {
       return undefined;
@@ -163,21 +172,152 @@ export default function WorkPage() {
     const el = corridorRef.current;
     if (!el || filteredProjects.length <= 1) return undefined;
 
+    const maxIdx = filteredProjects.length - 1;
+    let rafId = 0;
+
     const onScroll = () => {
       const rect = el.getBoundingClientRect();
       const scrollable = el.offsetHeight - window.innerHeight;
       if (scrollable <= 0) return;
-      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-      const next = Math.min(
-        filteredProjects.length - 1,
-        Math.round(progress * (filteredProjects.length - 1))
-      );
-      setCorridorIdx(next);
+      const p = Math.min(1, Math.max(0, -rect.top / scrollable));
+      targetProgRef.current = p * maxIdx;
+    };
+
+    const tick = () => {
+      const diff = targetProgRef.current - currentProgRef.current;
+      if (Math.abs(diff) > 0.0015) {
+        currentProgRef.current += diff * 0.14;
+        setCorridorProgress(currentProgRef.current);
+        const rounded = Math.min(maxIdx, Math.max(0, Math.round(currentProgRef.current)));
+        setCorridorIdx((prev) => (prev === rounded ? prev : rounded));
+      }
+      rafId = window.requestAnimationFrame(tick);
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(rafId);
+    };
   }, [viewMode, filteredProjects.length]);
+
+  // Mobile tactile scroll-stacking deck physics (< 820px):
+  // as each card slides over the pinned card behind it, the covered cards smoothly
+  // scale down and tuck upward into a stepped architectural deck.
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const grid = gridRef.current;
+    if (!grid) return undefined;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let rafId = 0;
+
+    const resetCards = () => {
+      const cards = grid.querySelectorAll(".tpl-card");
+      cards.forEach((card) => {
+        card.style.removeProperty("--stack-scale");
+        card.style.removeProperty("--stack-y");
+        card.style.removeProperty("--stack-dim");
+        card.classList.remove("is-stacked-front");
+      });
+    };
+
+    const updateStack = () => {
+      rafId = 0;
+      if (window.innerWidth >= 820 || reduced) {
+        resetCards();
+        return;
+      }
+
+      const cards = [...grid.querySelectorAll(".tpl-card")];
+      if (!cards.length) return;
+
+      let frontIdx = 0;
+
+      for (let i = 0; i < cards.length; i += 1) {
+        const card = cards[i];
+        const stickyTop = 74 + Math.min(i, 4) * 14;
+        const rect = card.getBoundingClientRect();
+
+        if (rect.top <= stickyTop + 36) {
+          frontIdx = i;
+        }
+
+        const nextCard = cards[i + 1];
+        const nextNextCard = cards[i + 2];
+
+        let cover = 0;
+        let deepCover = 0;
+
+        if (nextCard) {
+          const nextTop = nextCard.getBoundingClientRect().top;
+          const range = Math.max(240, rect.height * 0.92);
+          cover = Math.min(1, Math.max(0, 1 - (nextTop - stickyTop) / range));
+        }
+
+        if (nextNextCard) {
+          const nextSticky = 74 + Math.min(i + 1, 4) * 14;
+          const nnTop = nextNextCard.getBoundingClientRect().top;
+          const range = Math.max(240, rect.height * 0.92);
+          deepCover = Math.min(1, Math.max(0, 1 - (nnTop - nextSticky) / range));
+        }
+
+        const scale = Math.max(0.88, 1 - cover * 0.055 - deepCover * 0.035);
+        const shiftY = -(cover * 6 + deepCover * 4);
+        const dim = Math.max(0.88, 1 - cover * 0.055 - deepCover * 0.035);
+
+        card.style.setProperty("--stack-scale", scale.toFixed(4));
+        card.style.setProperty("--stack-y", `${shiftY.toFixed(2)}px`);
+        card.style.setProperty("--stack-dim", dim.toFixed(3));
+      }
+
+      cards.forEach((card, idx) => {
+        card.classList.toggle("is-stacked-front", idx === frontIdx);
+      });
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateStack);
+    };
+
+    updateStack();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      resetCards();
+    };
+  }, [filteredProjects.length, viewMode]);
+
+  const jumpToCorridor = (idx) => {
+    const clamped = Math.min(filteredProjects.length - 1, Math.max(0, idx));
+    targetProgRef.current = clamped;
+    currentProgRef.current = clamped;
+    setCorridorProgress(clamped);
+    setCorridorIdx(clamped);
+  };
+
+  const handleCorridorTilt = (e) => {
+    const stage = corridorStageRef.current;
+    if (!stage || typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = stage.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    stage.style.setProperty("--cor-rx", `${(ny * -5).toFixed(2)}deg`);
+    stage.style.setProperty("--cor-ry", `${(nx * 6).toFixed(2)}deg`);
+  };
+
+  const resetCorridorTilt = () => {
+    const stage = corridorStageRef.current;
+    if (!stage) return;
+    stage.style.setProperty("--cor-rx", "0deg");
+    stage.style.setProperty("--cor-ry", "0deg");
+  };
 
   const activeCorridorProject =
     filteredProjects[corridorIdx] || filteredProjects[0] || ALL_PROJECTS[0];
@@ -206,24 +346,42 @@ export default function WorkPage() {
     );
   };
 
+  const drawerIdx = useMemo(
+    () => ALL_PROJECTS.findIndex((p) => p.id === drawerId),
+    [drawerId]
+  );
+
+  const stepDrawer = (delta) => {
+    if (drawerIdx < 0) return;
+    const next = ALL_PROJECTS[(drawerIdx + delta + ALL_PROJECTS.length) % ALL_PROJECTS.length];
+    if (next) openDrawer(next);
+  };
+
   useEffect(() => {
     if (!drawerProject || typeof window === "undefined") return undefined;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e) => {
       if (e.key === "Escape") setDrawerId(null);
+      else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepDrawer(1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepDrawer(-1);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
     };
-  }, [drawerProject]);
+  }, [drawerProject, drawerIdx]);
 
   const stepCorridor = (delta) => {
     if (!filteredProjects.length) return;
-    setCorridorIdx(
-      (i) => (i + delta + filteredProjects.length) % filteredProjects.length
+    jumpToCorridor(
+      (corridorIdx + delta + filteredProjects.length) % filteredProjects.length
     );
   };
 
@@ -340,38 +498,41 @@ export default function WorkPage() {
           className="tpl-corridor"
           aria-label="Interactive 3D portfolio corridor"
         >
-          <div className="tpl-corridor__sticky">
+          <div
+            className="tpl-corridor__sticky"
+            onPointerMove={handleCorridorTilt}
+            onPointerLeave={resetCorridorTilt}
+          >
             {/* Perspective glowing Electric-Blue floor grid */}
             <div className="tpl-corridor__floor" aria-hidden="true" />
 
-            {/* 3D Floating Browser Frames receding down the corridor */}
-            <div className="tpl-corridor__stage">
+            {/* 3D Floating Browser Frames receding smoothly down the corridor */}
+            <div ref={corridorStageRef} className="tpl-corridor__stage">
               {filteredProjects.map((project, idx) => {
-                const rel = idx - corridorIdx;
-                // Render visible corridor window (-1 behind, 0 focal, +1/+2/+3 receding ahead)
-                if (rel < -1 || rel > 3) return null;
+                const rel = idx - corridorProgress;
+                if (rel < -0.95 || rel > 3.4) return null;
                 const isLeft = idx % 2 === 0;
-                const isFocal = rel === 0;
-                const tx = isFocal
-                  ? isLeft
-                    ? -11
-                    : 11
-                  : (isLeft ? -1 : 1) * (18 + rel * 10);
-                const tz = isFocal ? 40 : rel < 0 ? 340 : -rel * 270;
-                const ry = isLeft ? 16 : -16;
-                const opacity = rel < 0 ? 0 : Math.max(0.18, 1 - rel * 0.28);
+                const isFocal = Math.abs(rel) < 0.45;
+                const sign = isLeft ? -1 : 1;
+                const tx = sign * (11.5 + Math.max(0, rel) * 10.5 - Math.min(0, rel) * 14);
+                const tz = 48 - rel * 285;
+                const ry = sign * -16;
+                const opacity =
+                  rel < 0
+                    ? Math.max(0, 1 + rel * 1.15)
+                    : Math.max(0.16, 1 - rel * 0.28);
 
                 return (
                   <div
                     key={project.id}
                     className={`tpl-cframe${isFocal ? " is-focal" : ""}`}
                     style={{
-                      transform: `translate3d(${tx}vw, ${rel * -14}px, ${tz}px) rotateY(${ry}deg)`,
-                      opacity,
-                      zIndex: 20 - Math.abs(rel),
+                      transform: `translate3d(${tx.toFixed(2)}vw, ${(rel * -14).toFixed(1)}px, ${tz.toFixed(1)}px) rotateY(${ry}deg)`,
+                      opacity: Number(opacity.toFixed(3)),
+                      zIndex: Math.round(30 - Math.abs(rel) * 6),
                     }}
                     onMouseEnter={() => {
-                      if (rel > 0 && rel <= 2) setCorridorIdx(idx);
+                      if (rel > 0.35 && rel <= 2.2) jumpToCorridor(idx);
                     }}
                   >
                     {project.liveUrl ? (
@@ -478,12 +639,16 @@ export default function WorkPage() {
             <aside className="tpl-hud" aria-label="Focused project details">
               <div className="tpl-hud__prog">
                 <span>{String(corridorIdx + 1).padStart(2, "0")}</span>
-                <div className="tpl-hud__bar">
-                  <i
-                    style={{
-                      width: `${((corridorIdx + 1) / filteredProjects.length) * 100}%`,
-                    }}
-                  />
+                <div className="tpl-hud__pips" role="group" aria-label="Jump to project in corridor">
+                  {filteredProjects.map((p, i) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className={`tpl-hud__pip${i === corridorIdx ? " is-active" : i < corridorIdx ? " is-passed" : ""}`}
+                      aria-label={`Focus ${p.title}`}
+                      onClick={() => jumpToCorridor(i)}
+                    />
+                  ))}
                 </div>
                 <span>{String(filteredProjects.length).padStart(2, "0")}</span>
               </div>
@@ -546,10 +711,15 @@ export default function WorkPage() {
             <h2 id="all-works-title" className="v-h1">
               All <span className="v-accent-text">Works.</span>
             </h2>
-            <p className="tpl-catalog__count">
-              {filteredProjects.length} of {ALL_PROJECTS.length} projects
-              {savedIds.length > 0 && ` · ${savedIds.length} saved`}
-            </p>
+            <div className="tpl-catalog__meta">
+              <p className="tpl-catalog__count">
+                {filteredProjects.length} of {ALL_PROJECTS.length} projects
+                {savedIds.length > 0 && ` · ${savedIds.length} saved`}
+              </p>
+              <span className="tpl-stack-hint" aria-hidden="true">
+                <i /> Scroll to stack deck
+              </span>
+            </div>
           </div>
 
           {filteredProjects.length === 0 ? (
@@ -567,12 +737,23 @@ export default function WorkPage() {
               </VaultButton>
             </div>
           ) : (
-            <div className="tpl-grid" id="live-websites">
+            <div
+              ref={gridRef}
+              className="tpl-grid"
+              id="live-websites"
+              data-reveal="stagger"
+            >
               {filteredProjects.map((project, idx) => {
                 const isWebsite = project.kind === "website";
                 const isSaved = savedIds.includes(project.id);
                 return (
-                  <article className="tpl-card" key={project.id}>
+                  <SpotlightCard
+                    as="article"
+                    className="tpl-card"
+                    key={project.id}
+                    style={{ "--stack-i": idx }}
+                    data-stack-card={idx}
+                  >
                     {/* Exact 16:10 Preview Container with Hover Badges & 3-Button Slide-Up Cluster */}
                     <div className="tpl-card__preview">
                       {isWebsite ? (
@@ -733,7 +914,7 @@ export default function WorkPage() {
                         )}
                       </div>
                     </div>
-                  </article>
+                  </SpotlightCard>
                 );
               })}
             </div>
@@ -1056,6 +1237,28 @@ export default function WorkPage() {
                 </div>
               </div>
             </div>
+
+            <footer className="tpl-drawer__foot">
+              <button
+                type="button"
+                className="pf-step-btn"
+                onClick={() => stepDrawer(-1)}
+              >
+                <ChevronLeft size={14} aria-hidden="true" /> Previous
+              </button>
+              <span className="pf-modal__counter">
+                {String(drawerIdx + 1).padStart(2, "0")} /{" "}
+                {String(ALL_PROJECTS.length).padStart(2, "0")}
+                <small> · ← → keys</small>
+              </span>
+              <button
+                type="button"
+                className="pf-step-btn"
+                onClick={() => stepDrawer(1)}
+              >
+                Next <ChevronRight size={14} aria-hidden="true" />
+              </button>
+            </footer>
           </div>
         </div>
       )}

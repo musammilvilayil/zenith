@@ -32,12 +32,15 @@ export function ZenithPixelCluster({ className = "" }) {
 }
 
 /**
- * React Bits–inspired SpotlightCard: tracks pointer coordinates into CSS variables
- * (--mx, --my) for a crisp electric-blue surface sheen with zero React re-renders.
+ * React Bits–inspired SpotlightCard with optional tactile 3D pointer tilt:
+ * tracks pointer coordinates into CSS variables (--mx, --my, --rx, --ry) for a
+ * luminous electric-blue surface + border sheen and smooth 3D micro-tilt with
+ * zero React re-renders.
  */
 export function SpotlightCard({
   as: Tag = "div",
   className = "",
+  tilt = false,
   children,
   ...props
 }) {
@@ -47,15 +50,35 @@ export function SpotlightCard({
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    el.style.setProperty("--mx", `${x.toFixed(1)}px`);
+    el.style.setProperty("--my", `${y.toFixed(1)}px`);
+    if (
+      tilt &&
+      typeof window !== "undefined" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const rx = ((y / rect.height) - 0.5) * -5;
+      const ry = ((x / rect.width) - 0.5) * 5;
+      el.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+      el.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+    }
+  };
+
+  const handleLeave = () => {
+    const el = ref.current;
+    if (!el || !tilt) return;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
   };
 
   return (
     <Tag
       ref={ref}
-      className={`spotlight-card ${className}`.trim()}
+      className={`spotlight-card${tilt ? " spotlight-card--tilt" : ""} ${className}`.trim()}
       onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
       {...props}
     >
       {children}
@@ -723,7 +746,7 @@ export function WhyVaultShowcase() {
               Studio-grade engineering, without agency bloat or opaque timelines.
             </span>
           </p>
-          <h2 id="why-title" className="v-h1">
+          <h2 id="why-title" className="v-h1" data-reveal="heading">
             Built for Teams Where the Product{" "}
             <span className="v-accent-text">is the Brand.</span>
           </h2>
@@ -755,7 +778,11 @@ export function WhyVaultShowcase() {
               data-rail-idx="0"
               className="v-why__article"
             >
-              <div className="v-stage v-stage--media" data-cursor="EXPLORE">
+              <div
+                className="v-stage v-stage--media"
+                data-cursor="EXPLORE"
+                data-reveal="curtain"
+              >
                 <div
                   className="v-glass-tabs"
                   role="tablist"
@@ -816,6 +843,7 @@ export function WhyVaultShowcase() {
               <div
                 className="v-stage v-stage--ide"
                 aria-label="Interactive clean code ownership preview"
+                data-reveal="curtain"
               >
                 <div className="v-ide__bar">
                   <span className="v-ide__dots" aria-hidden="true">
@@ -921,7 +949,7 @@ export function WhyVaultShowcase() {
               data-rail-idx="2"
               className="v-why__article"
             >
-              <div className="v-stage v-stage--lab">
+              <div className="v-stage v-stage--lab" data-reveal="curtain">
                 <div className="v-lab__preview">
                   <div
                     key={`${playNonce}-${easingId}-${duration}-${stagger}`}

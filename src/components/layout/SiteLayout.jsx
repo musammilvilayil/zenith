@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { ArrowRight, Menu, Plus, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUp, Menu, Plus, Search, X } from "lucide-react";
 import zMark from "@/assets/brand/zenith-z.webp";
 import ScrollStory from "@/components/layout/ScrollStory";
+import ZenithLoader from "@/components/ui/ZenithLoader";
 import {
   ConcentricArcs,
   VaultButton,
@@ -76,6 +77,7 @@ export default function SiteLayout({ children }) {
   const [navHidden, setNavHidden] = useState(false);
   const [briefEmail, setBriefEmail] = useState("");
   const lastScrollY = useRef(0);
+  const footerEmblemRef = useRef(null);
   const { pathname, hash } = useLocation();
   const action = primaryAction(pathname);
   const year = new Date().getFullYear();
@@ -151,8 +153,38 @@ export default function SiteLayout({ children }) {
     window.location.assign(target);
   };
 
+  const handleEmblemMove = (e) => {
+    const el = footerEmblemRef.current;
+    if (!el || typeof window === "undefined") return;
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    el.style.setProperty("--emx", `${x.toFixed(1)}px`);
+    el.style.setProperty("--emy", `${y.toFixed(1)}px`);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const rx = (y / rect.height - 0.5) * -12;
+      const ry = (x / rect.width - 0.5) * 12;
+      el.style.setProperty("--erx", `${rx.toFixed(2)}deg`);
+      el.style.setProperty("--ery", `${ry.toFixed(2)}deg`);
+    }
+  };
+
+  const handleEmblemLeave = () => {
+    const el = footerEmblemRef.current;
+    if (!el) return;
+    el.style.setProperty("--erx", "0deg");
+    el.style.setProperty("--ery", "0deg");
+  };
+
+  const scrollToTop = () => {
+    if (typeof window === "undefined") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  };
+
   return (
     <>
+      <ZenithLoader />
       <a className="skip" href="#main-content">
         Skip to content
       </a>
@@ -163,14 +195,16 @@ export default function SiteLayout({ children }) {
         data-site-header="true"
       >
         <div className="v-header__inner">
-          {/* Left: Transparent Electric-Blue Z + Tracked Wordmark */}
+          {/* Left: Enlarged Transparent Electric-Blue Z + Tracked Wordmark */}
           <Link to="/" className="v-brand" aria-label="Zenith Softworks home">
             <img
               src={zMark}
               alt=""
-              width="30"
-              height="30"
-              decoding="async"
+              width="44"
+              height="44"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
               className="v-brand__mark"
             />
             <span className="v-brand__word" translate="no">
@@ -194,7 +228,10 @@ export default function SiteLayout({ children }) {
                   `v-nav__link${isActive ? " is-active" : ""}`
                 }
               >
-                <span>Services</span>
+                <span className="v-nav__roll">
+                  <span>Services</span>
+                  <span aria-hidden="true">Services</span>
+                </span>
                 <span className="v-nav__plus" aria-hidden="true">
                   <Plus size={12} strokeWidth={2.2} />
                 </span>
@@ -221,7 +258,10 @@ export default function SiteLayout({ children }) {
               }
               onMouseEnter={() => setOpenMenu(null)}
             >
-              <span>Portfolio</span>
+              <span className="v-nav__roll">
+                <span>Portfolio</span>
+                <span aria-hidden="true">Portfolio</span>
+              </span>
             </NavLink>
 
             <div
@@ -234,7 +274,10 @@ export default function SiteLayout({ children }) {
                   `v-nav__link${isActive ? " is-active" : ""}`
                 }
               >
-                <span>Students</span>
+                <span className="v-nav__roll">
+                  <span>Students</span>
+                  <span aria-hidden="true">Students</span>
+                </span>
                 <span className="v-nav__plus" aria-hidden="true">
                   <Plus size={12} strokeWidth={2.2} />
                 </span>
@@ -261,7 +304,10 @@ export default function SiteLayout({ children }) {
               }
               onMouseEnter={() => setOpenMenu(null)}
             >
-              <span>Insights</span>
+              <span className="v-nav__roll">
+                <span>Insights</span>
+                <span aria-hidden="true">Insights</span>
+              </span>
             </NavLink>
 
             <NavLink
@@ -271,7 +317,10 @@ export default function SiteLayout({ children }) {
               }
               onMouseEnter={() => setOpenMenu(null)}
             >
-              <span>About</span>
+              <span className="v-nav__roll">
+                <span>About</span>
+                <span aria-hidden="true">About</span>
+              </span>
             </NavLink>
           </nav>
 
@@ -362,40 +411,96 @@ export default function SiteLayout({ children }) {
       <VaultScrollChrome />
       <ZenithCommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
 
-      {/* Exact Hyperiux Vault Architectural Dark Dot-Matrix Footer */}
+      {/* Architectural Dark Dot-Matrix Footer with Interactive Zenith Z Emblem & Monogram */}
       <footer className="v-footer" id="footer">
-        <span className="v-footer__watermark" aria-hidden="true">
-          ZENITH SOFTWORKS
-        </span>
         <div className="v-footer__arcs" aria-hidden="true">
           <ConcentricArcs variant="footer" />
         </div>
 
         <div className="v-container v-footer__inner">
-          {/* Upper Conversion Banner */}
-          <div className="v-footer__hero">
-            <div className="v-footer__brand-sig">
-              <img src={zMark} alt="" width="24" height="24" decoding="async" />
-              <span>ZENITH SOFTWORKS</span>
-              <ZenithPixelCluster />
+          {/* Upper Split Conversion Stage + Interactive Sculptural Zenith Z Emblem */}
+          <div className="v-footer__stage">
+            <div className="v-footer__hero">
+              <div className="v-footer__brand-sig">
+                <img
+                  src={zMark}
+                  alt=""
+                  width="36"
+                  height="36"
+                  decoding="async"
+                  className="v-footer__sig-mark"
+                />
+                <span>ZENITH SOFTWORKS</span>
+                <ZenithPixelCluster />
+              </div>
+              <h2 className="v-footer__headline">
+                {pathname.startsWith("/student-project")
+                  ? "Build an Academic Project You Actually Understand."
+                  : "Build a Digital Product Worth Remembering."}
+              </h2>
+              <div className="v-footer__actions">
+                <VaultButton to="/projects/" variant="dark">
+                  Explore Portfolio
+                </VaultButton>
+                <VaultButton to={action.href} variant="primary">
+                  {action.label}
+                </VaultButton>
+              </div>
+              <p className="v-footer__tagline">
+                The internet has enough forgettable websites. Give your product
+                clarity, speed, and engineering craft.
+              </p>
             </div>
-            <h2 className="v-footer__headline">
-              {pathname.startsWith("/student-project")
-                ? "Build an Academic Project You Actually Understand."
-                : "Build a Digital Product Worth Remembering."}
-            </h2>
-            <div className="v-footer__actions">
-              <VaultButton to="/projects/" variant="dark">
-                Explore Portfolio
-              </VaultButton>
-              <VaultButton to={action.href} variant="primary">
-                {action.label}
-              </VaultButton>
+
+            {/* Interactive 3D Pointer-Reactive Zenith Z Logo Emblem (click to return top) */}
+            <div className="v-footer__emblem-wrap">
+              <button
+                ref={footerEmblemRef}
+                type="button"
+                className="v-footer__emblem"
+                data-cursor="TOP"
+                aria-label="Zenith Softworks emblem — scroll back to top"
+                onPointerMove={handleEmblemMove}
+                onPointerLeave={handleEmblemLeave}
+                onClick={scrollToTop}
+              >
+                <span className="v-footer__emblem-glow" aria-hidden="true" />
+                <span className="v-footer__corner v-footer__corner--tl" aria-hidden="true" />
+                <span className="v-footer__corner v-footer__corner--tr" aria-hidden="true" />
+                <span className="v-footer__corner v-footer__corner--bl" aria-hidden="true" />
+                <span className="v-footer__corner v-footer__corner--br" aria-hidden="true" />
+                <span className="v-footer__emblem-orbit" aria-hidden="true" />
+                <span className="v-footer__emblem-sparks" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+
+                <span className="v-footer__emblem-top">
+                  <span>ZENITH · MARK</span>
+                  <span>01</span>
+                </span>
+
+                <div className="v-footer__emblem-core">
+                  <img
+                    src={zMark}
+                    alt=""
+                    width="144"
+                    height="144"
+                    loading="lazy"
+                    decoding="async"
+                    className="v-footer__emblem-logo"
+                  />
+                </div>
+
+                <span className="v-footer__emblem-foot">
+                  <span>BACK TO TOP</span>
+                  <span className="v-footer__emblem-arrow" aria-hidden="true">
+                    <ArrowUp size={13} strokeWidth={2.2} />
+                  </span>
+                </span>
+              </button>
             </div>
-            <p className="v-footer__tagline">
-              The internet has enough forgettable websites. Give your product
-              clarity, speed, and engineering craft.
-            </p>
           </div>
 
           {/* Directory Matrix with Electric-Blue ■ Studio Marker */}
@@ -529,8 +634,36 @@ export default function SiteLayout({ children }) {
                   value={briefEmail}
                   onChange={(e) => setBriefEmail(e.target.value)}
                 />
-                <button type="submit">Continue</button>
+                <button type="submit">
+                  Continue <ArrowRight size={14} aria-hidden="true" />
+                </button>
               </form>
+            </div>
+          </div>
+
+          {/* Oversized Architectural Z + ZENITH. Signature Monogram Band */}
+          <div className="v-footer__monogram" aria-hidden="true">
+            <div className="v-footer__mono-lockup" translate="no">
+              <img
+                src={zMark}
+                alt=""
+                width="92"
+                height="92"
+                loading="lazy"
+                decoding="async"
+                className="v-footer__mono-logo"
+              />
+              <span className="v-footer__mono-word">
+                ZENITH<em>.</em>
+              </span>
+            </div>
+            <div className="v-footer__mono-meta">
+              <span className="v-footer__mono-pill">
+                <i /> ACCEPTING NEW BUILDS
+              </span>
+              <span className="v-footer__mono-sub">
+                WEBSITES · E-COMMERCE · CUSTOM SOFTWARE · ACADEMIC LAB
+              </span>
             </div>
           </div>
 

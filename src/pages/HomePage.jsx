@@ -1,7 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 import { Link } from "react-router";
 import {
   Check,
+  ChevronLeft,
+  ChevronRight,
   Code2,
   Compass,
   FileText,
@@ -15,6 +20,7 @@ import Faq from "@/components/ui/Faq";
 import {
   ConcentricArcs,
   ScrollManifesto,
+  SpotlightCard,
   VaultButton,
   WhyVaultShowcase,
   ZenithPixelCluster,
@@ -350,35 +356,142 @@ export default function HomePage() {
   const [trackMode, setTrackMode] = useState("business");
   const [dotBurstCount, setDotBurstCount] = useState(0);
   const [pillStyle, setPillStyle] = useState({ left: 5, width: 102 });
+  const [trackPillStyle, setTrackPillStyle] = useState({ left: 4, width: 96 });
+  const [processProgress, setProcessProgress] = useState(0);
+  const [exploreSlideIdx, setExploreSlideIdx] = useState(0);
   const heroRef = useRef(null);
   const dotRef = useRef(null);
   const tabListRef = useRef(null);
+  const exploreGridRef = useRef(null);
+  const trackToggleRef = useRef(null);
+  const tracksGridRef = useRef(null);
   const pillarSectionRef = useRef(null);
   const pillarTrackRef = useRef(null);
 
-  // Measure sliding white tab pill in #explore
+  // Measure sliding white tab pill in #explore + crisp Anime.js card cascade
   useEffect(() => {
-    const list = tabListRef.current;
-    if (!list) return;
-    const activeBtn = list.querySelector('[aria-selected="true"]');
-    if (activeBtn) {
-      setPillStyle({
-        left: activeBtn.offsetLeft,
-        width: activeBtn.offsetWidth,
+    const syncPill = () => {
+      const list = tabListRef.current;
+      if (!list) return;
+      const activeBtn = list.querySelector('[aria-selected="true"]');
+      if (activeBtn) {
+        setPillStyle({
+          left: activeBtn.offsetLeft,
+          width: activeBtn.offsetWidth,
+        });
+      }
+    };
+
+    syncPill();
+    window.addEventListener("resize", syncPill, { passive: true });
+
+    const grid = exploreGridRef.current;
+    if (grid) {
+      grid.scrollTo({ left: 0, behavior: "instant" });
+      setExploreSlideIdx(0);
+    }
+
+    if (
+      grid &&
+      typeof window !== "undefined" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      import("animejs").then(({ animate, stagger }) => {
+        const cards = grid.querySelectorAll(".v-explore-card");
+        if (cards.length) {
+          animate(cards, {
+            translateY: [18, 0],
+            opacity: [0, 1],
+            duration: 520,
+            delay: stagger(65),
+            ease: "outExpo",
+          });
+        }
       });
     }
+
+    return () => window.removeEventListener("resize", syncPill);
   }, [exploreTab]);
 
-  // Subtle pointer-reactive parallax on Hero concentric arcs
+  // Mobile vertical scroll-filling spine progress for #process (< 1024px)
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const section = pillarSectionRef.current;
+    if (!section) return undefined;
+
+    let rafId = 0;
+    const updateMobileSpine = () => {
+      rafId = 0;
+      if (window.innerWidth >= 1024) return;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const total = Math.max(1, rect.height - vh * 0.45);
+      const progressed = Math.min(1, Math.max(0, (vh * 0.55 - rect.top) / total));
+      setProcessProgress(progressed);
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateMobileSpine);
+    };
+
+    updateMobileSpine();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  // Measure sliding active pill in #tracks + smooth card refresh
+  useEffect(() => {
+    const group = trackToggleRef.current;
+    if (group) {
+      const activeBtn = group.querySelector('[aria-checked="true"]');
+      if (activeBtn) {
+        setTrackPillStyle({
+          left: activeBtn.offsetLeft,
+          width: activeBtn.offsetWidth,
+        });
+      }
+    }
+
+    const grid = tracksGridRef.current;
+    if (
+      grid &&
+      typeof window !== "undefined" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      import("animejs").then(({ animate, stagger }) => {
+        const tiers = grid.querySelectorAll(".v-tier__list li");
+        if (tiers.length) {
+          animate(tiers, {
+            translateX: [-10, 0],
+            opacity: [0.25, 1],
+            duration: 420,
+            delay: stagger(28),
+            ease: "outExpo",
+          });
+        }
+      });
+    }
+  }, [trackMode]);
+
+  // Subtle pointer-reactive parallax on Hero concentric arcs + dot-grid aura
   const handleHeroMove = (e) => {
     const el = heroRef.current;
     if (!el || typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = el.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width - 0.5;
-    const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    el.style.setProperty("--arc-x", `${(nx * -26).toFixed(1)}px`);
-    el.style.setProperty("--arc-y", `${(ny * -18).toFixed(1)}px`);
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+    const nx = px / rect.width - 0.5;
+    const ny = py / rect.height - 0.5;
+    el.style.setProperty("--hx", `${px.toFixed(1)}px`);
+    el.style.setProperty("--hy", `${py.toFixed(1)}px`);
+    el.style.setProperty("--arc-x", `${(nx * -30).toFixed(1)}px`);
+    el.style.setProperty("--arc-y", `${(ny * -20).toFixed(1)}px`);
   };
 
   // Interactive Zenith pixel-burst easter egg on clicking the glowing period!
@@ -407,7 +520,8 @@ export default function HomePage() {
   };
 
   // GSAP horizontal scroll-scrubbed pillar track on desktop (exact vault.hyperiux.com #uikit-section)
-  useEffect(() => {
+  // Uses useIsomorphicLayoutEffect so ScrollTrigger pin-spacer cleanup runs synchronously before React unmounts DOM nodes.
+  useIsomorphicLayoutEffect(() => {
     const section = pillarSectionRef.current;
     const track = pillarTrackRef.current;
     if (!section || !track || typeof window === "undefined") return undefined;
@@ -436,10 +550,11 @@ export default function HomePage() {
               trigger: section,
               start: "top top",
               end: () => `+=${Math.max(900, getDistance() * 1.15)}`,
-              scrub: 0.7,
+              scrub: 0.75,
               pin: true,
               invalidateOnRefresh: true,
               anticipatePin: 1,
+              onUpdate: (self) => setProcessProgress(self.progress),
             },
           });
         }, section);
@@ -454,6 +569,36 @@ export default function HomePage() {
 
   const currentExploreCards = EXPLORE_CARDS[exploreTab] || EXPLORE_CARDS.all;
   const activeTracks = TRACK_MODES[trackMode];
+  const activeStageIndex = Math.min(4, Math.floor(processProgress * 4.99));
+
+  const handleExploreScroll = () => {
+    const grid = exploreGridRef.current;
+    if (!grid || typeof window === "undefined" || window.innerWidth >= 820) return;
+    const slides = grid.querySelectorAll(".v-explore-card");
+    if (!slides.length) return;
+    const stepW = slides[0].offsetWidth || 1;
+    const idx = Math.min(
+      slides.length - 1,
+      Math.max(0, Math.round(grid.scrollLeft / stepW))
+    );
+    setExploreSlideIdx((prev) => (prev === idx ? prev : idx));
+  };
+
+  const stepExploreSlide = (delta) => {
+    const grid = exploreGridRef.current;
+    if (!grid) return;
+    const slides = grid.querySelectorAll(".v-explore-card");
+    if (!slides.length) return;
+    const nextIdx = Math.min(
+      slides.length - 1,
+      Math.max(0, exploreSlideIdx + delta)
+    );
+    const target = slides[nextIdx];
+    if (target) {
+      grid.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+      setExploreSlideIdx(nextIdx);
+    }
+  };
 
   return (
     <>
@@ -467,6 +612,7 @@ export default function HomePage() {
         aria-labelledby="home-hero-title"
         onPointerMove={handleHeroMove}
       >
+        <div className="v-hero__aura" aria-hidden="true" />
         <div className="v-hero__bg" aria-hidden="true">
           <ConcentricArcs variant="hero" />
         </div>
@@ -474,47 +620,53 @@ export default function HomePage() {
         <div className="v-container v-hero__content">
           <div className="v-hero__row">
             <div className="v-hero__left">
-              <div className="v-hero__sig">
+              <div className="v-hero__sig" data-hero-fade>
                 <img
                   src={zMark}
                   alt=""
                   width="22"
                   height="22"
-                  decoding="async"
+                  loading="eager"
+                  decoding="sync"
                 />
                 <span>ZENITH SOFTWORKS · INDEPENDENT TECHNOLOGY STUDIO</span>
                 <ZenithPixelCluster />
               </div>
               <h1 id="home-hero-title" className="v-display">
-                Ideas Into Digital
-                <br />
-                Products Built
-                <br />
-                With{" "}
-                <span className="v-grad-text">Purpose</span>
-                <button
-                  ref={dotRef}
-                  type="button"
-                  className="v-hero__dot-btn"
-                  aria-label="Trigger Zenith pixel spark"
-                  title={
-                    dotBurstCount
-                      ? `Zenith craft spark ×${dotBurstCount}`
-                      : "Click for a Zenith spark"
-                  }
-                  onClick={triggerPixelBurst}
-                >
-                  .
-                  <span className="v-burst-layer" aria-hidden="true">
-                    {Array.from({ length: 8 }).map((_, i) => (
-                      <i className="v-burst-px" key={i} />
-                    ))}
+                <span className="v-line-mask">
+                  <span data-hero-line>Ideas Into Digital</span>
+                </span>
+                <span className="v-line-mask">
+                  <span data-hero-line>Products Built</span>
+                </span>
+                <span className="v-line-mask">
+                  <span data-hero-line>
+                    With <span className="v-grad-text">Purpose</span>
+                    <button
+                      ref={dotRef}
+                      type="button"
+                      className="v-hero__dot-btn"
+                      aria-label="Trigger Zenith pixel spark"
+                      title={
+                        dotBurstCount
+                          ? `Zenith craft spark ×${dotBurstCount}`
+                          : "Click for a Zenith spark"
+                      }
+                      onClick={triggerPixelBurst}
+                    >
+                      .
+                      <span className="v-burst-layer" aria-hidden="true">
+                        {Array.from({ length: 8 }).map((_, i) => (
+                          <i className="v-burst-px" key={i} />
+                        ))}
+                      </span>
+                    </button>
                   </span>
-                </button>
+                </span>
               </h1>
             </div>
 
-            <div className="v-hero__right">
+            <div className="v-hero__right" data-hero-fade>
               <p className="v-hero__lede">
                 Zenith Softworks designs and engineers websites, e-commerce
                 platforms, and custom web software for teams that care about
@@ -563,7 +715,7 @@ export default function HomePage() {
       >
         <div className="v-container">
           <div className="v-center-head">
-            <h2 id="standards-title" className="v-h1">
+            <h2 id="standards-title" className="v-h1" data-reveal="heading">
               Great Software Is <span className="v-grad-text">Harder</span> Than
               It Looks
             </h2>
@@ -574,7 +726,11 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="v-risks__table" role="list" aria-label="Common web software risks and how Zenith prevents them">
+          <div
+            className="v-risks__table"
+            role="list"
+            aria-label="Common web software risks and how Zenith prevents them"
+          >
             <div className="v-risks__cols" aria-hidden="true">
               <span>The Risks</span>
               <span>What Zenith Fixes</span>
@@ -602,28 +758,53 @@ export default function HomePage() {
       </section>
 
       {/* 05 — PINNED HORIZONTAL PROCESS TRACK (5 Staggered Cards with Electric-Blue Top Bars) */}
-      <section
-        ref={pillarSectionRef}
-        className="v-section v-section--dark v-pillars"
-        id="process"
-        aria-labelledby="process-title"
-      >
+      <div className="v-pillars-shell">
+        <section
+          ref={pillarSectionRef}
+          className="v-section v-section--dark v-pillars"
+          id="process"
+          aria-labelledby="process-title"
+        >
         <div className="v-pillars__viewport">
           <div className="v-container v-pillars__head">
-            <span className="v-eyebrow">
-              <i aria-hidden="true" /> How Zenith Builds
-            </span>
-            <h2 id="process-title" className="v-h2">
-              Five disciplined stages from discovery to handover.
-            </h2>
+            <div className="v-pillars__head-top">
+              <div>
+                <span className="v-eyebrow">
+                  <i aria-hidden="true" /> How Zenith Builds
+                </span>
+                <h2 id="process-title" className="v-h2" style={{ marginTop: 10 }}>
+                  Five disciplined stages from discovery to handover.
+                </h2>
+              </div>
+
+              <div className="v-pillars__prog" aria-hidden="true">
+                <span className="v-pillars__prog-num">
+                  0{Math.min(5, Math.floor(processProgress * 4.99) + 1)}
+                </span>
+                <div className="v-pillars__prog-bar">
+                  <i style={{ width: `${Math.max(20, processProgress * 100)}%` }} />
+                </div>
+                <span className="v-pillars__prog-total">05</span>
+              </div>
+            </div>
           </div>
 
           <div ref={pillarTrackRef} className="v-pillars__track">
+            <span className="v-pillars__spine" aria-hidden="true">
+              <i
+                style={{
+                  transform: `scaleY(${Math.max(0.08, processProgress)})`,
+                }}
+              />
+            </span>
             {PILLAR_CARDS.map((card, idx) => {
               const Icon = card.Icon;
+              const isReached = idx <= activeStageIndex;
               return (
-                <article
-                  className={`v-pillar-card v-pillar-card--s${idx}`}
+                <SpotlightCard
+                  as="article"
+                  tilt
+                  className={`v-pillar-card v-pillar-card--s${idx}${isReached ? " is-reached" : ""}`}
                   key={card.num}
                 >
                   <div className="v-pillar-card__bar" aria-hidden="true" />
@@ -637,12 +818,13 @@ export default function HomePage() {
                     <h3 className="v-pillar-card__title">{card.title}</h3>
                   </div>
                   <p className="v-pillar-card__desc">{card.desc}</p>
-                </article>
+                </SpotlightCard>
               );
             })}
           </div>
         </div>
-      </section>
+        </section>
+      </div>
 
       {/* 06 — INTERACTIVE CAPABILITIES & WORK EXPLORER (2x2 Horizontal Split Dark Grid) */}
       <section
@@ -652,7 +834,7 @@ export default function HomePage() {
       >
         <div className="v-container">
           <div className="v-center-head">
-            <h2 id="explore-title" className="v-h1">
+            <h2 id="explore-title" className="v-h1" data-reveal="heading">
               Explore Capabilities &amp;{" "}
               <span className="v-grad-text">Digital Systems.</span>
             </h2>
@@ -693,15 +875,24 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 2x2 Horizontal Split Cards */}
-          <div className="v-explore__grid">
-            {currentExploreCards.map((item) => (
-              <article
+          {/* 2x2 Desktop Split Grid · Edge-to-Edge Swipe Editorial Filmstrip on Mobile */}
+          <div
+            ref={exploreGridRef}
+            className="v-explore__grid"
+            onScroll={handleExploreScroll}
+          >
+            {currentExploreCards.map((item, idx) => (
+              <SpotlightCard
+                as="article"
+                tilt
                 className="v-explore-card"
                 key={`${exploreTab}-${item.title}`}
                 data-cursor="EXPLORE"
               >
                 <div className="v-explore-card__media">
+                  <span className="v-explore-card__idx" aria-hidden="true">
+                    0{idx + 1}
+                  </span>
                   <img
                     src={item.image}
                     alt={item.alt}
@@ -720,8 +911,40 @@ export default function HomePage() {
                     Explore
                   </Link>
                 </div>
-              </article>
+              </SpotlightCard>
             ))}
+          </div>
+
+          {/* Mobile-Only Editorial Filmstrip Progress + Stepper HUD */}
+          <div className="v-explore__mob-hud" aria-label="Slide controls">
+            <span className="v-explore__mob-count">
+              0{exploreSlideIdx + 1} / 0{currentExploreCards.length}
+            </span>
+            <div className="v-explore__mob-bar" aria-hidden="true">
+              <i
+                style={{
+                  width: `${((exploreSlideIdx + 1) / currentExploreCards.length) * 100}%`,
+                }}
+              />
+            </div>
+            <div className="v-explore__mob-arrows">
+              <button
+                type="button"
+                aria-label="Previous capability slide"
+                disabled={exploreSlideIdx === 0}
+                onClick={() => stepExploreSlide(-1)}
+              >
+                <ChevronLeft size={16} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next capability slide"
+                disabled={exploreSlideIdx >= currentExploreCards.length - 1}
+                onClick={() => stepExploreSlide(1)}
+              >
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
           <div className="v-explore__foot">
@@ -740,17 +963,26 @@ export default function HomePage() {
       >
         <div className="v-container">
           <div className="v-tracks__head">
-            <h2 id="tracks-title" className="v-h1">
+            <h2 id="tracks-title" className="v-h1" data-reveal="heading">
               Focused Tracks.
               <br />
               <span className="v-grad-text">Written Scope.</span>
             </h2>
 
             <div
+              ref={trackToggleRef}
               className="v-track-toggle"
               role="radiogroup"
               aria-label="Select engagement track"
             >
+              <span
+                className="v-track-toggle__pill"
+                aria-hidden="true"
+                style={{
+                  transform: `translateX(${trackPillStyle.left - 4}px)`,
+                  width: `${trackPillStyle.width}px`,
+                }}
+              />
               <button
                 type="button"
                 role="radio"
@@ -773,9 +1005,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="v-tracks__grid">
+          <div ref={tracksGridRef} className="v-tracks__grid" data-reveal="stagger">
             {/* Left Crisp White Card */}
-            <article className="v-tier v-tier--light">
+            <SpotlightCard as="article" className="v-tier v-tier--light">
               <div className="v-tier__top">
                 <h3>{activeTracks.left.name}</h3>
                 <p className="v-tier__sub">{activeTracks.left.subtitle}</p>
@@ -804,10 +1036,10 @@ export default function HomePage() {
                   {activeTracks.left.ctaLabel}
                 </VaultButton>
               </div>
-            </article>
+            </SpotlightCard>
 
             {/* Right High-Contrast Dark #111 Card */}
-            <article className="v-tier v-tier--dark">
+            <SpotlightCard as="article" className="v-tier v-tier--dark">
               <span className="v-tier__corner-tag">
                 {activeTracks.right.tag}
               </span>
@@ -837,7 +1069,7 @@ export default function HomePage() {
                 </VaultButton>
                 <p className="v-tier__note">{activeTracks.right.note}</p>
               </div>
-            </article>
+            </SpotlightCard>
           </div>
 
           {/* 4-Item Inline Electric-Blue Trust Strip */}
