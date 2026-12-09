@@ -380,9 +380,13 @@ export default function WorkPage() {
               {filteredProjects.map((project, idx) => {
                 const isWebsite = project.kind === "website";
                 return (
+                  <div
+                    className="pf-stack-slot"
+                    key={project.id}
+                    style={{ "--stack-index": idx }}
+                  >
                   <SpotlightCard
                     as="article"
-                    key={project.id}
                     className={`pf-card${idx === 0 && filteredProjects.length > 2 ? " pf-card--featured" : ""}`}
                   >
                     {/* Clickable Screenshot / Visual Frame */}
@@ -558,6 +562,7 @@ export default function WorkPage() {
                       </div>
                     </div>
                   </SpotlightCard>
+                  </div>
                 );
               })}
             </div>

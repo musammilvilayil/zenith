@@ -4676,3 +4676,45 @@ textarea.input {
   .zenith-outcomes__item,
   .zenith-outcomes__mark { transition: none; }
 }
+
+
+/* Portfolio showcase — pinned overlapping project cards */
+.pf-grid {
+  display: block;
+}
+.pf-stack-slot {
+  position: relative;
+  min-width: 0;
+  min-height: min(88vh, 820px);
+  padding-bottom: clamp(28px, 5vh, 64px);
+}
+.pf-stack-slot:last-child {
+  min-height: auto;
+  padding-bottom: 0;
+}
+.pf-stack-slot > .pf-card {
+  position: sticky;
+  top: calc(92px + (var(--stack-index, 0) * 13px));
+  z-index: calc(1 + var(--stack-index, 0));
+  transform-origin: center top;
+  will-change: transform;
+  box-shadow: 0 22px 65px rgba(10, 13, 20, 0.12);
+}
+.pf-stack-slot > .pf-card:hover {
+  transform: translateY(-3px);
+}
+@media (max-width: 760px) {
+  .pf-stack-slot {
+    min-height: 82vh;
+    padding-bottom: 24px;
+  }
+  .pf-stack-slot > .pf-card {
+    top: calc(76px + (var(--stack-index, 0) * 9px));
+    border-radius: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-stack-slot > .pf-card {
+    will-change: auto;
+  }
+}
