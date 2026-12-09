@@ -103,6 +103,49 @@ export default function HomePage() {
       {/* 01 — MONUMENTAL AWWWARDS / GODLY EDITORIAL HERO */}
       <EditorialHero />
 
+      {/* NEW — BUSINESS OUTCOMES: GROWXPACE-INSPIRED, ZENITH-NATIVE */}
+      <section className="section zenith-outcomes" id="outcomes" aria-labelledby="outcomes-title">
+        <div className="wrap">
+          <div className="zenith-outcomes__intro">
+            <p className="kicker">What we help you achieve</p>
+            <h2 id="outcomes-title" className="h2">
+              Technology built around <em className="em-blue">your next move.</em>
+            </h2>
+            <p className="lede">
+              The right digital tools do more than look good. They help your business
+              reach people, work smarter and grow with confidence.
+            </p>
+          </div>
+          <div className="zenith-outcomes__list">
+            <article className="zenith-outcomes__item">
+              <span className="zenith-outcomes__number">01</span>
+              <div><h3>Build a stronger digital presence</h3><p>Make your business easier to discover, understand and trust online.</p></div>
+              <span className="zenith-outcomes__mark" aria-hidden="true">↗</span>
+            </article>
+            <article className="zenith-outcomes__item">
+              <span className="zenith-outcomes__number">02</span>
+              <div><h3>Turn attention into enquiries</h3><p>Create clear, useful experiences that guide visitors towards taking action.</p></div>
+              <span className="zenith-outcomes__mark" aria-hidden="true">↗</span>
+            </article>
+            <article className="zenith-outcomes__item">
+              <span className="zenith-outcomes__number">03</span>
+              <div><h3>Make everyday work simpler</h3><p>Reduce repetitive tasks with connected workflows and custom business tools.</p></div>
+              <span className="zenith-outcomes__mark" aria-hidden="true">↗</span>
+            </article>
+            <article className="zenith-outcomes__item">
+              <span className="zenith-outcomes__number">04</span>
+              <div><h3>Grow without outgrowing your systems</h3><p>Build flexible foundations that can adapt as your team and operations expand.</p></div>
+              <span className="zenith-outcomes__mark" aria-hidden="true">↗</span>
+            </article>
+            <article className="zenith-outcomes__item">
+              <span className="zenith-outcomes__number">05</span>
+              <div><h3>Move forward with clarity</h3><p>Bring your ideas, information and customer journey into one purposeful digital experience.</p></div>
+              <span className="zenith-outcomes__mark" aria-hidden="true">↗</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
       {/* 02 — SERVICES: 4 VIBRANT BLACK & #0066FF SPOTLIGHT CARDS */}
       <section className="section" id="services" aria-labelledby="services-title">
         <div className="wrap">
