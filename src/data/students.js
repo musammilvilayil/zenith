@@ -13,7 +13,7 @@ export const STUDENT_AREAS = [
   ["Python applications", "Automation, backend development, data processing and suitable ML workflows."],
   ["AI and machine learning", "Dataset preparation, model evaluation and application integration where feasible."],
   ["Full-stack web applications", "Frontend, backend, APIs, authentication and database integration."],
-  ["Database applications", "Structured data storage, retrieval, user management and reporting."],
+  ["Hardware & IoT systems", "Connected sensor prototypes, microcontroller setups and companion monitoring dashboards."],
 ];
 
 export const STUDENT_PROCESS = [
@@ -28,9 +28,10 @@ export const STUDENT_PROCESS = [
 export const STUDENT_FAQS = [
   ["Do you support BCA final-year projects?", "Yes. We discuss BCA project requirements involving web applications, Python, databases and other suitable software topics. The scope is agreed after reviewing your course requirements."],
   ["Can you help with BTech and MCA projects?", "Yes. We review relevant computer science and IT project briefs, technical depth, available data and timelines before confirming feasibility."],
+  ["How is a student project scoped?", "Every project is scoped individually based on your course requirements, topic complexity, hardware or software components, documentation needs and submission deadline."],
   ["Which technologies can be used?", "Depending on the project, options may include React, Node.js, Express, Python, REST APIs, PostgreSQL, MySQL and suitable AI or machine-learning libraries."],
   ["Will I understand the source code?", "The agreed handover can include code walkthroughs and explanations of the architecture, modules and implementation. Students are expected to participate and understand their work."],
-  ["Do you work with students outside Kollam?", "Yes. Project discussions and delivery can be handled remotely across Kerala and India. In-person discussions within Kerala may be arranged where feasible."],
+  ["Do you work with students remotely?", "Yes. Project discussions, milestone demos, documentation reviews and viva walkthroughs are handled smoothly online."],
 ];
 
 export const STUDENT_DELIVERABLES = [

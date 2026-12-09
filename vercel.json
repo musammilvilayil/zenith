@@ -281,6 +281,16 @@
       "source": "/insights/:id/",
       "destination": "/resources/:id/",
       "permanent": true
+    },
+    {
+      "source": "/portfolio/",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/resources/",
+      "permanent": true
     }
   ]
 }

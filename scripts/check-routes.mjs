@@ -49,6 +49,12 @@ const requiredImages = [
   "src/assets/images/work-she-shield.webp",
   "src/assets/images/work-projexify.webp",
   "src/assets/images/student-lab.webp",
+  "src/assets/images/site-mama-coco.webp",
+  "src/assets/images/site-poonkavanam.webp",
+  "src/assets/images/site-aishwariyam-jewellery.webp",
+  "src/assets/images/site-vilayil-gardens.webp",
+  "src/assets/images/site-growxpace.webp",
+  "src/assets/images/hero-architecture.webp",
 ];
 
 for (const img of requiredImages) {

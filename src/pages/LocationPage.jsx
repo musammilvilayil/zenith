@@ -8,7 +8,13 @@ import ServiceGlyph from "@/components/ui/ServiceGlyph";
 import LOCATIONS from "@/data/locations";
 import { BUSINESS_OVERVIEW } from "@/data/business";
 
-const CITY = { kollam: "Kollam", karunagappally: "Karunagappally", kochi: "Kochi", trivandrum: "Trivandrum", calicut: "Calicut" };
+const CITY = {
+  kollam: "Kollam",
+  karunagappally: "Karunagappally",
+  kochi: "Kochi",
+  trivandrum: "Trivandrum",
+  calicut: "Calicut",
+};
 
 export default function LocationPage({ location }) {
   const page = LOCATIONS[location];
@@ -17,76 +23,141 @@ export default function LocationPage({ location }) {
     <>
       <PageHead />
       <PageHero
+        kicker={page.eyebrow}
         crumb={CITY[location]}
         title={page.title}
         description={page.intro}
-        actions={<><Link to="/contact/" className="btn btn--red">Get a free estimate <ArrowRight size={18} aria-hidden="true" /></Link><Link to="/projects/" className="tlink">See our client work <ArrowUpRight size={17} aria-hidden="true" /></Link></>}
+        actions={
+          <>
+            <Link to="/contact/?type=business" className="btn btn--accent">
+              Start a Project <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <Link to="/projects/" className="tlink">
+              Explore our portfolio <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </>
+        }
         meta="Based in Kollam, Kerala · Remote delivery across India"
       />
 
-      <section className="section" aria-labelledby="local-title">
+      <section className="section section--deep" aria-labelledby="local-title">
         <div className="wrap cols cols--5-7">
           <div>
-            <h2 id="local-title" className="h2">{page.heading}</h2>
-            <p className="lede" style={{ marginTop: 18 }}>{page.body}</p>
-            <p className="muted" style={{ marginTop: 14 }}>{page.note}</p>
+            <p className="kicker">Local &amp; remote support</p>
+            <h2 id="local-title" className="h2" style={{ marginTop: 14 }}>
+              {page.heading}
+            </h2>
+            <p className="lede" style={{ marginTop: 18 }}>
+              {page.body}
+            </p>
+            <p className="muted" style={{ marginTop: 14 }}>
+              {page.note}
+            </p>
           </div>
           <ul className="list-grid list-grid--2">
-            {page.points.map((point) => <li key={point}>{point}</li>)}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section section--deep" aria-labelledby="projects-title">
-        <div className="wrap">
-          <div className="section-head"><h2 id="projects-title" className="h2">{page.projectsHeading}</h2></div>
-          <ul className="notes notes--2 notes--plain">
-            {page.projects.map(([title, text]) => (
-              <li key={title}><div><h3>{title}</h3><p>{text}</p></div></li>
+            {page.points.map((point) => (
+              <li key={point}>{point}</li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="process-title">
+      <section className="section section--rule" aria-labelledby="projects-title">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">Typical builds</p>
+            <h2 id="projects-title" className="h2" style={{ marginTop: 12 }}>
+              {page.projectsHeading}
+            </h2>
+          </div>
+          <ul className="notes notes--2 notes--plain">
+            {page.projects.map(([title, text]) => (
+              <li key={title}>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section
+        className="section section--deep section--rule"
+        aria-labelledby="process-title"
+      >
         <div className="wrap cols cols--2">
           <div>
-            <h2 id="process-title" className="h2">{page.processHeading}</h2>
+            <p className="kicker">Delivery flow</p>
+            <h2 id="process-title" className="h2" style={{ marginTop: 12 }}>
+              {page.processHeading}
+            </h2>
             <ol className="notes" style={{ marginTop: 28 }}>
               {page.process.map((step, i) => (
                 <li key={step}>
-                  <span className="balloon" aria-hidden="true">{i + 1}</span>
-                  <p style={{ marginTop: 3, color: "var(--ink)" }}>{step}</p>
+                  <span className="balloon" aria-hidden="true">
+                    0{i + 1}
+                  </span>
+                  <p style={{ marginTop: 3, color: "var(--dark-ink)" }}>{step}</p>
                 </li>
               ))}
             </ol>
           </div>
           <div>
-            <h2 className="h2">Questions we hear in {CITY[location]}</h2>
-            <div style={{ marginTop: 28 }}><Faq items={page.faqs} /></div>
+            <p className="kicker">Local FAQ</p>
+            <h2 className="h2" style={{ marginTop: 12 }}>
+              Questions we hear in {CITY[location]}
+            </h2>
+            <div style={{ marginTop: 28 }}>
+              <Faq items={page.faqs} />
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="section section--deep section--rule" aria-labelledby="services-title">
+      <section
+        className="section section--rule"
+        aria-labelledby="services-title"
+      >
         <div className="wrap">
-          <div className="section-head"><h2 id="services-title" className="h2">Development services</h2></div>
+          <div className="section-head">
+            <p className="kicker">Capabilities</p>
+            <h2 id="services-title" className="h2" style={{ marginTop: 12 }}>
+              Development services
+            </h2>
+          </div>
           <div className="schedule">
             {BUSINESS_OVERVIEW.map((item) => (
               <article className="schedule__row schedule__row--3" key={item.slug}>
-                <div className="schedule__mark"><ServiceGlyph name={item.slug} /></div>
+                <div className="schedule__mark">
+                  <ServiceGlyph name={item.slug} />
+                </div>
                 <div className="schedule__title">
-                  <h3><Link to={`/business/${item.slug}/`}>{item.title}</Link></h3>
+                  <h3>
+                    <Link to={`/business/${item.slug}/`}>{item.title}</Link>
+                  </h3>
                   <p>{item.desc}</p>
                 </div>
-                <Link to={`/business/${item.slug}/`} className="tlink schedule__link">See {item.short} <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                <Link
+                  to={`/business/${item.slug}/`}
+                  className="tlink schedule__link"
+                >
+                  Explore {item.short}{" "}
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </Link>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <CtaBanner title="Planning a website or software project?" />
+      <CtaBanner
+        kicker={`Serving ${CITY[location]} & Kerala`}
+        title="Planning a website or software project?"
+        primaryLabel="Start a Project"
+        primaryHref="/contact/?type=business"
+      />
     </>
   );
 }

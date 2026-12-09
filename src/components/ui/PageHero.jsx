@@ -1,25 +1,41 @@
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 
-/**
- * Shared high-contrast page intro with optional supporting content.
- */
-export default function PageHero({ title, description, actions, aside, crumb, meta, children }) {
+/** Shared full-width edge-to-edge Electric-Sky page hero band. */
+export default function PageHero({
+  kicker,
+  title,
+  description,
+  actions,
+  aside,
+  crumb,
+  meta,
+  children,
+}) {
   return (
     <section className="page-hero" aria-labelledby="page-title">
-      <div className="wrap">
-        <div className="page-hero__inner">
-          <Breadcrumbs current={crumb} />
-          <div className={"page-hero__body" + (aside ? " page-hero__body--aside" : "")}>
-            <div>
-              <h1 id="page-title" className="h1">{title}</h1>
-              {description && <p className="lede">{description}</p>}
-              {actions && <div className="actions">{actions}</div>}
-              {children}
-            </div>
-            {aside && <div>{aside}</div>}
+      <div className="wrap page-hero__inner">
+        <Breadcrumbs current={crumb} />
+        <div
+          className={
+            "page-hero__body" + (aside ? " page-hero__body--aside" : "")
+          }
+        >
+          <div>
+            {kicker && (
+              <p className="eyebrow-dash" style={{ marginBottom: 14 }}>
+                {kicker}
+              </p>
+            )}
+            <h1 id="page-title" className="h1">
+              {title}
+            </h1>
+            {description && <p className="lede">{description}</p>}
+            {actions && <div className="actions">{actions}</div>}
+            {children}
           </div>
-          {meta && <p className="page-hero__meta">{meta}</p>}
+          {aside && <div>{aside}</div>}
         </div>
+        {meta && <p className="page-hero__meta">{meta}</p>}
       </div>
     </section>
   );

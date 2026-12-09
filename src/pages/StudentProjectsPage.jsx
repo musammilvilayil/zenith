@@ -128,13 +128,14 @@ export default function StudentProjectsPage({ sustainabilityMode = false }) {
     <>
       <PageHead />
       <PageHero
+        kicker={sustainabilityMode ? "Green Tech & Sustainability Ideas" : "Student Project Ideas Library"}
         crumb={sustainabilityMode ? "Sustainability" : undefined}
         title={sustainabilityMode ? "Sustainability and green tech project ideas" : "Build a project you can explain, demonstrate and extend"}
         description={sustainabilityMode
           ? "70 concise project directions across smart energy, water conservation, circular economy, sustainable agriculture, climate intelligence, electric mobility and green buildings."
           : "500 structured final-year project directions across software, AI, analytics, IoT, cloud engineering, cybersecurity, mobile systems and green technology."}
         actions={<>
-          <a href="#idea-library" className="btn btn--red">{sustainabilityMode ? "Browse 70 ideas" : "Browse project ideas"} <ArrowRight size={18} aria-hidden="true" /></a>
+          <a href="#idea-library" className="btn btn--accent">{sustainabilityMode ? "Browse 70 ideas" : "Browse project ideas"} <ArrowRight size={18} aria-hidden="true" /></a>
           {sustainabilityMode
             ? <Link to="/student-project-ideas/" className="tlink">All 500 project ideas <ArrowUpRight size={17} aria-hidden="true" /></Link>
             : <Link to="/student-project-ideas/sustainability/" className="tlink">70 sustainability ideas <ArrowUpRight size={17} aria-hidden="true" /></Link>}
@@ -273,7 +274,7 @@ export default function StudentProjectsPage({ sustainabilityMode = false }) {
                       <div><dt>Course</dt><dd>{idea.course}</dd></div>
                       <div><dt>Technology</dt><dd>{idea.technology}</dd></div>
                     </dl>
-                    <div style={{ alignSelf: "end" }}><Link to={abstractHref(idea.name)} className="btn btn--red btn--sm">Request the full abstract <ArrowRight size={16} aria-hidden="true" /></Link></div>
+                    <div style={{ alignSelf: "end" }}><Link to={abstractHref(idea.name)} className="btn btn--accent btn--sm">Request the full abstract <ArrowRight size={16} aria-hidden="true" /></Link></div>
                   </div>
                 </details>
               ))}

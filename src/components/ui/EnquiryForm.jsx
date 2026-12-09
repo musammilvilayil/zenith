@@ -146,7 +146,6 @@ export default function EnquiryForm({ mode = "business" }) {
             <Field label="Service required"><select className="input" name="service" required value={form.service} onChange={update("service")}><option value="">Choose a service</option>{BUSINESS_SERVICES.map((x) => <option key={x}>{x}</option>)}</select></Field>
             <Field label="Existing website" optional><input className="input" name="portfolio" type="url" placeholder="https://…" value={form.portfolio} onChange={update("portfolio")} /></Field>
             <Field label="Expected timeline" optional><select className="input" name="timeline" value={form.timeline} onChange={update("timeline")}><option value="">Choose if known</option><option>As soon as practical</option><option>Within 1 month</option><option>1–3 months</option><option>3–6 months</option><option>Flexible</option></select></Field>
-            <Field label="Estimated budget" optional><select className="input" name="budget" value={form.budget} onChange={update("budget")}><option value="">Prefer to discuss</option><option>Under ₹10,000</option><option>₹10,000–₹25,000</option><option>₹25,000–₹50,000</option><option>₹50,000–₹1,00,000</option><option>Above ₹1,00,000</option></select></Field>
           </>
         )}
 
@@ -162,7 +161,7 @@ export default function EnquiryForm({ mode = "business" }) {
             <span>I agree that Zenith Softworks may use these details to respond to my enquiry. See the <a className="inline-link" href="/privacy/">Privacy Policy</a>.</span>
           </label>
           <div className="actions">
-            <button type="submit" disabled={submitting} aria-disabled={submitting} className="btn btn--red">
+            <button type="submit" disabled={submitting} aria-disabled={submitting} className="btn btn--accent">
               {submitting ? "Sending…" : isStudent ? "Send student project enquiry" : isTalent ? "Send application" : "Send business enquiry"}
               {!submitting && <ArrowRight size={18} aria-hidden="true" />}
             </button>

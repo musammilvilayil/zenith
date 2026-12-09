@@ -3,16 +3,16 @@
 export const BUSINESS_SERVICES = {
   "website-development": {
     label: "Website development",
-    title: "Website Development Company in Kerala",
+    title: "Business Website Development",
     intro: "A professional website helps customers understand your business, explore your services and contact you with confidence. We develop responsive business websites with clear navigation, thoughtful layouts and functionality suited to your requirements.",
     description: "Professional, responsive business website development for companies and service providers across India.",
     items: ["Company and corporate websites", "Service business websites", "Landing pages and campaign pages", "Portfolio and professional websites", "Multi-page business websites"],
     features: ["Responsive layouts", "Contact and enquiry forms", "WhatsApp integration", "Content management options where required", "Search-friendly page structure", "Analytics integration and deployment"],
-    faqs: [["How much does a business website cost?", "Pricing is custom and depends on the number of pages, design requirements, content, integrations and functionality. We provide a quotation after discussing the scope."], ["Can you redesign an existing website?", "Yes. We can review an existing website and discuss improvements to its structure, design, responsiveness and performance."], ["Do you work outside Kerala?", "Yes. Projects can be delivered remotely across India. In-person discussions can be arranged within Kerala where feasible."], ["Will the website be mobile-friendly?", "Responsive layouts are included so the website can adapt to common mobile, tablet and desktop screen sizes."], ["Will you help with domain and hosting?", "Domain, hosting and deployment requirements can be reviewed and included in the agreed project scope."]],
+    faqs: [["How is a business website scoped?", "Every project is scoped around the number of pages, design direction, content, integrations and functionality. We provide a clear written proposal after discussing your requirements."], ["Can you redesign an existing website?", "Yes. We can review an existing website and discuss improvements to its structure, design, responsiveness and performance."], ["Do you work with clients remotely?", "Yes. Discovery, milestone demos, staging reviews and final handover are handled smoothly online for clients anywhere."], ["Will the website be mobile-friendly?", "Responsive layouts are included so the website adapts cleanly across mobile, tablet and desktop screen sizes."], ["Will you help with domain and hosting?", "Domain, hosting and deployment requirements can be reviewed and included in the agreed project scope."]],
   },
   "ecommerce-development": {
     label: "E-commerce development",
-    title: "E-commerce Website Development in Kerala",
+    title: "E-commerce Website Development",
     intro: "Take your products online with an e-commerce website designed to make product discovery, ordering and management easier. We plan the store around your catalogue, customer journey and operational requirements.",
     description: "E-commerce website development with product catalogues, checkout, payment integration and order management.",
     items: ["Product and category management", "Shopping cart and checkout", "Payment gateway integration", "Order and customer management", "Admin dashboard", "Shipping integrations where required"],
@@ -21,7 +21,7 @@ export const BUSINESS_SERVICES = {
   },
   "custom-software-development": {
     label: "Custom software",
-    title: "Custom Software Development for Businesses in India",
+    title: "Custom Software Development",
     intro: "When standard tools do not fit your workflow, custom software can provide a more suitable way to manage operations. We develop web-based systems around specific requirements, users and business processes.",
     description: "Custom web applications, dashboards and business tools designed around your operations.",
     items: ["Booking and appointment systems", "Inventory management applications", "Business management dashboards", "Customer and partner portals", "Internal workflow systems", "Custom web applications"],
@@ -30,7 +30,7 @@ export const BUSINESS_SERVICES = {
   },
   "website-redesign": {
     label: "Website redesign",
-    title: "Website Redesign Services in Kerala",
+    title: "Website Redesign Services",
     intro: "An outdated website can make it harder for visitors to understand your services or take action. We help improve existing websites through better structure, responsive layouts, usability and technical improvements.",
     description: "Website redesign services focused on usability, responsive layouts, content structure and performance.",
     items: ["Modern interface and visual design", "Mobile responsiveness", "Navigation and content hierarchy", "Performance improvements", "SEO structure and metadata", "Conversion-focused enquiry paths"],

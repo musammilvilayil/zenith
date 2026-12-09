@@ -158,7 +158,7 @@ export default function ScopeDrawing({ modules = ["website"], focus = null, labe
       </svg>
       <dl className="drawing__block">
         <div><dt>Drawing</dt><dd>{label}</dd></div>
-        <div><dt>Studio</dt><dd>Kollam</dd></div>
+        <div><dt>Studio</dt><dd>Zenith</dd></div>
         <div><dt>Scale</dt><dd>Not to scale</dd></div>
       </dl>
       <table className="revs">

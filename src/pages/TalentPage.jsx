@@ -71,9 +71,10 @@ export default function TalentPage() {
     <>
       <PageHead />
       <PageHero
+        kicker="Zenith Talent Network"
         title="Learn by building. Earn by delivering. Grow with Zenith."
         description="A supervised talent network for emerging developers, designers, creators and technology specialists who want real responsibilities, honest feedback and demonstrable project experience."
-        actions={<><a href="#apply" className="btn btn--red">Apply to join <ArrowRight size={18} aria-hidden="true" /></a><Link to="/projects/" className="tlink">See the standard of work <ArrowUpRight size={17} aria-hidden="true" /></Link></>}
+        actions={<><a href="#apply" className="btn btn--accent">Apply to join <ArrowRight size={18} aria-hidden="true" /></a><Link to="/projects/" className="tlink">See the standard of work <ArrowUpRight size={17} aria-hidden="true" /></Link></>}
         meta="Zenith Talent Network · Remote across India"
       />
 
@@ -128,7 +129,7 @@ export default function TalentPage() {
           <aside>
             <h2 id="apply-title" className="h2">Show what you can do today, and what you are ready to learn next</h2>
             <p className="lede" style={{ marginTop: 18 }}>Be honest. A small project you understand is more valuable than a long list of tools you cannot explain.</p>
-            <p className="muted" style={{ marginTop: 18 }}><strong style={{ color: "var(--ink)" }}>Before applying:</strong> prepare one portfolio, GitHub, design, writing or project link when available, and explain your actual contribution clearly.</p>
+            <p className="muted" style={{ marginTop: 18 }}><strong style={{ color: "var(--dark-ink)" }}>Before applying:</strong> prepare one portfolio, GitHub, design, writing or project link when available, and explain your actual contribution clearly.</p>
             <p className="muted" style={{ marginTop: 18 }}>Questions about the network can be sent on WhatsApp: <a className="inline-link" href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">{SITE.whatsappDisplay}</a>.</p>
           </aside>
           <EnquiryForm mode="talent" />

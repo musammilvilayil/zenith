@@ -118,7 +118,13 @@ for (const [route, meta] of Object.entries(ROUTES_META)) {
       }))
     });
   }
-  if ((route.startsWith("/business/") && route.split("/").filter(Boolean).length > 1) || route.startsWith("/website-development-company-") || route.startsWith("/web-design-company-") || route.startsWith("/software-development-company-")) {
+  if (
+    (route.startsWith("/business/") && route.split("/").filter(Boolean).length > 1) ||
+    route.startsWith("/student-projects/") ||
+    route.startsWith("/website-development-company-") ||
+    route.startsWith("/web-design-company-") ||
+    route.startsWith("/software-development-company-")
+  ) {
     schemaGraph.push({
       "@type": "Service",
       "@id": `${meta.canonical}#service`,

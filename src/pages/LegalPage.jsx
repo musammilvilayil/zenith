@@ -20,8 +20,8 @@ export default function LegalPage({ type = "privacy" }) {
   return (
     <>
       <PageHead />
-      <PageHero title={doc.title} description={doc.updated} />
-      <section className="section" style={{ paddingTop: "clamp(16px, 2vw, 24px)" }}>
+      <PageHero kicker="Legal" title={doc.title} description={doc.updated} />
+      <section className="section section--deep" style={{ paddingTop: "clamp(32px, 4vw, 52px)" }}>
         <div className="wrap wrap--read">
           <div className="article__body">
             <p>{doc.body}</p>

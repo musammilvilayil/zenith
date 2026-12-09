@@ -46,14 +46,15 @@ export default function InsightDetailPage() {
     <>
       <PageHead />
       <PageHero
+        kicker={isStudent ? "Student Guide" : "Business Guide"}
         crumb="Guide"
         title={article.title}
         description={article.summary}
-        actions={<Link to="/resources/" className="tlink"><ArrowLeft size={17} aria-hidden="true" /> All guides</Link>}
+        actions={<Link to="/resources/" className="tlink"><ArrowLeft size={17} aria-hidden="true" /> All insights &amp; guides</Link>}
         meta={`${isStudent ? "Guide for students" : "Guide for business owners"} · ${article.sections.length} sections${article.faq ? " · Questions answered" : ""}`}
       />
 
-      <section className="section" style={{ paddingTop: "clamp(24px, 3vw, 40px)" }}>
+      <section className="section section--deep" style={{ paddingTop: "clamp(36px, 4vw, 56px)" }}>
         <div className="wrap wrap--read article">
           <article className="article__body">
             {article.sections.map((section) => (
@@ -93,9 +94,10 @@ export default function InsightDetailPage() {
       </section>
 
       <CtaBanner
+        kicker={isStudent ? "Academic support" : "Next step"}
         title={isStudent ? "Planning a final-year project?" : "Applying this to your own project?"}
-        primaryLabel={isStudent ? "Discuss your project" : "Get a free estimate"}
-        primaryHref={isStudent ? "/contact/?type=student" : "/contact/"}
+        primaryLabel={isStudent ? "Discuss Your Project" : "Start a Project"}
+        primaryHref={isStudent ? "/contact/?type=student" : "/contact/?type=business"}
       />
     </>
   );

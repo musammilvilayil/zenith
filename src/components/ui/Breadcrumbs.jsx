@@ -2,16 +2,16 @@ import { Link, useLocation } from "react-router";
 
 const SEGMENT_LABELS = {
   about: "About",
-  business: "Business",
+  business: "Services",
   contact: "Contact",
   privacy: "Privacy",
   terms: "Terms",
-  projects: "Projects",
-  work: "Projects",
-  resources: "Resources",
-  insights: "Resources",
-  "student-projects": "Student projects",
-  "student-project-ideas": "Project ideas",
+  projects: "Portfolio",
+  work: "Portfolio",
+  resources: "Insights",
+  insights: "Insights",
+  "student-projects": "Student Projects",
+  "student-project-ideas": "Project Ideas",
   sustainability: "Sustainability",
   talent: "Talent",
 };

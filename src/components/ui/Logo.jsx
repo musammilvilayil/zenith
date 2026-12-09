@@ -1,28 +1,51 @@
 import zMark from "@/assets/brand/zenith-z.webp";
-import lockup from "@/assets/brand/zenith-lockup.webp";
 
-// Keep the Zenith mark on its intended black ground; the surrounding identity is set in CSS.
-
-/** Header and inline use: the Z tile with the wordmark set beside it. */
-export default function Logo({ size = 44 }) {
+/** Crisp transparent blue Z mark paired with editorial wordmark + electric blue dot. */
+export default function Logo({ size = 38, inverted = false }) {
   return (
     <>
-      <span className="brand__tile" style={{ width: size, height: size }}>
-        <img src={zMark} alt="Zenith Softworks logo" width={size} height={size} decoding="async" />
+      <span
+        className="brand__mark"
+        style={{ width: size, height: size }}
+      >
+        <img
+          src={zMark}
+          alt="Zenith Softworks logo"
+          width={size}
+          height={size}
+          decoding="async"
+        />
       </span>
-      <span className="brand__word" translate="no">
-        <b>Z<span>E</span>NITH</b>
-        <i>Softworks</i>
+      <span
+        className={"brand__word" + (inverted ? " brand__word--inverted" : "")}
+        translate="no"
+      >
+        zenith<span className="brand__dot">.</span>
       </span>
     </>
   );
 }
 
-/** Footer and about use: the full lockup tile, exactly as the artwork is drawn. */
-export function LogoLockup({ size = 132 }) {
+/** Footer & brand lockup featuring the blue Z mark + full Zenith Softworks lettering. */
+export function LogoLockup({ size = 56 }) {
   return (
-    <span className="brand__tile brand__tile--lockup" style={{ width: size, height: size }}>
-      <img src={lockup} alt="Zenith Softworks logo" width={size} height={size} loading="lazy" decoding="async" />
+    <span className="brand__lockup">
+      <span className="brand__mark" style={{ width: size, height: size }}>
+        <img
+          src={zMark}
+          alt="Zenith Softworks logo"
+          width={size}
+          height={size}
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
+      <span className="brand__lockup-text" translate="no">
+        <strong>
+          zenith<span className="brand__dot">.</span>
+        </strong>
+        <span>SOFTWORKS</span>
+      </span>
     </span>
   );
 }

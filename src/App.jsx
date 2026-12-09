@@ -36,6 +36,8 @@ export default function App({ pages }) {
         <Route path="/solutions/*" element={<ClientRedirect to="/business/" />} />
         <Route path="/work/" element={<WorkPage />} />
         <Route path="/work/:slug/*" element={<WorkDetailPage />} />
+        <Route path="/portfolio/*" element={<ClientRedirect to="/projects/" />} />
+        <Route path="/blog/*" element={<ClientRedirect to="/resources/" />} />
         <Route path="/insights/" element={<ClientRedirect to="/resources/" />} />
         <Route path="/insights/:id/*" element={<InsightDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
