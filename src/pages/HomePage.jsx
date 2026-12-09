@@ -1,566 +1,884 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import {
-  ArrowRight,
-  ArrowUpRight,
   Check,
   Code2,
-  Cpu,
-  ExternalLink,
-  Globe,
+  Compass,
+  FileText,
   Layers,
-  MessageSquare,
   Rocket,
-  ShoppingBag,
-  Sparkles,
+  X,
 } from "lucide-react";
+import zMark from "@/assets/brand/zenith-z.webp";
 import PageHead from "@/components/layout/PageHead";
-import CtaBanner from "@/components/ui/CtaBanner";
 import Faq from "@/components/ui/Faq";
 import {
-  EditorialHero,
-  SpotlightCard,
-} from "@/components/ui/MotionPrimitives";
+  ConcentricArcs,
+  ScrollManifesto,
+  VaultButton,
+  WhyVaultShowcase,
+  ZenithPixelCluster,
+} from "@/components/ui/VaultPrimitives";
 import { HOME_FAQ } from "@/data/homeFaq";
-import { LIVE_WEBSITE_WORK } from "@/data/liveWebsiteWork";
-import { PROCESS_STAGES } from "@/data/site";
-import { CASE_STUDIES } from "@/data/work";
+import studioWebsitesImg from "@/assets/images/studio-websites.webp";
+import studioEcommerceImg from "@/assets/images/studio-ecommerce.webp";
+import studioSoftwareImg from "@/assets/images/studio-software.webp";
+import studioRedesignImg from "@/assets/images/studio-redesign.webp";
+import studioStudentsImg from "@/assets/images/studio-students.webp";
+import heroArchImg from "@/assets/images/hero-architecture.webp";
 
-const SERVICE_CARDS = [
+const STACK_LOGOS = [
+  "React",
+  "Next.js",
+  "Vite",
+  "TypeScript",
+  "Node.js",
+  "Python",
+  "PostgreSQL",
+  "GSAP",
+  "Tailwind CSS",
+  "Vercel",
+];
+
+const RISK_FIX_ROWS = [
   {
-    idx: "01",
-    title: "Website Development",
-    desc: "Fast, search-ready business sites & landing pages",
-    href: "/business/website-development/",
-    Icon: Globe,
-    vibrant: false,
-    art: (
-      <svg viewBox="0 0 240 68" fill="none" aria-hidden="true">
-        <rect x="2" y="6" width="150" height="56" rx="8" stroke="currentColor" strokeWidth="1.5" />
-        <line x1="2" y1="20" x2="152" y2="20" stroke="currentColor" strokeWidth="1.2" />
-        <rect x="16" y="30" width="64" height="6" rx="3" fill="currentColor" />
-        <rect x="16" y="42" width="96" height="4" rx="2" fill="currentColor" opacity="0.55" />
-        <rect x="164" y="14" width="70" height="48" rx="8" stroke="currentColor" strokeWidth="1.5" />
-        <circle cx="199" cy="38" r="12" stroke="currentColor" strokeWidth="1.5" />
-      </svg>
-    ),
+    risk: "Template Bloat",
+    detail: "Hand-engineered architecture shaped around your exact workflow.",
+    fix: "Custom Scope",
   },
   {
-    idx: "02",
-    title: "E-commerce Stores",
-    desc: "Product catalogues, checkout & order workflows",
-    href: "/business/ecommerce-development/",
-    Icon: ShoppingBag,
-    vibrant: true,
-    art: (
-      <svg viewBox="0 0 240 68" fill="none" aria-hidden="true">
-        <rect x="4" y="10" width="66" height="48" rx="8" stroke="currentColor" strokeWidth="1.5" />
-        <rect x="86" y="10" width="66" height="48" rx="8" stroke="currentColor" strokeWidth="1.5" />
-        <rect x="168" y="10" width="66" height="48" rx="8" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M16 44h36M98 44h36M180 44h36" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-      </svg>
-    ),
+    risk: "Slow Page Loads",
+    detail: "Static prerendering, WebP pipelines, and lean JS bundles.",
+    fix: "Sub-Second Speed",
   },
   {
-    idx: "03",
-    title: "Custom Software",
-    desc: "Dashboards, portals & tailored workflow apps",
-    href: "/business/custom-software-development/",
-    Icon: Cpu,
-    vibrant: false,
-    art: (
-      <svg viewBox="0 0 240 68" fill="none" aria-hidden="true">
-        <path d="M10 56V32M36 56V20M62 56V38M88 56V14M114 56V26" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-        <rect x="142" y="12" width="90" height="44" rx="8" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M156 26h58M156 36h44M156 46h62" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-    ),
+    risk: "Scope Drift",
+    detail: "Every deliverable, milestone, and timeline agreed in writing upfront.",
+    fix: "Written Spec",
   },
   {
-    idx: "04",
-    title: "Website Redesign",
-    desc: "Modern UX, speed & technical SEO reset",
-    href: "/business/website-redesign/",
-    Icon: Sparkles,
-    vibrant: false,
-    art: (
-      <svg viewBox="0 0 240 68" fill="none" aria-hidden="true">
-        <circle cx="48" cy="34" r="24" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" />
-        <path d="M88 34h64" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <path d="M144 26l10 8-10 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="168" y="12" width="64" height="44" rx="10" stroke="currentColor" strokeWidth="2" />
-      </svg>
-    ),
+    risk: "Invisible on Search",
+    detail: "Semantic HTML, canonicals, JSON-LD schema, and clean URLs.",
+    fix: "Technical SEO",
+  },
+  {
+    risk: "Broken Mobile UX",
+    detail: "Touch-first responsive layouts verified cleanly on real viewports.",
+    fix: "Mobile Precision",
+  },
+  {
+    risk: "Agency Middlemen",
+    detail: "Talk directly with the engineers designing and shipping your code.",
+    fix: "Direct Access",
+  },
+  {
+    risk: "Black-Box Handover",
+    detail: "Readable repositories, agreed docs, and walkthroughs at launch.",
+    fix: "Full Ownership",
   },
 ];
 
-const STEP_COLORS = ["black", "blue", "ice", "black", "blue"];
+const PILLAR_CARDS = [
+  {
+    num: "01",
+    title: "Discover & diagnose",
+    desc: "We study your business goals, users, constraints and existing workflows before recommending layouts or tools.",
+    Icon: Compass,
+  },
+  {
+    num: "02",
+    title: "Written scope first",
+    desc: "Every feature, milestone, and technical boundary is documented clearly in writing before a single line of code is written.",
+    Icon: FileText,
+  },
+  {
+    num: "03",
+    title: "Editorial UI architecture",
+    desc: "Restrained typography, disciplined spacing, and responsive layouts built to reinforce clarity rather than decorate noise.",
+    Icon: Layers,
+  },
+  {
+    num: "04",
+    title: "Inspectable engineering",
+    desc: "Modular frontend, APIs, and database design reviewed at live staging milestones so nothing surprises you at launch.",
+    Icon: Code2,
+  },
+  {
+    num: "05",
+    title: "Launch & clean handover",
+    desc: "Technical SEO checks, performance passes, live deployment, and a practical walkthrough so your team owns what ships.",
+    Icon: Rocket,
+  },
+];
+
+const EXPLORE_TABS = [
+  { id: "all", label: "Featured" },
+  { id: "websites", label: "Websites" },
+  { id: "ecommerce", label: "E-commerce" },
+  { id: "software", label: "Software" },
+  { id: "students", label: "Students" },
+];
+
+const EXPLORE_CARDS = {
+  all: [
+    {
+      title: "Business Websites",
+      desc: "Fast, editorial company sites and landing pages engineered for qualified enquiries and search clarity.",
+      href: "/business/website-development/",
+      image: studioWebsitesImg,
+      alt: "Minimalist studio workstation displaying clean web interface code",
+    },
+    {
+      title: "E-commerce Systems",
+      desc: "Structured product catalogues, responsive checkout flows, payment integrations, and order dashboards.",
+      href: "/business/ecommerce-development/",
+      image: studioEcommerceImg,
+      alt: "Minimal monochrome product presentation representing e-commerce design",
+    },
+    {
+      title: "Custom Web Software",
+      desc: "Internal dashboards, booking platforms, client portals, and workflow tools built around real operations.",
+      href: "/business/custom-software-development/",
+      image: studioSoftwareImg,
+      alt: "Dark 3D geometric cube network representing modular software architecture",
+    },
+    {
+      title: "Website Redesigns",
+      desc: "Structural UX overhauls, mobile responsiveness, Core Web Vitals speed, and safe 301 SEO migrations.",
+      href: "/business/website-redesign/",
+      image: studioRedesignImg,
+      alt: "Dramatic obsidian glass towers representing architectural redesign precision",
+    },
+  ],
+  websites: [
+    {
+      title: "Corporate & Brand Sites",
+      desc: "Editorial positioning, responsive grids, and direct WhatsApp & form lead capture built from scratch.",
+      href: "/business/website-development/",
+      image: studioWebsitesImg,
+      alt: "Studio frontend workstation",
+    },
+    {
+      title: "Technical SEO Foundations",
+      desc: "Static prerendering, canonical URLs, JSON-LD schema, XML sitemaps, and optimized WebP assets.",
+      href: "/business/website-development/",
+      image: studioRedesignImg,
+      alt: "Architectural glass precision",
+    },
+    {
+      title: "High-Speed Redesigns",
+      desc: "Replace slow legacy templates with a crisp modern frontend while preserving search rankings.",
+      href: "/business/website-redesign/",
+      image: heroArchImg,
+      alt: "Obsidian and cobalt architectural glass form",
+    },
+    {
+      title: "Shipped Live Portfolio",
+      desc: "Inspect 5 live production websites and 4 product engineering case studies in our interactive explorer.",
+      href: "/projects/",
+      image: studioSoftwareImg,
+      alt: "Modular digital network geometry",
+    },
+  ],
+  ecommerce: [
+    {
+      title: "Product Catalogue UX",
+      desc: "Clean category browsing, variant filtering, and fast mobile product pages built for shoppers.",
+      href: "/business/ecommerce-development/",
+      image: studioEcommerceImg,
+      alt: "Minimalist monochrome product showcase",
+    },
+    {
+      title: "Checkout & Payments",
+      desc: "Reliable cart logic, payment gateway integration, and clear order confirmation workflows.",
+      href: "/business/ecommerce-development/",
+      image: heroArchImg,
+      alt: "Precision cobalt and obsidian glass sculpture",
+    },
+    {
+      title: "Order & Inventory Admin",
+      desc: "Manage products, stock states, and incoming customer orders through a clean tailored admin panel.",
+      href: "/business/custom-software-development/",
+      image: studioSoftwareImg,
+      alt: "Connected software nodes",
+    },
+    {
+      title: "Retail Brand Presence",
+      desc: "Explore shipped retail and direct-to-consumer websites inside our interactive portfolio.",
+      href: "/projects/",
+      image: studioWebsitesImg,
+      alt: "Web engineering studio desk",
+    },
+  ],
+  software: [
+    {
+      title: "MEGHAM Cloud Vault",
+      desc: "Unified cloud file workspace with structured vaults, role-based access control, and audit clarity.",
+      href: "/projects/megham/",
+      image: studioSoftwareImg,
+      alt: "Modular cloud architecture nodes",
+    },
+    {
+      title: "CareMatrix Intelligence",
+      desc: "Hospital operations intelligence and forecasting workspace built for clinical & admin teams.",
+      href: "/projects/carematrix/",
+      image: heroArchImg,
+      alt: "Structured cobalt glass system",
+    },
+    {
+      title: "She Shield IoT Safety",
+      desc: "Connected wearable trigger and mobile coordination workflow for rapid trusted-contact alerts.",
+      href: "/projects/she-shield/",
+      image: studioStudentsImg,
+      alt: "Dark developer engineering environment",
+    },
+    {
+      title: "Projexify Collaboration",
+      desc: "Focused team planning, milestone ownership, and delivery visibility without enterprise clutter.",
+      href: "/projects/projexify/",
+      image: studioRedesignImg,
+      alt: "Precision architectural structure",
+    },
+  ],
+  students: [
+    {
+      title: "BCA Final-Year Projects",
+      desc: "Python, full-stack web, and database applications matched cleanly to syllabus and submission timelines.",
+      href: "/student-projects/bca-project-development/",
+      image: studioStudentsImg,
+      alt: "Dark coding editor setup",
+    },
+    {
+      title: "BTech Software & IoT",
+      desc: "Feasibility-checked full-stack, AI/ML, and connected hardware/IoT systems built for live demos.",
+      href: "/student-projects/btech-project-development/",
+      image: studioSoftwareImg,
+      alt: "Connected hardware and software network",
+    },
+    {
+      title: "MCA System Architecture",
+      desc: "Advanced web applications, REST APIs, database design, and walkthroughs for confident viva defence.",
+      href: "/student-projects/mca-project-development/",
+      image: studioWebsitesImg,
+      alt: "Full-stack development workstation",
+    },
+    {
+      title: "500 Project Ideas Library",
+      desc: "Searchable directory of practical software, AI/ML, web, and IoT project topics by course and domain.",
+      href: "/student-project-ideas/",
+      image: heroArchImg,
+      alt: "Abstract cobalt and obsidian geometry",
+    },
+  ],
+};
+
+const TRACK_MODES = {
+  business: {
+    left: {
+      name: "Websites & E-commerce",
+      subtitle: "For growing brands, startups & service teams",
+      badge: "Written Quotation",
+      focus: "Scoped to your exact site & store goals",
+      features: [
+        "Responsive editorial websites & landing systems",
+        "Online stores with catalogues, cart & checkout",
+        "Technical SEO, canonicals & static prerendering",
+        "Direct WhatsApp & server-validated enquiry APIs",
+        "Clean Git repository handover & launch checks",
+      ],
+      ctaLabel: "Discuss a Website",
+      ctaHref: "/contact/?type=business&service=Business%20website",
+    },
+    right: {
+      name: "Custom Software & Systems",
+      subtitle: "For teams building tailored digital products",
+      tag: "Full-Stack Engineering",
+      badge: "Tailored Architecture",
+      focus: "Engineered around your actual workflow",
+      features: [
+        "Custom dashboards, booking apps & client portals",
+        "Role-based access control & relational databases",
+        "REST APIs & third-party service integrations",
+        "Staging demos at every visible milestone",
+        "Maintainable, documented codebase you own",
+        "Optional post-launch maintenance & iteration",
+      ],
+      ctaLabel: "Start a Software Project",
+      ctaHref: "/contact/?type=business&service=Custom%20software%20development",
+      note: "Every commercial engagement starts with a clear written scope.",
+    },
+  },
+  academic: {
+    left: {
+      name: "Software Projects",
+      subtitle: "For BCA, BTech & MCA computing students",
+      badge: "Syllabus-Matched",
+      focus: "Feasibility checked before scope sign-off",
+      features: [
+        "Python, React, Node.js, SQL & AI/ML applications",
+        "Clean modular code structured for review",
+        "Agreed synopsis & report documentation support",
+        "Step-by-step architecture & code walkthrough",
+        "Viva defence preparation & live demo setup",
+      ],
+      ctaLabel: "Discuss Software Track",
+      ctaHref: "/contact/?type=student",
+    },
+    right: {
+      name: "Hardware, IoT & AI Systems",
+      subtitle: "For interdisciplinary BTech & engineering teams",
+      tag: "Dedicated Academic Track",
+      badge: "End-to-End Prototype",
+      focus: "Hardware sensors paired with live software",
+      features: [
+        "Microcontroller & sensor hardware integration",
+        "Companion real-time web or mobile dashboards",
+        "Dataset validation & practical ML model workflows",
+        "Testing milestones ahead of college reviews",
+        "Complete technical explanation for every member",
+        "Browse 500 vetted topic ideas before deciding",
+      ],
+      ctaLabel: "Student Project Enquiry",
+      ctaHref: "/contact/?type=student",
+      note: "Separate academic desk — never mixed with commercial business queues.",
+    },
+  },
+};
 
 export default function HomePage() {
+  const [exploreTab, setExploreTab] = useState("all");
+  const [trackMode, setTrackMode] = useState("business");
+  const [dotBurstCount, setDotBurstCount] = useState(0);
+  const [pillStyle, setPillStyle] = useState({ left: 5, width: 102 });
+  const heroRef = useRef(null);
+  const dotRef = useRef(null);
+  const tabListRef = useRef(null);
+  const pillarSectionRef = useRef(null);
+  const pillarTrackRef = useRef(null);
+
+  // Measure sliding white tab pill in #explore
+  useEffect(() => {
+    const list = tabListRef.current;
+    if (!list) return;
+    const activeBtn = list.querySelector('[aria-selected="true"]');
+    if (activeBtn) {
+      setPillStyle({
+        left: activeBtn.offsetLeft,
+        width: activeBtn.offsetWidth,
+      });
+    }
+  }, [exploreTab]);
+
+  // Subtle pointer-reactive parallax on Hero concentric arcs
+  const handleHeroMove = (e) => {
+    const el = heroRef.current;
+    if (!el || typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = el.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    el.style.setProperty("--arc-x", `${(nx * -26).toFixed(1)}px`);
+    el.style.setProperty("--arc-y", `${(ny * -18).toFixed(1)}px`);
+  };
+
+  // Interactive Zenith pixel-burst easter egg on clicking the glowing period!
+  const triggerPixelBurst = () => {
+    setDotBurstCount((c) => c + 1);
+    const host = dotRef.current;
+    if (!host || typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    import("animejs").then(({ animate }) => {
+      const particles = [...host.querySelectorAll(".v-burst-px")];
+      particles.forEach((px, idx) => {
+        const angle = (idx / particles.length) * Math.PI * 2 + 0.3;
+        const dist = 34 + (idx % 3) * 18;
+        animate(px, {
+          translateX: [0, Math.cos(angle) * dist],
+          translateY: [0, Math.sin(angle) * dist],
+          scale: [0.3, 1.15, 0],
+          opacity: [1, 1, 0],
+          rotate: [0, (idx % 2 ? 1 : -1) * 90],
+          duration: 680,
+          ease: "outExpo",
+        });
+      });
+    });
+  };
+
+  // GSAP horizontal scroll-scrubbed pillar track on desktop (exact vault.hyperiux.com #uikit-section)
+  useEffect(() => {
+    const section = pillarSectionRef.current;
+    const track = pillarTrackRef.current;
+    if (!section || !track || typeof window === "undefined") return undefined;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.innerWidth < 1024
+    ) {
+      return undefined;
+    }
+
+    let cancelled = false;
+    let ctx;
+
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([{ gsap }, { ScrollTrigger }]) => {
+        if (cancelled) return;
+        gsap.registerPlugin(ScrollTrigger);
+        ctx = gsap.context(() => {
+          const getDistance = () =>
+            Math.max(0, track.scrollWidth - section.clientWidth + 96);
+
+          gsap.to(track, {
+            x: () => -getDistance(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: () => `+=${Math.max(900, getDistance() * 1.15)}`,
+              scrub: 0.7,
+              pin: true,
+              invalidateOnRefresh: true,
+              anticipatePin: 1,
+            },
+          });
+        }, section);
+      }
+    );
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
+  }, []);
+
+  const currentExploreCards = EXPLORE_CARDS[exploreTab] || EXPLORE_CARDS.all;
+  const activeTracks = TRACK_MODES[trackMode];
+
   return (
     <>
       <PageHead />
 
-      {/* 01 — MONUMENTAL AWWWARDS / GODLY EDITORIAL HERO */}
-      <EditorialHero />
+      {/* 01 — HERO: Exact vault.hyperiux.com Full-Viewport Dark Dot-Matrix + Zenith Identity */}
+      <section
+        ref={heroRef}
+        className="v-hero"
+        id="hero"
+        aria-labelledby="home-hero-title"
+        onPointerMove={handleHeroMove}
+      >
+        <div className="v-hero__bg" aria-hidden="true">
+          <ConcentricArcs variant="hero" />
+        </div>
 
-      {/* 02 — SERVICES: 4 VIBRANT BLACK & #0066FF SPOTLIGHT CARDS */}
-      <section className="section" id="services" aria-labelledby="services-title">
-        <div className="wrap">
-          <div className="section-head section-head--center">
-            <h2 id="services-title" className="h2">
-              We handle the <em className="em-blue">engineering,</em> you focus
-              on <em className="em-blue">growth.</em>
+        <div className="v-container v-hero__content">
+          <div className="v-hero__row">
+            <div className="v-hero__left">
+              <div className="v-hero__sig">
+                <img
+                  src={zMark}
+                  alt=""
+                  width="22"
+                  height="22"
+                  decoding="async"
+                />
+                <span>ZENITH SOFTWORKS · INDEPENDENT TECHNOLOGY STUDIO</span>
+                <ZenithPixelCluster />
+              </div>
+              <h1 id="home-hero-title" className="v-display">
+                Ideas Into Digital
+                <br />
+                Products Built
+                <br />
+                With{" "}
+                <span className="v-grad-text">Purpose</span>
+                <button
+                  ref={dotRef}
+                  type="button"
+                  className="v-hero__dot-btn"
+                  aria-label="Trigger Zenith pixel spark"
+                  title={
+                    dotBurstCount
+                      ? `Zenith craft spark ×${dotBurstCount}`
+                      : "Click for a Zenith spark"
+                  }
+                  onClick={triggerPixelBurst}
+                >
+                  .
+                  <span className="v-burst-layer" aria-hidden="true">
+                    {Array.from({ length: 8 }).map((_, i) => (
+                      <i className="v-burst-px" key={i} />
+                    ))}
+                  </span>
+                </button>
+              </h1>
+            </div>
+
+            <div className="v-hero__right">
+              <p className="v-hero__lede">
+                Zenith Softworks designs and engineers websites, e-commerce
+                platforms, and custom web software for teams that care about
+                speed, clarity, and source code they truly own.
+              </p>
+              <div className="v-hero__actions">
+                <VaultButton to="/projects/" variant="dark">
+                  Explore Portfolio
+                </VaultButton>
+                <VaultButton to="/contact/?type=business" variant="primary">
+                  Start a Project
+                </VaultButton>
+              </div>
+            </div>
+          </div>
+
+          {/* Tech Trust Marquee Strip (vault.hyperiux.com hero base) */}
+          <div className="v-hero__marquee-wrap">
+            <p className="v-hero__marquee-label">
+              Engineered on the modern stack your product can scale on
+            </p>
+            <div className="v-marquee" aria-hidden="true">
+              <div className="v-marquee__track">
+                {[...STACK_LOGOS, ...STACK_LOGOS].map((tech, i) => (
+                  <span className="v-marquee__item" key={`${tech}-${i}`}>
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 02 — WHY ZENITH: Light #f4f4f4 Sticky Split Interactive Showcase */}
+      <WhyVaultShowcase />
+
+      {/* 03 — CENTERED SCROLL-ILLUMINATED EDITORIAL MANIFESTO */}
+      <ScrollManifesto text="Websites, e-commerce platforms, custom business software, and guided academic systems — scoped in writing before a single line of code is written. No bloated templates. No agency middlemen. It is clean, inspectable software your team genuinely owns." />
+
+      {/* 04 — RISKS VS. WHAT ZENITH FIXES (7 Glassmorphic Tension Rows) */}
+      <section
+        className="v-section v-section--dark v-risks"
+        id="standards"
+        aria-labelledby="standards-title"
+      >
+        <div className="v-container">
+          <div className="v-center-head">
+            <h2 id="standards-title" className="v-h1">
+              Great Software Is <span className="v-grad-text">Harder</span> Than
+              It Looks
             </h2>
-            <p className="lede">
-              Every engagement starts with your workflow and customers — never
-              off-the-shelf generic templates.
+            <p className="v-body-lg">
+              Anyone can assemble a template. What breaks in production is
+              everything around it — speed, mobile structure, search hygiene,
+              and maintainability. Zenith engineers those standards by default.
             </p>
           </div>
 
-          <div className="svc-grid">
-            {SERVICE_CARDS.map((card) => {
+          <div className="v-risks__table" role="list" aria-label="Common web software risks and how Zenith prevents them">
+            <div className="v-risks__cols" aria-hidden="true">
+              <span>The Risks</span>
+              <span>What Zenith Fixes</span>
+            </div>
+
+            {RISK_FIX_ROWS.map((row) => (
+              <div className="v-risk-row" role="listitem" key={row.risk}>
+                <div className="v-risk-row__left">
+                  <span className="v-risk-row__name">{row.risk}</span>
+                  <span className="v-risk-badge v-risk-badge--bad" aria-hidden="true">
+                    <X size={14} strokeWidth={2.4} />
+                  </span>
+                </div>
+                <p className="v-risk-row__mono">{row.detail}</p>
+                <div className="v-risk-row__right">
+                  <span className="v-risk-row__name">{row.fix}</span>
+                  <span className="v-risk-badge v-risk-badge--ok" aria-hidden="true">
+                    <Check size={14} strokeWidth={2.4} />
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 05 — PINNED HORIZONTAL PROCESS TRACK (5 Staggered Cards with Electric-Blue Top Bars) */}
+      <section
+        ref={pillarSectionRef}
+        className="v-section v-section--dark v-pillars"
+        id="process"
+        aria-labelledby="process-title"
+      >
+        <div className="v-pillars__viewport">
+          <div className="v-container v-pillars__head">
+            <span className="v-eyebrow">
+              <i aria-hidden="true" /> How Zenith Builds
+            </span>
+            <h2 id="process-title" className="v-h2">
+              Five disciplined stages from discovery to handover.
+            </h2>
+          </div>
+
+          <div ref={pillarTrackRef} className="v-pillars__track">
+            {PILLAR_CARDS.map((card, idx) => {
               const Icon = card.Icon;
               return (
-                <SpotlightCard
-                  as={Link}
-                  to={card.href}
-                  key={card.href}
-                  className={
-                    "svc-card" + (card.vibrant ? " svc-card--vibrant" : "")
-                  }
+                <article
+                  className={`v-pillar-card v-pillar-card--s${idx}`}
+                  key={card.num}
                 >
-                  <div className="svc-card__top">
-                    <span className="svc-card__icon" aria-hidden="true">
-                      <Icon size={21} strokeWidth={2.2} />
-                    </span>
-                    <span className="svc-card__idx">{card.idx}</span>
-                  </div>
-
-                  <div className="svc-card__art">{card.art}</div>
-
-                  <div className="svc-card__footer">
-                    <div>
-                      <h3>{card.title}</h3>
-                      <p>{card.desc}</p>
+                  <div className="v-pillar-card__bar" aria-hidden="true" />
+                  <div className="v-pillar-card__top">
+                    <div className="v-pillar-card__icon-row">
+                      <span className="v-pillar-card__icon" aria-hidden="true">
+                        <Icon size={34} strokeWidth={1.5} />
+                      </span>
+                      <span className="v-pillar-card__num">{card.num}</span>
                     </div>
-                    <span className="svc-card__arrow" aria-hidden="true">
-                      <ArrowUpRight size={17} />
-                    </span>
+                    <h3 className="v-pillar-card__title">{card.title}</h3>
                   </div>
-                </SpotlightCard>
+                  <p className="v-pillar-card__desc">{card.desc}</p>
+                </article>
               );
             })}
           </div>
-
-          <p className="svc-footnote">
-            Computing student looking for BCA, BTech or MCA final-year project
-            support?{" "}
-            <Link to="/student-projects/">
-              Explore the separate Student Projects track →
-            </Link>
-          </p>
         </div>
       </section>
 
-      {/* 03 — FULL-WIDTH OBSIDIAN CONTRAST SECTION: TWO-TONE MANIFESTO + BENTO */}
+      {/* 06 — INTERACTIVE CAPABILITIES & WORK EXPLORER (2x2 Horizontal Split Dark Grid) */}
       <section
-        className="section--obsidian"
-        id="why-zenith"
-        aria-labelledby="manifesto-title"
+        className="v-section v-section--dark v-explore"
+        id="explore"
+        aria-labelledby="explore-title"
       >
-        <div className="wrap">
-          <div className="manifesto">
-            <p className="manifesto__brand" translate="no">
-              zenith<span>.</span>
-            </p>
-            <h2 id="manifesto-title" className="manifesto__text">
-              <strong>Zenith Softworks is an independent technology studio</strong>{" "}
-              <span className="manifesto__chip" aria-hidden="true">
-                <Code2 size={18} />
-              </span>{" "}
-              engineering{" "}
-              <strong>websites, online stores and custom software</strong>{" "}
-              with{" "}
-              <span
-                className="manifesto__chip manifesto__chip--white"
-                aria-hidden="true"
-              >
-                <Layers size={18} />
-              </span>{" "}
-              <strong>written scope, direct engineer access</strong> and clean
-              handover — built around real business goals.
+        <div className="v-container">
+          <div className="v-center-head">
+            <h2 id="explore-title" className="v-h1">
+              Explore Capabilities &amp;{" "}
+              <span className="v-grad-text">Digital Systems.</span>
             </h2>
-          </div>
-
-          <div className="bento">
-            <article className="bento__card bento__card--ice bento__card--tall-left">
-              <div className="bento__stat">
-                5<small>+</small>
-              </div>
-              <div>
-                <h3>Live shipped websites &amp; 4 software systems</h3>
-                <p>
-                  Real projects across retail, healthcare, safety technology,
-                  cloud workspaces and brand websites — zero invented client
-                  logos or fabricated numbers.
-                </p>
-              </div>
-            </article>
-
-            <article className="bento__card bento__card--white bento__card--mid-top">
-              <div>
-                <h3>Direct access to the engineers</h3>
-                <p>
-                  Collaborate directly with the team designing and coding your
-                  product via WhatsApp, email or milestone demos.
-                </p>
-              </div>
-              <div className="bento__tiles" aria-hidden="true">
-                <span className="bento__tile">
-                  <Code2 size={20} />
-                </span>
-                <span className="bento__tile">
-                  <Layers size={20} />
-                </span>
-                <span className="bento__tile">
-                  <MessageSquare size={20} />
-                </span>
-                <span className="bento__tile">
-                  <Rocket size={20} />
-                </span>
-              </div>
-            </article>
-
-            <article className="bento__card bento__card--blue bento__card--mid-bottom">
-              <div className="bento__stat">
-                100<small>%</small>
-              </div>
-              <div>
-                <h3>Written scope before code</h3>
-                <p>
-                  Deliverables, architecture and timeline agreed clearly in
-                  writing before development starts.
-                </p>
-              </div>
-            </article>
-
-            <article className="bento__card bento__card--silver bento__card--tall-right">
-              <div className="bento__stat">
-                BCA<small> · BTech</small>
-              </div>
-              <div>
-                <h3>Dedicated academic project track</h3>
-                <p>
-                  Structured software and hardware/IoT project development for
-                  BCA, BTech and MCA students with agreed documentation and viva
-                  code walkthroughs.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* 04 — SELECTED WORK DIRECTORY (CLEAN EDITORIAL INDEX — NO SCREENSHOTS ON HOME) */}
-      <section className="section" id="work" aria-labelledby="work-title">
-        <div className="wrap">
-          <div className="section-head section-head--split">
-            <div>
-              <h2 id="work-title" className="h2">
-                Selected work you can <em className="em-blue">verify.</em>
-              </h2>
-            </div>
-            <p className="lede">
-              Explore live client websites and product engineering case studies.
-              Open the interactive portfolio page to inspect homepage visuals
-              and project architecture.
+            <p className="v-body-lg">
+              Focused websites, online commerce, custom business tools, and a
+              separate academic project track — engineered down to the details.
             </p>
           </div>
 
-          <div
-            className="work-index"
-            aria-label="Selected live websites and case studies"
-          >
-            {LIVE_WEBSITE_WORK.map((site) => (
-              <article className="work-index__row" key={site.slug}>
-                <span className="work-index__num">{site.index}</span>
-                <div className="work-index__name">
-                  <h3>{site.name}</h3>
-                  <span>
-                    {site.category} · {site.credit}
-                  </span>
-                </div>
-                <p className="work-index__desc">{site.description}</p>
-                <div className="work-index__actions">
-                  <a
-                    className="tlink"
-                    href={site.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Visit live <ExternalLink size={14} aria-hidden="true" />
-                  </a>
-                  {site.repositoryUrl && (
-                    <a
-                      className="tlink"
-                      href={site.repositoryUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      GitHub <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
+          {/* Glass Tablist Switcher with Animated Sliding White Pill */}
+          <div className="v-explore__tabs-wrap">
+            <div
+              ref={tabListRef}
+              className="v-explore__tabs"
+              role="tablist"
+              aria-label="Filter capabilities by track"
+            >
+              <span
+                className="v-explore__pill"
+                aria-hidden="true"
+                style={{
+                  transform: `translateX(${pillStyle.left - 5}px)`,
+                  width: `${pillStyle.width}px`,
+                }}
+              />
+              {EXPLORE_TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={exploreTab === tab.id}
+                  className={`v-explore__tab${exploreTab === tab.id ? " is-active" : ""}`}
+                  onClick={() => setExploreTab(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
-            {CASE_STUDIES.map((project, idx) => (
-              <article className="work-index__row" key={project.slug}>
-                <span className="work-index__num">
-                  {String(LIVE_WEBSITE_WORK.length + idx + 1).padStart(2, "0")}
-                </span>
-                <div className="work-index__name">
-                  <h3>{project.title}</h3>
-                  <span>{project.category} · Product case study</span>
+          {/* 2x2 Horizontal Split Cards */}
+          <div className="v-explore__grid">
+            {currentExploreCards.map((item) => (
+              <article
+                className="v-explore-card"
+                key={`${exploreTab}-${item.title}`}
+                data-cursor="EXPLORE"
+              >
+                <div className="v-explore-card__media">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
-                <p className="work-index__desc">{project.homeSummary}</p>
-                <div className="work-index__actions">
-                  <Link className="tlink" to={`/projects/${project.slug}/`}>
-                    Read case study <ArrowUpRight size={14} aria-hidden="true" />
+                <div className="v-explore-card__body">
+                  <div>
+                    <h3 className="v-h3">{item.title}</h3>
+                    <p className="v-explore-card__desc">{item.desc}</p>
+                  </div>
+                  <Link to={item.href} className="v-underline-link">
+                    Explore
                   </Link>
                 </div>
               </article>
             ))}
           </div>
 
-          <div className="actions" style={{ marginTop: 34 }}>
-            <Link className="btn btn--blue" to="/projects/">
-              Open Interactive Portfolio{" "}
-              <ArrowRight size={16} aria-hidden="true" />
+          <div className="v-explore__foot">
+            <VaultButton to="/projects/" variant="primary">
+              Open Interactive Portfolio (9 Projects)
+            </VaultButton>
+          </div>
+        </div>
+      </section>
+
+      {/* 07 — ENGAGEMENT TRACKS: Light #f4f4f4 2-Column White vs #111 Contrast (Zero Prices) */}
+      <section
+        className="v-section v-section--light v-tracks"
+        id="tracks"
+        aria-labelledby="tracks-title"
+      >
+        <div className="v-container">
+          <div className="v-tracks__head">
+            <h2 id="tracks-title" className="v-h1">
+              Focused Tracks.
+              <br />
+              <span className="v-grad-text">Written Scope.</span>
+            </h2>
+
+            <div
+              className="v-track-toggle"
+              role="radiogroup"
+              aria-label="Select engagement track"
+            >
+              <button
+                type="button"
+                role="radio"
+                aria-checked={trackMode === "business"}
+                className={trackMode === "business" ? "is-active" : ""}
+                onClick={() => setTrackMode("business")}
+              >
+                Business
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={trackMode === "academic"}
+                className={trackMode === "academic" ? "is-active" : ""}
+                onClick={() => setTrackMode("academic")}
+              >
+                Academic{" "}
+                <span className="v-track-toggle__tag">BCA · BTech · MCA</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="v-tracks__grid">
+            {/* Left Crisp White Card */}
+            <article className="v-tier v-tier--light">
+              <div className="v-tier__top">
+                <h3>{activeTracks.left.name}</h3>
+                <p className="v-tier__sub">{activeTracks.left.subtitle}</p>
+                <div className="v-tier__scope">
+                  <strong>{activeTracks.left.badge}</strong>
+                  <span>{activeTracks.left.focus}</span>
+                </div>
+              </div>
+
+              <ul className="v-tier__list">
+                {activeTracks.left.features.map((feat) => (
+                  <li key={feat}>
+                    <span className="v-check-sq" aria-hidden="true">
+                      <Check size={12} strokeWidth={3} />
+                    </span>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="v-tier__foot">
+                <VaultButton
+                  to={activeTracks.left.ctaHref}
+                  variant="light-outline"
+                >
+                  {activeTracks.left.ctaLabel}
+                </VaultButton>
+              </div>
+            </article>
+
+            {/* Right High-Contrast Dark #111 Card */}
+            <article className="v-tier v-tier--dark">
+              <span className="v-tier__corner-tag">
+                {activeTracks.right.tag}
+              </span>
+              <div className="v-tier__top">
+                <h3>{activeTracks.right.name}</h3>
+                <p className="v-tier__sub">{activeTracks.right.subtitle}</p>
+                <div className="v-tier__scope">
+                  <strong>{activeTracks.right.badge}</strong>
+                  <span>{activeTracks.right.focus}</span>
+                </div>
+              </div>
+
+              <ul className="v-tier__list">
+                {activeTracks.right.features.map((feat) => (
+                  <li key={feat}>
+                    <span className="v-check-sq" aria-hidden="true">
+                      <Check size={12} strokeWidth={3} />
+                    </span>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="v-tier__foot">
+                <VaultButton to={activeTracks.right.ctaHref} variant="primary">
+                  {activeTracks.right.ctaLabel}
+                </VaultButton>
+                <p className="v-tier__note">{activeTracks.right.note}</p>
+              </div>
+            </article>
+          </div>
+
+          {/* 4-Item Inline Electric-Blue Trust Strip */}
+          <ul className="v-trust-strip" aria-label="Studio guarantees">
+            {[
+              "Written scope before development",
+              "Direct access to engineers",
+              "Clean source code ownership",
+              "Remote-first milestone delivery",
+            ].map((item) => (
+              <li key={item}>
+                <span className="v-check-sq" aria-hidden="true">
+                  <Check size={11} strokeWidth={3} />
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 08 — FAQ ACCORDION: Light #f4f4f4 Centered Hairline Accordion */}
+      <section
+        className="v-section v-section--light v-faq-sec"
+        id="faq"
+        aria-labelledby="faq-title"
+      >
+        <div className="v-container v-faq-sec__inner">
+          <h2 id="faq-title" className="v-h1 v-faq-sec__title">
+            Questions, <span className="v-accent-text">Answered.</span>
+          </h2>
+
+          <Faq items={HOME_FAQ} defaultOpenFirst />
+
+          <div className="v-faq-sec__foot">
+            <Link to="/resources/" className="v-underline-link v-underline-link--dark">
+              Read technical guides &amp; insights
             </Link>
           </div>
         </div>
       </section>
-
-      {/* 05 — FULL-WIDTH 5-STEP PROCESS SECTION */}
-      <section
-        className="section--soft"
-        id="process"
-        aria-labelledby="process-title"
-      >
-        <div className="wrap">
-          <div className="section-head section-head--center">
-            <h2 id="process-title" className="h2">
-              Five clear steps from idea to{" "}
-              <em className="em-blue">launch.</em>
-            </h2>
-            <p className="lede">
-              Every stage produces a clear deliverable so you always know what
-              is being built, why it matters and what happens next.
-            </p>
-          </div>
-
-          <div className="num-process">
-            <svg
-              className="num-process__line"
-              viewBox="0 0 1000 4"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <line x1="0" y1="2" x2="1000" y2="2" />
-            </svg>
-
-            {PROCESS_STAGES.map((stage, idx) => (
-              <article className="num-step" key={stage.num}>
-                <div className="num-step__head">
-                  <span
-                    className={`num-step__circle num-step__circle--${STEP_COLORS[idx]}`}
-                  >
-                    {stage.num}
-                  </span>
-                  {stage.badge && (
-                    <span className="num-step__pill">{stage.badge}</span>
-                  )}
-                </div>
-                <h3>{stage.title}</h3>
-                <p>{stage.desc}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 06 — FULL-WIDTH WHO WE WORK WITH SECTION */}
-      <section className="section" id="clients" aria-labelledby="clients-title">
-        <div className="wrap">
-          <div className="section-head section-head--center">
-            <h2 id="clients-title" className="h2">
-              Clear paths for <em className="em-blue">businesses</em> and{" "}
-              <em className="em-blue">students.</em>
-            </h2>
-            <p className="lede">
-              Every engagement is scoped individually based on your
-              requirements, timeline and technical complexity.
-            </p>
-          </div>
-
-          <div className="tracks-grid">
-            <article className="track-card">
-              <span className="track-card__pill">Business Websites</span>
-              <h3>Websites &amp; Redesign</h3>
-              <p className="track-card__focus">Tailored Scope</p>
-              <p className="track-card__sub">
-                For companies, brands, clinics and service teams building
-                credibility and qualified enquiries online.
-              </p>
-              <div className="track-card__divider" />
-              <ul className="track-card__list">
-                <li>
-                  <Check size={16} aria-hidden="true" /> Responsive company
-                  sites &amp; landing pages
-                </li>
-                <li>
-                  <Check size={16} aria-hidden="true" /> Modern visual, mobile
-                  &amp; speed redesigns
-                </li>
-                <li>
-                  <Check size={16} aria-hidden="true" /> Technical SEO, metadata
-                  &amp; sitemap setup
-                </li>
-                <li>
-                  <Check size={16} aria-hidden="true" /> Direct enquiry forms
-                  &amp; WhatsApp links
-                </li>
-              </ul>
-              <div className="track-card__cta">
-                <Link
-                  to="/contact/?type=business&service=Business%20website"
-                  className="btn btn--soft-blue btn--block"
-                >
-                  Discuss a Website <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              </div>
-            </article>
-
-            <SpotlightCard
-              as="article"
-              className="track-card track-card--featured"
-            >
-              <span className="track-card__pill">★ Commercial Engineering</span>
-              <h3>E-commerce &amp; Custom Software</h3>
-              <p className="track-card__focus">Built To Fit</p>
-              <p className="track-card__sub">
-                For startups, retailers and growing teams launching online
-                commerce or custom operational software.
-              </p>
-              <div className="track-card__divider" />
-              <ul className="track-card__list">
-                <li>
-                  <Check size={16} aria-hidden="true" /> Online stores with
-                  catalogues &amp; checkout
-                </li>
-                <li>
-                  <Check size={16} aria-hidden="true" /> Payment gateway &amp;
-                  order workflows
-                </li>
-                <li>
-                  <Check size={16} aria-hidden="true" /> Dashboards, portals
-                  &amp; internal tools
-                </li>
-                <li>
-                  <Check size={16} aria-hidden="true" /> Written scope,
-                  milestones &amp; clean handover
-                </li>
-              </ul>
-              <div className="track-card__cta">
-                <Link
-                  to="/contact/?type=business&service=Custom%20software%20development"
-                  className="btn btn--blue btn--block"
-                >
-                  Start a Project <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              </div>
-            </SpotlightCard>
-
-            <article className="track-card">
-              <span className="track-card__pill">Separate Academic Path</span>
-              <h3>Student Projects (BCA / BTech / MCA)</h3>
-              <p className="track-card__focus">Guided Support</p>
-              <p className="track-card__sub">
-                Dedicated academic track for computing students needing
-                practical software or hardware/IoT project implementation.
-              </p>
-              <div className="track-card__divider" />
-              <ul className="track-card__list">
-                <li>
-                  <Check size={16} aria-hidden="true" /> Syllabus-matched
-                  Python, Web, AI/ML &amp; IoT
-                </li>
-                <li>
-                  <Check size={16} aria-hidden="true" /> Feasibility review
-                  before scope sign-off
-                </li>
-                <li>
-                  <Check size={16} aria-hidden="true" /> Agreed report &amp;
-                  documentation support
-                </li>
-                <li>
-                  <Check size={16} aria-hidden="true" /> Full code walkthrough
-                  for viva defence
-                </li>
-              </ul>
-              <div className="track-card__cta">
-                <Link
-                  to="/contact/?type=student"
-                  className="btn btn--soft-blue btn--block"
-                >
-                  Student Project Enquiry{" "}
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* 07 — FULL-WIDTH FAQ + FINAL CTA */}
-      <section className="section--soft" id="faq" aria-labelledby="faq-title">
-        <div className="wrap cols cols--5-7">
-          <div>
-            <h2 id="faq-title" className="h2">
-              Plain answers before you <em className="em-blue">enquire.</em>
-            </h2>
-            <p className="lede" style={{ marginTop: 16 }}>
-              Have a specific technical question or timeline in mind? Read our
-              guides or reach out directly to the studio.
-            </p>
-            <div className="actions" style={{ marginTop: 24 }}>
-              <Link className="tlink" to="/resources/">
-                Browse planning guides{" "}
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
-              <Link className="tlink" to="/about/">
-                About Zenith <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-          <Faq items={HOME_FAQ} />
-        </div>
-      </section>
-
-      <CtaBanner
-        kicker="Start a project"
-        title={
-          <>
-            Let&apos;s build something that moves your business{" "}
-            <em>forward.</em>
-          </>
-        }
-        description="Share your goals, required features and timeline. We reply directly with clear questions and a written project scope."
-        primaryLabel="Start a Project"
-        primaryHref="/contact/?type=business"
-        showStudentLink
-      />
     </>
   );
 }

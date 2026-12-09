@@ -55,6 +55,11 @@ const requiredImages = [
   "src/assets/images/site-vilayil-gardens.webp",
   "src/assets/images/site-growxpace.webp",
   "src/assets/images/hero-architecture.webp",
+  "src/assets/images/studio-websites.webp",
+  "src/assets/images/studio-ecommerce.webp",
+  "src/assets/images/studio-software.webp",
+  "src/assets/images/studio-redesign.webp",
+  "src/assets/images/studio-students.webp",
 ];
 
 for (const img of requiredImages) {

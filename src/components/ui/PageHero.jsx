@@ -1,6 +1,6 @@
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 
-/** Shared full-width edge-to-edge Electric-Sky page hero band. */
+/** Shared Hyperiux Vault dark architectural dot-matrix page hero for all inner routes. */
 export default function PageHero({
   kicker,
   title,
@@ -13,7 +13,7 @@ export default function PageHero({
 }) {
   return (
     <section className="page-hero" aria-labelledby="page-title">
-      <div className="wrap page-hero__inner">
+      <div className="v-container page-hero__inner">
         <Breadcrumbs current={crumb} />
         <div
           className={
@@ -22,18 +22,18 @@ export default function PageHero({
         >
           <div>
             {kicker && (
-              <p className="eyebrow-dash" style={{ marginBottom: 14 }}>
-                {kicker}
+              <p className="v-eyebrow" style={{ marginBottom: 16 }}>
+                <i aria-hidden="true" /> {kicker}
               </p>
             )}
-            <h1 id="page-title" className="h1">
+            <h1 id="page-title" className="v-h1">
               {title}
             </h1>
-            {description && <p className="lede">{description}</p>}
-            {actions && <div className="actions">{actions}</div>}
+            {description && <p className="v-body-lg page-hero__lede">{description}</p>}
+            {actions && <div className="actions page-hero__actions">{actions}</div>}
             {children}
           </div>
-          {aside && <div>{aside}</div>}
+          {aside && <div className="page-hero__aside">{aside}</div>}
         </div>
         {meta && <p className="page-hero__meta">{meta}</p>}
       </div>

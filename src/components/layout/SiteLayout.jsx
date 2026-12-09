@@ -1,21 +1,66 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { ArrowRight, Github, Globe, Mail, Menu, Phone, X } from "lucide-react";
-import Logo from "@/components/ui/Logo";
-import FooterBreakoutArt from "@/components/ui/FooterBreakoutArt";
+import { ArrowRight, Menu, Plus, Search, X } from "lucide-react";
+import zMark from "@/assets/brand/zenith-z.webp";
 import ScrollStory from "@/components/layout/ScrollStory";
+import {
+  ConcentricArcs,
+  VaultButton,
+  VaultScrollChrome,
+  ZenithCommandPalette,
+  ZenithPixelCluster,
+} from "@/components/ui/VaultPrimitives";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { NAV_LINKS, SITE } from "@/data/site";
 
-const HEADER_LINKS = NAV_LINKS.filter((link) => link.href !== "/contact/");
-const FOOTER_NAV_LINKS = [
-  { href: "/projects/", label: "Work" },
-  { href: "/business/", label: "Services" },
-  { href: "/student-projects/", label: "Students" },
-  { href: "/resources/", label: "Insights" },
-  { href: "/about/", label: "About" },
-  { href: "/contact/", label: "Contact" },
+const SERVICE_DROPDOWN = [
+  { href: "/business/", label: "All Business Services", desc: "Overview of commercial tracks" },
+  { href: "/business/website-development/", label: "Website Development", desc: "Company sites & landing systems" },
+  { href: "/business/ecommerce-development/", label: "E-commerce Development", desc: "Catalogues, checkout & orders" },
+  { href: "/business/custom-software-development/", label: "Custom Software", desc: "Dashboards, portals & APIs" },
+  { href: "/business/website-redesign/", label: "Website Redesign", desc: "UX, speed & technical SEO reset" },
 ];
+
+const STUDENT_DROPDOWN = [
+  { href: "/student-projects/", label: "Student Overview", desc: "BCA, BTech & MCA project track" },
+  { href: "/student-projects/bca-project-development/", label: "BCA Projects", desc: "Web, Python & database apps" },
+  { href: "/student-projects/btech-project-development/", label: "BTech Projects", desc: "Full-stack, AI/ML & IoT systems" },
+  { href: "/student-projects/mca-project-development/", label: "MCA Projects", desc: "Advanced systems & APIs" },
+  { href: "/student-project-ideas/", label: "500 Project Ideas", desc: "Searchable topic directory" },
+];
+
+const FOOTER_MATRIX = {
+  studio: [
+    { href: "/projects/", label: "Interactive Portfolio" },
+    { href: "/about/", label: "About Zenith" },
+    { href: "/resources/", label: "Insights & Guides" },
+    { href: "/contact/", label: "Start a Project" },
+  ],
+  capabilitiesLeft: [
+    { href: "/business/", label: "All Services" },
+    { href: "/business/website-development/", label: "Website Development" },
+    { href: "/business/ecommerce-development/", label: "E-commerce Stores" },
+    { href: "/business/custom-software-development/", label: "Custom Software" },
+    { href: "/business/website-redesign/", label: "Website Redesign" },
+  ],
+  capabilitiesRight: [
+    { href: "/projects/megham/", label: "MEGHAM Cloud" },
+    { href: "/projects/carematrix/", label: "CareMatrix AI" },
+    { href: "/projects/she-shield/", label: "She Shield IoT" },
+    { href: "/projects/projexify/", label: "Projexify" },
+  ],
+  academic: [
+    { href: "/student-projects/", label: "Academic Track" },
+    { href: "/student-projects/bca-project-development/", label: "BCA Projects" },
+    { href: "/student-projects/btech-project-development/", label: "BTech Projects" },
+    { href: "/student-projects/mca-project-development/", label: "MCA Projects" },
+    { href: "/student-project-ideas/", label: "500 Project Ideas" },
+  ],
+  legal: [
+    { href: "/privacy/", label: "Privacy Policy" },
+    { href: "/terms/", label: "Terms of Use" },
+  ],
+};
 
 function primaryAction(pathname) {
   if (pathname.startsWith("/student-project")) {
@@ -26,31 +71,60 @@ function primaryAction(pathname) {
 
 export default function SiteLayout({ children }) {
   const [open, setOpen] = useState(false);
-  const [barHeld, setBarHeld] = useState(false);
-  const { pathname } = useLocation();
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
+  const [navHidden, setNavHidden] = useState(false);
+  const [briefEmail, setBriefEmail] = useState("");
+  const lastScrollY = useRef(0);
+  const { pathname, hash } = useLocation();
   const action = primaryAction(pathname);
   const year = new Date().getFullYear();
 
   useEffect(() => {
     setOpen(false);
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pathname]);
-
-  useEffect(() => {
-    const target = document.querySelector(
-      "main .num-hero .btn--blue, main .page-hero .btn--blue, main .page-hero .btn--accent"
-    );
-    if (!target || typeof IntersectionObserver === "undefined") {
-      setBarHeld(false);
-      return undefined;
+    setCmdOpen(false);
+    setOpenMenu(null);
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: "instant", block: "start" });
+        return;
+      }
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => setBarHeld(entry.isIntersecting),
-      { threshold: 0.45 }
-    );
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [pathname]);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash]);
+
+  // Global ⌘K / Ctrl+K shortcut for Zenith Command Palette
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // Vault-style auto-hide header on scroll down, reveal on scroll up
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y < 90) {
+        setNavHidden(false);
+      } else if (y > lastScrollY.current + 10) {
+        setNavHidden(true);
+        setOpenMenu(null);
+      } else if (y < lastScrollY.current - 6) {
+        setNavHidden(false);
+      }
+      lastScrollY.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -69,89 +143,213 @@ export default function SiteLayout({ children }) {
     ? SITE.whatsappStudentHref
     : SITE.whatsappHref;
 
+  const handleQuickStart = (e) => {
+    e.preventDefault();
+    const target = briefEmail.trim()
+      ? `/contact/?type=business&email=${encodeURIComponent(briefEmail.trim())}`
+      : "/contact/?type=business";
+    window.location.assign(target);
+  };
+
   return (
     <>
       <a className="skip" href="#main-content">
         Skip to content
       </a>
 
-      <header className="site-header">
-        <div className="wrap">
-          <div className="site-header__bar">
-            <Link to="/" className="brand" aria-label="Zenith Softworks home">
-              <Logo size={36} />
-            </Link>
+      {/* Exact Hyperiux Vault Fixed Floating Swiss Navigation */}
+      <header
+        className={`v-header${navHidden && !open ? " is-hidden" : ""}`}
+        data-site-header="true"
+      >
+        <div className="v-header__inner">
+          {/* Left: Transparent Electric-Blue Z + Tracked Wordmark */}
+          <Link to="/" className="v-brand" aria-label="Zenith Softworks home">
+            <img
+              src={zMark}
+              alt=""
+              width="30"
+              height="30"
+              decoding="async"
+              className="v-brand__mark"
+            />
+            <span className="v-brand__word" translate="no">
+              ZENITH<span className="v-brand__dot">.</span>
+            </span>
+          </Link>
 
-            <nav className="nav" aria-label="Main navigation">
-              {HEADER_LINKS.map((link) => (
-                <NavLink
-                  key={link.href}
-                  to={link.href}
-                  className={({ isActive }) => (isActive ? "active" : undefined)}
-                >
-                  {link.label}
-                </NavLink>
-              ))}
-            </nav>
-
-            <div className="header-actions">
-              <a
-                className="header-whatsapp"
-                href={activeWhatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
+          {/* Center: Floating Frosted Dark Glass Navigation Strip */}
+          <nav
+            className="v-nav"
+            aria-label="Main navigation"
+            onMouseLeave={() => setOpenMenu(null)}
+          >
+            <div
+              className={`v-nav__item v-nav__item--has-drop${openMenu === "services" ? " is-open" : ""}`}
+              onMouseEnter={() => setOpenMenu("services")}
+            >
+              <NavLink
+                to="/business/"
+                className={({ isActive }) =>
+                  `v-nav__link${isActive ? " is-active" : ""}`
+                }
               >
-                <WhatsAppIcon size={16} /> <span>WhatsApp</span>
-              </a>
-              <Link
-                to={action.href}
-                className="btn btn--blue btn--sm header-cta"
-              >
-                {action.label} <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-              <button
-                type="button"
-                className="menu-button"
-                aria-label={open ? "Close menu" : "Open menu"}
-                aria-expanded={open}
-                aria-controls="mobile-nav"
-                onClick={() => setOpen((v) => !v)}
-              >
-                {open ? <X size={20} /> : <Menu size={20} />}
-              </button>
+                <span>Services</span>
+                <span className="v-nav__plus" aria-hidden="true">
+                  <Plus size={12} strokeWidth={2.2} />
+                </span>
+              </NavLink>
+              <div className="v-nav__drop" role="region" aria-label="Services menu">
+                {SERVICE_DROPDOWN.map((item) => (
+                  <Link
+                    key={item.href}
+                    to={item.href}
+                    className="v-nav__drop-link"
+                    onClick={() => setOpenMenu(null)}
+                  >
+                    <strong>{item.label}</strong>
+                    <span>{item.desc}</span>
+                  </Link>
+                ))}
+              </div>
             </div>
+
+            <NavLink
+              to="/projects/"
+              className={({ isActive }) =>
+                `v-nav__link${isActive ? " is-active" : ""}`
+              }
+              onMouseEnter={() => setOpenMenu(null)}
+            >
+              <span>Portfolio</span>
+            </NavLink>
+
+            <div
+              className={`v-nav__item v-nav__item--has-drop${openMenu === "students" ? " is-open" : ""}`}
+              onMouseEnter={() => setOpenMenu("students")}
+            >
+              <NavLink
+                to="/student-projects/"
+                className={({ isActive }) =>
+                  `v-nav__link${isActive ? " is-active" : ""}`
+                }
+              >
+                <span>Students</span>
+                <span className="v-nav__plus" aria-hidden="true">
+                  <Plus size={12} strokeWidth={2.2} />
+                </span>
+              </NavLink>
+              <div className="v-nav__drop" role="region" aria-label="Student projects menu">
+                {STUDENT_DROPDOWN.map((item) => (
+                  <Link
+                    key={item.href}
+                    to={item.href}
+                    className="v-nav__drop-link"
+                    onClick={() => setOpenMenu(null)}
+                  >
+                    <strong>{item.label}</strong>
+                    <span>{item.desc}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <NavLink
+              to="/resources/"
+              className={({ isActive }) =>
+                `v-nav__link${isActive ? " is-active" : ""}`
+              }
+              onMouseEnter={() => setOpenMenu(null)}
+            >
+              <span>Insights</span>
+            </NavLink>
+
+            <NavLink
+              to="/about/"
+              className={({ isActive }) =>
+                `v-nav__link${isActive ? " is-active" : ""}`
+              }
+              onMouseEnter={() => setOpenMenu(null)}
+            >
+              <span>About</span>
+            </NavLink>
+          </nav>
+
+          {/* Right: ⌘K Quick Jump + WhatsApp Glass Control + Sharp Electric-Blue ■ CTA */}
+          <div className="v-header__controls">
+            <button
+              type="button"
+              className="v-cmd-trigger"
+              onClick={() => setCmdOpen(true)}
+              aria-label="Open quick jump search (Ctrl+K or Command+K)"
+            >
+              <Search size={14} aria-hidden="true" />
+              <kbd>⌘K</kbd>
+            </button>
+            <a
+              className="v-icon-ctl"
+              href={activeWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Message Zenith Softworks on WhatsApp"
+              title="WhatsApp"
+            >
+              <WhatsAppIcon size={17} />
+            </a>
+            <VaultButton
+              to={action.href}
+              variant="primary"
+              className="v-header__cta"
+            >
+              {action.label}
+            </VaultButton>
+            <button
+              type="button"
+              className="v-menu-btn"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X size={19} /> : <Menu size={19} />}
+            </button>
           </div>
         </div>
       </header>
 
+      {/* Full-Screen Dark Swiss Mobile Navigation Drawer */}
       {open && (
-        <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation">
+        <nav id="mobile-nav" className="v-mobile-nav" aria-label="Mobile navigation">
           <ul>
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.map((link, idx) => (
               <li key={link.href}>
                 <Link
-                  className="mobile-nav__link"
+                  className="v-mobile-nav__link"
                   to={link.href}
                   aria-current={pathname.startsWith(link.href) ? "page" : undefined}
                 >
-                  {link.label}
+                  <span>
+                    <small>0{idx + 1}</small>
+                    {link.label}
+                  </span>
                   <ArrowRight size={20} aria-hidden="true" />
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mobile-nav__foot">
-            <Link to={action.href} className="btn btn--blue">
-              {action.label} <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-            <a
-              className="btn btn--outline"
+          <div className="v-mobile-nav__foot">
+            <VaultButton to={action.href} variant="primary" className="vbtn--full">
+              {action.label}
+            </VaultButton>
+            <VaultButton
               href={activeWhatsapp}
               target="_blank"
               rel="noopener noreferrer"
+              variant="dark"
+              className="vbtn--full"
             >
-              <WhatsAppIcon size={18} /> Chat on WhatsApp
-            </a>
+              Chat on WhatsApp
+            </VaultButton>
           </div>
         </nav>
       )}
@@ -159,137 +357,194 @@ export default function SiteLayout({ children }) {
       <main id="main-content" tabIndex="-1">
         {children}
       </main>
+
       <ScrollStory />
+      <VaultScrollChrome />
+      <ZenithCommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
 
-      <div className="site-footer-shell">
-        <footer className="site-footer">
-          <div className="wrap site-footer__inner">
-            <div className="site-footer__stage">
-              {/* Left Column: Overlapping Electric-Blue CTA Card + Minimal Footer Identity */}
-              <div className="site-footer__left">
-                <div className="footer-cta">
-                  <h2>
-                    {pathname.startsWith("/student-project")
-                      ? "Let\u2019s build your project."
-                      : pathname.startsWith("/contact")
-                        ? "Prefer a quick chat?"
-                        : "Let\u2019s get started."}
-                  </h2>
-                  <p>
-                    {pathname.startsWith("/student-project")
-                      ? "Share your course, topic idea and submission deadline — we\u2019ll reply with a clear written scope."
-                      : pathname.startsWith("/contact")
-                        ? "Reach our engineers directly on WhatsApp or drop us an email anytime."
-                        : "We want to hear from you to get an awesome website or software project started!"}
-                  </p>
-                  <div className="footer-cta__actions">
-                    {pathname.startsWith("/contact") ? (
-                      <a
-                        href={activeWhatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="footer-cta__btn"
-                      >
-                        <WhatsAppIcon size={17} /> Let&apos;s Chat
-                      </a>
-                    ) : (
-                      <Link to={action.href} className="footer-cta__btn">
-                        Let&apos;s Chat
-                      </Link>
-                    )}
-                  </div>
-                </div>
+      {/* Exact Hyperiux Vault Architectural Dark Dot-Matrix Footer */}
+      <footer className="v-footer" id="footer">
+        <span className="v-footer__watermark" aria-hidden="true">
+          ZENITH SOFTWORKS
+        </span>
+        <div className="v-footer__arcs" aria-hidden="true">
+          <ConcentricArcs variant="footer" />
+        </div>
 
-                <div className="footer-meta">
-                  <Link
-                    to="/"
-                    className="brand footer-meta__brand"
-                    aria-label="Zenith Softworks home"
-                  >
-                    <Logo size={34} inverted />
-                  </Link>
-
-                  <nav className="footer-meta__nav" aria-label="Footer navigation">
-                    {FOOTER_NAV_LINKS.map((link) => (
-                      <Link key={link.href} to={link.href}>
-                        {link.label}
-                      </Link>
-                    ))}
-                  </nav>
-
-                  <div className="footer-meta__icons" aria-label="Direct contact channels">
-                    <a
-                      href={activeWhatsapp}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Chat on WhatsApp"
-                      title="WhatsApp"
-                    >
-                      <WhatsAppIcon size={17} />
-                    </a>
-                    <a
-                      href={`mailto:${SITE.email}`}
-                      aria-label={`Email ${SITE.email}`}
-                      title={SITE.email}
-                    >
-                      <Mail size={16} aria-hidden="true" />
-                    </a>
-                    <a
-                      href="https://github.com/musammilvilayil"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="GitHub repositories"
-                      title="GitHub"
-                    >
-                      <Github size={16} aria-hidden="true" />
-                    </a>
-                    <Link
-                      to="/projects/"
-                      aria-label="Explore portfolio"
-                      title="Portfolio"
-                    >
-                      <Globe size={16} aria-hidden="true" />
-                    </Link>
-                    <a
-                      href={`tel:+${SITE.whatsappNumber}`}
-                      aria-label={`Call ${SITE.whatsappDisplay}`}
-                      title={SITE.whatsappDisplay}
-                    >
-                      <Phone size={15} aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="footer-breakout">
-                <FooterBreakoutArt />
-              </div>
+        <div className="v-container v-footer__inner">
+          {/* Upper Conversion Banner */}
+          <div className="v-footer__hero">
+            <div className="v-footer__brand-sig">
+              <img src={zMark} alt="" width="24" height="24" decoding="async" />
+              <span>ZENITH SOFTWORKS</span>
+              <ZenithPixelCluster />
             </div>
+            <h2 className="v-footer__headline">
+              {pathname.startsWith("/student-project")
+                ? "Build an Academic Project You Actually Understand."
+                : "Build a Digital Product Worth Remembering."}
+            </h2>
+            <div className="v-footer__actions">
+              <VaultButton to="/projects/" variant="dark">
+                Explore Portfolio
+              </VaultButton>
+              <VaultButton to={action.href} variant="primary">
+                {action.label}
+              </VaultButton>
+            </div>
+            <p className="v-footer__tagline">
+              The internet has enough forgettable websites. Give your product
+              clarity, speed, and engineering craft.
+            </p>
+          </div>
 
-            <div className="legal">
-              <span>© Copyright {year} Zenith Softworks</span>
-              <nav aria-label="Legal">
-                <Link to="/privacy/">Privacy Policy</Link>
-                <Link to="/terms/">Terms of Use</Link>
-              </nav>
+          {/* Directory Matrix with Electric-Blue ■ Studio Marker */}
+          <div className="v-footer__matrix-wrap">
+            <p className="v-footer__group-label">
+              <span className="v-sq" aria-hidden="true" /> Studio
+            </p>
+
+            <div className="v-footer__matrix">
+              <div className="v-footer__col">
+                <h3>Zenith</h3>
+                <ul>
+                  {FOOTER_MATRIX.studio.map((item) => (
+                    <li key={item.href}>
+                      <Link to={item.href}>{item.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="v-footer__col v-footer__col--wide">
+                <h3>Capabilities &amp; Work</h3>
+                <div className="v-footer__subcols">
+                  <ul>
+                    {FOOTER_MATRIX.capabilitiesLeft.map((item) => (
+                      <li key={item.href}>
+                        <Link to={item.href}>{item.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <ul>
+                    {FOOTER_MATRIX.capabilitiesRight.map((item) => (
+                      <li key={item.href}>
+                        <Link to={item.href}>{item.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="v-footer__col">
+                <h3>Academic Track</h3>
+                <ul>
+                  {FOOTER_MATRIX.academic.map((item) => (
+                    <li key={item.href}>
+                      <Link to={item.href}>{item.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="v-footer__col">
+                <h3>Legal</h3>
+                <ul>
+                  {FOOTER_MATRIX.legal.map((item) => (
+                    <li key={item.href}>
+                      <Link to={item.href}>{item.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
-        </footer>
-      </div>
 
-      <nav
-        className="actionbar"
-        aria-label="Quick contact"
-        data-held={barHeld || undefined}
-        inert={barHeld || undefined}
-      >
-        <a href={activeWhatsapp} target="_blank" rel="noopener noreferrer">
-          <WhatsAppIcon size={19} /> WhatsApp
-        </a>
-        <Link to={action.href}>
-          {action.label} <ArrowRight size={16} aria-hidden="true" />
-        </Link>
-      </nav>
+          {/* Lower Utility Row: Channels, Direct Contact & Quick-Brief Input */}
+          <div className="v-footer__utility">
+            <div className="v-footer__util-col">
+              <p className="v-footer__group-label">
+                <span className="v-sq" aria-hidden="true" /> Channels
+              </p>
+              <ul className="v-footer__util-links">
+                <li>
+                  <a
+                    href={SITE.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/musammilvilayil"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <Link to="/projects/">Live Portfolio</Link>
+                </li>
+                <li>
+                  <Link to="/resources/">Technical Guides</Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className="v-footer__util-col">
+              <p className="v-footer__group-label">
+                <span className="v-sq" aria-hidden="true" /> Contact Us
+              </p>
+              <ul className="v-footer__util-links">
+                <li>
+                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                </li>
+                <li>
+                  <a href={`tel:+${SITE.whatsappNumber}`}>
+                    {SITE.whatsappDisplay}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="v-footer__util-col v-footer__util-col--brief">
+              <p className="v-footer__group-label">
+                <span className="v-sq" aria-hidden="true" /> Start a project scope
+              </p>
+              <p className="v-footer__util-note">
+                Drop your email to jump straight into a written scope request —
+                no spam, direct engineer reply.
+              </p>
+              <form className="v-footer__form" onSubmit={handleQuickStart}>
+                <label className="sr-only" htmlFor="footer-brief-email">
+                  Your email address
+                </label>
+                <input
+                  id="footer-brief-email"
+                  type="email"
+                  placeholder="Your email"
+                  value={briefEmail}
+                  onChange={(e) => setBriefEmail(e.target.value)}
+                />
+                <button type="submit">Continue</button>
+              </form>
+            </div>
+          </div>
+
+          {/* Bottom Legal Row */}
+          <div className="v-footer__bottom">
+            <span>© {year} Zenith Softworks. All Rights Reserved.</span>
+            <nav aria-label="Footer quick links">
+              <Link to="/projects/">Shipped Portfolio</Link>
+              <Link to="/privacy/">Privacy Policy</Link>
+              <Link to="/terms/">Terms of Use</Link>
+            </nav>
+          </div>
+        </div>
+      </footer>
     </>
   );
 }
