@@ -227,6 +227,17 @@ export default function WorkPage() {
         meta={`${LIVE_WEBSITE_WORK.length} live websites · ${CASE_STUDIES.length} product systems · Click screenshots to open live`}
       />
 
+      <section className="vault-work-intro" aria-label="Portfolio introduction">
+        <div className="wrap vault-work-intro__grid">
+          <p className="vault-work-intro__label"><span>SELECTED WORK</span><span>01 — {ALL_PROJECTS.length.toString().padStart(2,"0")}</span></p>
+          <div className="vault-work-intro__content">
+            <h2>Different challenges.<br/><em>Purpose-built</em> digital work.</h2>
+            <p>Explore live brand websites and product systems. Each project is shaped around its audience, workflow and intended outcome—not a one-size-fits-all template.</p>
+          </div>
+        </div>
+        <div className="vault-work-intro__rule" aria-hidden="true"><span>ZENITH SOFTWORKS</span><span>DESIGN / ENGINEERING / DELIVERY</span></div>
+      </section>
+
       {/* INTERACTIVE PORTFOLIO EXPLORER */}
       <section
         className="section pf-section"
