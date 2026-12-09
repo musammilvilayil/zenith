@@ -209,23 +209,18 @@ export default function WorkPage() {
   return (
     <>
       <PageHead />
-      <PageHero
-        kicker="Interactive Portfolio · Real Shipped Work"
-        title="Websites and software engineered around real problems."
-        description="Filter by track or domain, switch between showcase grid and interactive index view, click any website screenshot to launch the live site, or open Quick Inspect for desktop/mobile previews and architecture notes."
-        actions={
-          <>
-            <Link to="/contact/?type=business" className="btn btn--blue btn--shimmer">
-              Start a Project <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-            <a href="#portfolio-explorer" className="tlink">
-              Explore {ALL_PROJECTS.length} projects{" "}
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </>
-        }
-        meta={`${LIVE_WEBSITE_WORK.length} live websites · ${CASE_STUDIES.length} product systems · Click screenshots to open live`}
-      />
+      <main className="vault-portfolio">
+        <section className="vp-hero">
+          <div className="wrap">
+            <div className="vp-eyebrow"><span className="vh-live-dot"/> ZENITH SOFTWORKS <span>· WORK ARCHIVE</span></div>
+            <h1>Selected work.<br/><em>Real-world</em><br/>digital craft.</h1>
+            <div className="vp-hero__bottom">
+              <p>Websites, product interfaces and software systems shaped around real people, real briefs and the work that needs to get done.</p>
+              <a href="#portfolio-explorer" className="vp-jump">Browse the archive <ArrowDownRight size={18}/></a>
+            </div>
+            <div className="vp-hero__facts"><span><b>${LIVE_WEBSITE_WORK.length}</b> live websites</span><span><b>${CASE_STUDIES.length}</b> product systems</span><span>Independent studio · Kerala, India</span></div>
+          </div>
+        </section>
 
       {/* INTERACTIVE PORTFOLIO EXPLORER */}
       <section
@@ -747,6 +742,24 @@ export default function WorkPage() {
           )}
         </div>
       </section>
+
+      <section className="vp-studio section">
+        <div className="wrap vp-studio__grid">
+          <p className="vh-label">A NOTE FROM THE STUDIO / 02</p>
+          <div><h2>Every project starts<br/>with <em>a real question.</em></h2><p>What should become easier? What needs to be clearer? What will make this useful after launch? We use those questions to guide design decisions and engineering choices.</p></div>
+        </div>
+      </section>
+      <section className="vp-principles section">
+        <div className="wrap">
+          <div className="vh-section-head"><p className="vh-label">HOW WE APPROACH THE WORK / 03</p><h2>Thoughtful by design.<br/><span>Practical by nature.</span></h2></div>
+          <div className="vp-principle-list">
+            <article><span>01</span><h3>Clarity before complexity</h3><p>We align the purpose, audience and scope before choosing the tools.</p></article>
+            <article><span>02</span><h3>Details that serve people</h3><p>Typography, motion and interface states support the experience instead of distracting from it.</p></article>
+            <article><span>03</span><h3>Engineering you can own</h3><p>Maintainable implementation, transparent milestones and a clean handover matter.</p></article>
+          </div>
+        </div>
+      </section>
+      </main>
 
       {/* INTERACTIVE QUICK-INSPECT MODAL */}
       {inspectedProject && (
