@@ -103,45 +103,42 @@ export default function HomePage() {
       {/* 01 — MONUMENTAL AWWWARDS / GODLY EDITORIAL HERO */}
       <EditorialHero />
 
-      {/* NEW — BUSINESS OUTCOMES: GROWXPACE-INSPIRED, ZENITH-NATIVE */}
+      {/* BUSINESS OUTCOMES — GrowXpace layout, Zenith brand */}
       <section className="section zenith-outcomes" id="outcomes" aria-labelledby="outcomes-title">
-        <div className="wrap">
-          <div className="zenith-outcomes__intro">
-            <p className="kicker">What we help you achieve</p>
-            <h2 id="outcomes-title" className="h2">
-              Technology built around <em className="em-blue">your next move.</em>
+        <div className="wrap zenith-outcomes__wrap">
+          <header className="zenith-outcomes__header">
+            <p className="kicker">WHAT WE HELP YOU ACHIEVE</p>
+            <h2 id="outcomes-title" className="zenith-outcomes__headline">
+              Good technology.<br />
+              <span>Real business progress.</span>
             </h2>
-            <p className="lede">
-              The right digital tools do more than look good. They help your business
-              reach people, work smarter and grow with confidence.
+            <p className="zenith-outcomes__intro">
+              We build digital experiences and systems that help your business get noticed,
+              work better and move forward with confidence.
             </p>
+          </header>
+          <div className="zenith-outcomes__rail" aria-label="Business outcomes">
+            {[
+              ["01", "Be easier to find", "Build a stronger digital presence that helps the right people discover your business."],
+              ["02", "Earn customer trust", "Show your value clearly through a polished, consistent and credible online experience."],
+              ["03", "Generate better enquiries", "Turn relevant visitors into genuine conversations and business opportunities."],
+              ["04", "Work smarter every day", "Simplify repetitive tasks with connected workflows and custom digital tools."],
+              ["05", "Grow with confidence", "Use reliable, scalable systems that can evolve as your business grows."],
+              ["06", "Stand out in your market", "Bring your brand, customer journey and technology together with a clear purpose."]
+            ].map(([number, title, description]) => (
+              <article className="zenith-outcomes__item" key={number}>
+                <span className="zenith-outcomes__number">{number}</span>
+                <div className="zenith-outcomes__copy">
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+                <span className="zenith-outcomes__accent" aria-hidden="true" />
+              </article>
+            ))}
           </div>
-          <div className="zenith-outcomes__list">
-            <article className="zenith-outcomes__item">
-              <span className="zenith-outcomes__number">01</span>
-              <div><h3>Build a stronger digital presence</h3><p>Make your business easier to discover, understand and trust online.</p></div>
-              <span className="zenith-outcomes__mark" aria-hidden="true">↗</span>
-            </article>
-            <article className="zenith-outcomes__item">
-              <span className="zenith-outcomes__number">02</span>
-              <div><h3>Turn attention into enquiries</h3><p>Create clear, useful experiences that guide visitors towards taking action.</p></div>
-              <span className="zenith-outcomes__mark" aria-hidden="true">↗</span>
-            </article>
-            <article className="zenith-outcomes__item">
-              <span className="zenith-outcomes__number">03</span>
-              <div><h3>Make everyday work simpler</h3><p>Reduce repetitive tasks with connected workflows and custom business tools.</p></div>
-              <span className="zenith-outcomes__mark" aria-hidden="true">↗</span>
-            </article>
-            <article className="zenith-outcomes__item">
-              <span className="zenith-outcomes__number">04</span>
-              <div><h3>Grow without outgrowing your systems</h3><p>Build flexible foundations that can adapt as your team and operations expand.</p></div>
-              <span className="zenith-outcomes__mark" aria-hidden="true">↗</span>
-            </article>
-            <article className="zenith-outcomes__item">
-              <span className="zenith-outcomes__number">05</span>
-              <div><h3>Move forward with clarity</h3><p>Bring your ideas, information and customer journey into one purposeful digital experience.</p></div>
-              <span className="zenith-outcomes__mark" aria-hidden="true">↗</span>
-            </article>
+          <div className="zenith-outcomes__footer">
+            <span>Designed around your goals. Built for what comes next.</span>
+            <span className="zenith-outcomes__count">01 <i>—</i> 06</span>
           </div>
         </div>
       </section>
