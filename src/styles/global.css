@@ -4594,85 +4594,149 @@ textarea.input {
 }
 
 
-/* Zenith homepage — standalone business outcomes section */
+/* Zenith homepage — GrowXpace-inspired business outcomes */
 .zenith-outcomes {
-  background: var(--surface-soft);
-  border-block: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  background: var(--black);
+  color: #fff;
 }
-.zenith-outcomes__intro {
+.zenith-outcomes__wrap { position: relative; }
+.zenith-outcomes__header {
   display: grid;
-  gap: 16px;
-  max-width: 760px;
-  margin-bottom: clamp(34px, 5vw, 62px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(250px, .65fr);
+  align-items: end;
+  column-gap: clamp(32px, 7vw, 100px);
+  row-gap: 22px;
+  padding-bottom: clamp(42px, 7vw, 88px);
 }
-.zenith-outcomes__intro .h2 { max-width: 17ch; }
-.zenith-outcomes__intro .lede { max-width: 56ch; }
-.zenith-outcomes__list {
-  border-top: 1px solid var(--line-strong);
+.zenith-outcomes__header .kicker {
+  grid-column: 1 / -1;
+  color: #f4d84a;
+  letter-spacing: .14em;
+}
+.zenith-outcomes__headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6.4vw, 6.8rem);
+  line-height: .94;
+  letter-spacing: -.055em;
+  font-weight: 600;
+  max-width: 13ch;
+}
+.zenith-outcomes__headline span { color: #f4d84a; }
+.zenith-outcomes__intro {
+  max-width: 38ch;
+  color: rgba(255,255,255,.68);
+  font-size: clamp(.96rem, 1.2vw, 1.12rem);
+  line-height: 1.75;
+  padding-bottom: 5px;
+}
+.zenith-outcomes__rail {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(245px, 1fr));
+  border-top: 1px solid rgba(255,255,255,.22);
+  border-bottom: 1px solid rgba(255,255,255,.22);
 }
 .zenith-outcomes__item {
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) 34px;
-  align-items: center;
-  gap: 16px;
-  padding: clamp(20px, 3vw, 30px) 4px;
-  border-bottom: 1px solid var(--line);
-  transition: padding-inline 260ms var(--ease-out), background 220ms ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 290px;
+  padding: 25px clamp(18px, 2vw, 30px) 32px;
+  border-right: 1px solid rgba(255,255,255,.17);
+  transition: background .35s ease, transform .35s var(--ease-out);
 }
-.zenith-outcomes__item:hover {
-  padding-inline: 14px;
-  background: rgba(255,255,255,.72);
-}
+.zenith-outcomes__item:first-child { padding-left: 0; }
+.zenith-outcomes__item:last-child { border-right: 0; }
 .zenith-outcomes__number {
-  align-self: start;
-  padding-top: 5px;
-  color: var(--blue);
-  font: 600 .82rem/1.4 var(--font-sans);
+  color: #f4d84a;
+  font: 600 clamp(2.4rem, 4vw, 4.5rem)/1 var(--font-display);
+  letter-spacing: -.06em;
   font-variant-numeric: tabular-nums;
 }
-.zenith-outcomes__item h3 {
-  font-size: clamp(1.2rem, 1.8vw, 1.7rem);
-  line-height: 1.2;
+.zenith-outcomes__copy { margin-top: auto; padding-top: 54px; }
+.zenith-outcomes__copy h3 {
+  max-width: 14ch;
+  font-size: clamp(1.22rem, 1.6vw, 1.72rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
 }
-.zenith-outcomes__item p {
-  margin-top: 7px;
-  max-width: 58ch;
-  color: var(--ink-2);
-  font-size: .92rem;
-  line-height: 1.6;
+.zenith-outcomes__copy p {
+  margin-top: 12px;
+  max-width: 30ch;
+  color: rgba(255,255,255,.62);
+  font-size: .88rem;
+  line-height: 1.65;
 }
-.zenith-outcomes__mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  color: var(--ink-2);
-  font-size: 1.1rem;
-  transition: color 220ms ease, background 220ms ease, border-color 220ms ease, transform 220ms var(--ease-out);
+.zenith-outcomes__accent {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: #f4d84a;
+  transition: width .4s var(--ease-out);
 }
-.zenith-outcomes__item:hover .zenith-outcomes__mark {
-  color: white;
-  background: var(--blue);
-  border-color: var(--blue);
-  transform: translate(2px, -2px);
+.zenith-outcomes__item:hover { background: rgba(255,255,255,.045); }
+.zenith-outcomes__item:hover .zenith-outcomes__accent { width: 100%; }
+.zenith-outcomes__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding-top: 20px;
+  color: rgba(255,255,255,.48);
+  font-size: .78rem;
+  letter-spacing: .02em;
 }
-@media (min-width: 760px) {
-  .zenith-outcomes__item {
-    grid-template-columns: 56px minmax(0, 1fr) 40px;
-    gap: 24px;
+.zenith-outcomes__count {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.zenith-outcomes__count i { color: #f4d84a; font-style: normal; padding-inline: 7px; }
+@media (max-width: 1100px) {
+  .zenith-outcomes__rail {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #f4d84a rgba(255,255,255,.1);
   }
-}
-@media (max-width: 520px) {
   .zenith-outcomes__item {
-    grid-template-columns: 28px minmax(0, 1fr) 28px;
-    gap: 10px;
+    flex: 0 0 min(42vw, 360px);
+    scroll-snap-align: start;
   }
-  .zenith-outcomes__item:hover { padding-inline: 6px; }
-  .zenith-outcomes__mark { width: 28px; height: 28px; }
+  .zenith-outcomes__item:first-child { padding-left: 22px; }
+}
+@media (max-width: 700px) {
+  .zenith-outcomes__header {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 34px;
+  }
+  .zenith-outcomes__headline { font-size: clamp(2.65rem, 12vw, 4.5rem); }
+  .zenith-outcomes__intro { max-width: 42ch; }
+  .zenith-outcomes__rail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+    border-bottom: 0;
+  }
+  .zenith-outcomes__item,
+  .zenith-outcomes__item:first-child {
+    min-height: auto;
+    padding: 22px 0 26px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255,255,255,.17);
+  }
+  .zenith-outcomes__number { font-size: 2.6rem; }
+  .zenith-outcomes__copy { padding-top: 22px; }
+  .zenith-outcomes__copy h3 { max-width: none; font-size: 1.48rem; }
+  .zenith-outcomes__copy p { max-width: 48ch; }
+  .zenith-outcomes__footer { align-items: flex-start; font-size: .72rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .zenith-outcomes__item,
-  .zenith-outcomes__mark { transition: none; }
+  .zenith-outcomes__accent { transition: none; }
 }
