@@ -385,6 +385,24 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 04B — STUDIO INTERACTION STRIP: motion-led editorial transition */}
+      <section className="vault-studio-strip" aria-label="Zenith studio capabilities">
+        <div className="vault-studio-strip__top wrap">
+          <span className="vault-studio-strip__eyebrow">A digital studio for ideas with ambition</span>
+          <span className="vault-studio-strip__index">ZENITH / 2026</span>
+        </div>
+        <div className="vault-studio-strip__track" aria-hidden="true">
+          <div className="vault-studio-strip__marquee">
+            <span>Design with intent</span><i>✳</i><span>Build with precision</span><i>✳</i><span>Move businesses forward</span><i>✳</i>
+            <span>Design with intent</span><i>✳</i><span>Build with precision</span><i>✳</i><span>Move businesses forward</span><i>✳</i>
+          </div>
+        </div>
+        <div className="vault-studio-strip__bottom wrap">
+          <p>From first sketch to the deployed product, we connect thoughtful design with dependable engineering.</p>
+          <Link to="/about/" className="vault-studio-strip__link">Meet the studio <ArrowUpRight size={16} /></Link>
+        </div>
+      </section>
+
       {/* 05 — FULL-WIDTH 5-STEP PROCESS SECTION */}
       <section
         className="section--soft"
